@@ -700,13 +700,13 @@ public final class PacketStructureExtractor extends AbstractExtractor {
     private static String packetFieldNote(String packet, String field) {
         if (packet.equals("minecraft:registry_data")) {
             return switch (field) {
-                case "registry" -> "VarInt uzunluk + UTF-8 registry id";
-                case "entries" -> "her entry: id String + has_nbt bool + opsiyonel NBT";
+                case "registry" -> "VarInt length + UTF-8 registry id";
+                case "entries" -> "each entry: id String + has_nbt bool + optional NBT";
                 default -> null;
             };
         }
         if (packet.equals("minecraft:update_tags") && field.equals("tags")) {
-            return "registry id -> (tag name -> artan protocol id listesi)";
+            return "registry id -> (tag name -> ascending protocol id list)";
         }
         return null;
     }
