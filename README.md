@@ -4,7 +4,7 @@
 ![AI-assisted](https://img.shields.io/badge/AI--assisted-heavy-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-Extracts the **complete** Minecraft data set — every registry, every data pack file, every structure
+Extracts the nearly **complete** Minecraft data set — every registry, every data pack file, every structure
 template, every protocol table and the whole resource pack — into JSON consumed by the Terila server.
 
 Current target: **Minecraft 26.3** (protocol 777, data pack 121.0, world version 5023).
