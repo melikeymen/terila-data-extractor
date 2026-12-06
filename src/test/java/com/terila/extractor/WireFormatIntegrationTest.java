@@ -95,7 +95,7 @@ class WireFormatIntegrationTest {
         }
 
         assertEquals(index.get("nbt_registry_count").getAsInt(), checked);
-        assertEquals(155, checked, "expected every registry, including builtins");
+        assertEquals(159, checked, "expected every registry, including builtins");
     }
 
     @Test
@@ -259,7 +259,7 @@ class WireFormatIntegrationTest {
             }
         }
 
-        assertEquals(155, ids.size());
+        assertEquals(159, ids.size());
         assertTrue(ids.contains("minecraft:worldgen/biome"));
         assertTrue(ids.contains("minecraft:dimension_type"));
         assertFalse(ids.contains("minecraft:biome"),

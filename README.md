@@ -1,13 +1,13 @@
 # Terila Data Extractor
 
-![Static Badge](https://img.shields.io/badge/version-26.3-green)
+![Static Badge](https://img.shields.io/badge/version-26.4--rc--1-blue)
 ![AI-assisted](https://img.shields.io/badge/AI--assisted-heavy-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 Extracts the nearly **complete** Minecraft data set — every registry, every data pack file, every structure
 template, every protocol table and the whole resource pack — into JSON consumed by the Terila server.
 
-Current target: **Minecraft 26.3** (protocol 777, data pack 121.0, world version 5023).
+Current target: **Minecraft 26.4-rc-1** (protocol 1073742176, data pack 129.0, world version 5134).
 
 ## Quick start
 
@@ -260,7 +260,7 @@ payload keeps empty tags too, because vanilla's own serialiser does: a registry 
 empty still belongs in the packet.
 
 `tags/client_tags.bin` is the payload a client-bound `update_tags` packet can carry. Vanilla sends
-only the registries a client takes tags for — 15 in 26.3 — and a client rejects the whole packet
+only the registries a client takes tags for — 15 in 26.4 — and a client rejects the whole packet
 when that set does not line up with its own. The set is versioned data in
 `config/versions/<version>/tag_registries.json` (`protocol` plus the ordered
 `client_tag_registries` list), so a future version needs a new file, not a code change. `all.nbt`
@@ -305,7 +305,7 @@ Mojang's terms; this repository only contains the extractor and its generated ou
 
 ## Requirements
 
-* JDK 25+ (the build targets Java 25, the same runtime 26.3 uses)
+* JDK 25+ (the build targets Java 25, the same runtime 26.4 uses)
 * Network access for the first build only
 * ~550 MB of disk: a wire extraction is ~230 MB (structure templates ~65 MB, the mirrored
   resource pack ~17 MB), plus ~100 MB of downloaded Minecraft artifacts and the data generator's
@@ -338,6 +338,29 @@ the jars) and `translations/` then contains a document per locale. `translations
 records, per locale, how many keys it carries and how many of the registry keys it translates, so
 translation coverage is measurable instead of assumed. Without the download the extractor still
 produces `en_us` plus the manifest, and says so.
+
+## Notes on 26.4
+
+The 26.4 port changed the following, each verified against the release-candidate jar:
+
+* `Commands` no longer exposes its Brigadier dispatcher; it sits inside the new
+  `ParseBox`/`CommandBox`/`ParseContext` layer. The command tree is rebuilt through the public
+  `Commands.registerVanillaCommands` entry point (`util/CommandTrees`) — the same path
+  `Commands.validate()` uses — rather than read back from a loaded server.
+* `ArgumentTypeInfos` is gone. Argument types are `SerializableArgument.Type` entries of the
+  `COMMAND_ARGUMENT_TYPE` registry, reached through `SerializableArgument.unwrapOrThrow`.
+* `ServerFunctionLibrary.getTag` / `ServerFunctionManager.getTag` return
+  `Optional<List<CommandFunction>>` instead of a bare list.
+* `BlockState.getSoundType()` was removed. Block sounds live in the `BLOCK_SOUND_SET` registry as
+  `BlockSoundSet` records; `sound_type` stays the break sound's identifier and is now omitted for
+  the five `noSound()` blocks (water, lava, fire, soul fire, bubble column) instead of required.
+* `Registries.RULE_TEST` became the codec registry `RULE_TEST_TYPE`; the data-driven dispenser
+  rework also added `RULE_BLOCK_ENTITY_MODIFIER` (dumped as
+  `misc/rule_block_entity_modifier_types.json`).
+* `StructureTemplate`'s constructor is private; `StructureTemplate.load` is the factory.
+* `WorldVersion.name()` is a display string (`"26.4 Release Candidate 1"`), not a file name.
+  `ExtractorVersion.MINECRAFT_VERSION_ID` (`WorldVersion.id()`, e.g. `26.4-rc-1`) keys the
+  `config/versions/<id>/` layout and every jar lookup in `InputLocator`.
 
 ## Verification
 
