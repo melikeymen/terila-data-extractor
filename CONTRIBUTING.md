@@ -121,6 +121,7 @@ silent data loss.
 
 ## License
 
-This project is licensed under the Apache License, Version 2.0. By contributing you agree that your
-contribution is licensed under the same terms; there is no separate CLA to sign. Please keep the
-existing copyright and license notices intact.
+This project is licensed under the Apache License, Version 2.0. By contributing you agree to
+the [Contributor License Agreement](CLA.md); sign it once by posting the sentence it
+describes in your pull request. Please keep the existing copyright and license notices
+intact.
