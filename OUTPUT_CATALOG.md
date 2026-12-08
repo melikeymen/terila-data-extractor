@@ -1,9 +1,9 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2026-12-08 17:55:48 UTC** · run time **41.7 s**
+> Last extraction: **2026-12-08 19:03:20 UTC** · run time **59.4 s**
 >
-> Target: **Minecraft 26.4 Release Candidate 1** · protocol **1073742176** · data pack **129.0** · world version **5134**
+> Target: **Minecraft 26.4** · protocol **778** · data pack **129.0** · world version **5136**
 
 > This file is generated; do not edit it by hand. The pre-commit hook rebuilds it from the output before every commit, so a change to the extracted data and the catalog that describes it land in the same commit. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -22,7 +22,7 @@
 | Total output size | 247.6 MiB |
 | Schema validation | 3,252 / 3,252 |
 | Schema definitions | 50 |
-| Errors / warnings | 0 / 0 |
+| Errors / warnings | 0 / 1 |
 
 **Coverage note:** `tags/by_entry.json` is a separate side output and is not added to the `_meta.total_entries` counter; it holds **3,542** tagged entries and **20,676** tag memberships. `gameplay/` documents **59** rules and **48** potions with **47** effects. `packets/structures.json` explains **264** packet occurrences as **238** structures, **237** classes and **596** fields; **264** of **264** payloads carry a resolved codec, **1** has none and **0** is unresolved. The handshake surface covers **4** feature flags and **1** known packs. The block entity mapping covers **191** blocks with **49** block entity types.
 
@@ -32,29 +32,29 @@
 
 | Folder | Files | Size | Contents |
 | --- | ---: | ---: | --- |
-| (root) | 3 | 39.9 KiB | Run summary, the error/warning log and the schema validation report. |
+| (root) | 3 | 40.1 KiB | Run summary, the error/warning log and the schema validation report. |
 | `advancements/` | 2 | 2.8 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
 | `assets/` | 7,460 | 6.2 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
 | `blocks/` | 1,318 | 44.0 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
 | `commands/` | 3 | 2.4 MiB | Live command tree JSON, the game's own command report and the framed NBT tree. |
 | `damage_types/` | 1 | 11.3 KiB | Damage type definitions. |
 | `enchantments/` | 2 | 69.7 KiB | Enchantment definitions and their effect components. |
-| `entities/` | 4 | 75.3 KiB | Entity catalog, attribute table, metadata types and pose list. |
-| `functions/` | 1 | 975 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
+| `entities/` | 4 | 75.2 KiB | Entity catalog, attribute table, metadata types and pose list. |
+| `functions/` | 1 | 948 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
 | `gameplay/` | 2 | 36.3 KiB | Game rule and potion/effect catalogs. |
 | `item_modifiers/` | 1 | 2.8 KiB | Item modifier definitions; vanilla ships none, so an annotated empty document. |
 | `items/` | 6 | 5.1 MiB | Item catalog, component maps, food, tools and enchantability documents. |
 | `loot/` | 3 | 2.1 MiB | Loot tables, the per-block loot index and a counted id + NBT wire stream. |
-| `misc/` | 52 | 336.1 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
+| `misc/` | 52 | 334.8 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
 | `packets/` | 2 | 520.3 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
-| `predicates/` | 1 | 4.6 KiB | Predicate definitions. |
-| `protocol/` | 4 | 47.0 KiB | Version/protocol summary, feature flags, known packs and the JSON-RPC surface. |
+| `predicates/` | 1 | 4.5 KiB | Predicate definitions. |
+| `protocol/` | 4 | 46.9 KiB | Version/protocol summary, feature flags, known packs and the JSON-RPC surface. |
 | `recipes/` | 5 | 2.4 MiB | Every recipe definition, its type groups and a counted id + NBT wire stream. |
 | `registries/` | 321 | 12.7 MiB | Registry manifest, one dump per registry, each registry's direct registry_data wire payload, the game report and the data pack formats. |
 | `structures/` | 1,512 | 67.9 MiB | Structure index and the resolved JSON of every NBT template. |
 | `tags/` | 12 | 3.2 MiB | Curated tag documents, the all-registry tag sweep, the inverse membership index and the raw update_tags wire payload. |
 | `translations/` | 148 | 90.7 MiB | Language tables, the key inventory, the locale manifest and one document per locale. |
-| `trims/` | 2 | 7.8 KiB | Trim material and trim pattern definitions. |
+| `trims/` | 2 | 7.7 KiB | Trim material and trim pattern definitions. |
 | `worldgen/` | 13 | 7.0 MiB | Biome, feature, structure, density function and other world generation documents. |
 | **Total** | **10,878** | **247.6 MiB** | **All output** |
 
