@@ -82,9 +82,11 @@ public final class InputLocator {
         return firstExisting(languageCandidates(System.getenv()));
     }
 
-    /** Directory name of the version currently being extracted, e.g. {@code 26.3}. */
+    /** Directory name of the version currently being extracted, e.g. {@code 26.4-rc-1}. */
     public static String version() {
-        return SharedConstants.getCurrentVersion().name();
+        // id(), not name(): release candidates and snapshots have ids like "26.4-rc-1" while
+        // name() returns the display string "26.4 Release Candidate 1", which is no file name.
+        return SharedConstants.getCurrentVersion().id();
     }
 
     /**

@@ -75,7 +75,7 @@ public final class ClientTagRegistries {
 
     /** The configuration path for the Minecraft version this run targets. */
     public static Path configPath() {
-        return Path.of(CONFIG_ROOT, ExtractorVersion.MINECRAFT_VERSION, "tag_registries.json");
+        return Path.of(CONFIG_ROOT, ExtractorVersion.MINECRAFT_VERSION_ID, "tag_registries.json");
     }
 
     /**
@@ -95,7 +95,7 @@ public final class ClientTagRegistries {
             }
         }
 
-        String resource = "/" + CONFIG_ROOT + "/" + ExtractorVersion.MINECRAFT_VERSION
+        String resource = "/" + CONFIG_ROOT + "/" + ExtractorVersion.MINECRAFT_VERSION_ID
                 + "/tag_registries.json";
         try (InputStream stream = ClientTagRegistries.class.getResourceAsStream(resource)) {
             if (stream == null) {

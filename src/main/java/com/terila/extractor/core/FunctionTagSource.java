@@ -40,7 +40,9 @@ public interface FunctionTagSource {
 
             @Override
             public List<Identifier> functions(Identifier tag) {
-                return library.getTag(tag).stream().map(CommandFunction::id).toList();
+                return library.getTag(tag)
+                        .map(functions -> functions.stream().map(CommandFunction::id).toList())
+                        .orElse(List.of());
             }
 
             @Override
@@ -60,7 +62,9 @@ public interface FunctionTagSource {
 
             @Override
             public List<Identifier> functions(Identifier tag) {
-                return manager.getTag(tag).stream().map(CommandFunction::id).toList();
+                return manager.getTag(tag)
+                        .map(functions -> functions.stream().map(CommandFunction::id).toList())
+                        .orElse(List.of());
             }
 
             @Override

@@ -669,7 +669,7 @@ class ExtractionIntegrationTest {
         for (JsonObject entry : objects(index.getAsJsonArray("templates"))) {
             jigsaws += entry.get("jigsaw_count").getAsInt();
         }
-        assertEquals(4_272, jigsaws, "jigsaw blocks disappeared from the template index");
+        assertEquals(4_263, jigsaws, "jigsaw blocks disappeared from the template index");
 
         Path directory = output.resolve("structures/templates");
         try (Stream<Path> stream = Files.walk(directory)) {

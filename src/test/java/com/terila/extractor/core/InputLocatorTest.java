@@ -136,8 +136,10 @@ class InputLocatorTest {
     void discoveryNeverThrows() {
         InputLocator.reportsRoot();
         InputLocator.clientJar();
+        // version() is the file-system id ("26.4-rc-1"), not the display name ("26.4 Release
+        // Candidate 1") — jar and config paths are built from it.
         assertEquals(InputLocator.version(),
-                net.minecraft.SharedConstants.getCurrentVersion().name());
+                net.minecraft.SharedConstants.getCurrentVersion().id());
     }
 
     /**

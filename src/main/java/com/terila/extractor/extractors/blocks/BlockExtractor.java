@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.core.BlockPos;
 
@@ -86,6 +87,9 @@ public final class BlockExtractor extends AbstractExtractor {
                                        int precision) {
         Map<Block, List<String>> harvestTools = harvestTools(registry);
         Set<Block> withBlockEntity = blocksWithBlockEntity(registry);
+        // 26.4 resolves block sounds through the BLOCK_SOUND_SET datapack registry.
+        Registry<BlockSoundSet> soundSets =
+                context.registry(Registries.BLOCK_SOUND_SET).orElse(null);
 
         List<Map.Entry<Identifier, Block>> entries = new ArrayList<>(registry.entrySet().stream()
                 .map(entry -> Map.entry(entry.getKey().identifier(), entry.getValue()))
@@ -97,7 +101,7 @@ public final class BlockExtractor extends AbstractExtractor {
             Block block = entry.getValue();
             try {
                 blocks.add(describe(registry, entry.getKey(), block, harvestTools, withBlockEntity,
-                        precision));
+                        soundSets, precision));
             } catch (RuntimeException failure) {
                 context.errors().error("BLOCK_EXTRACTION_FAILED", "blocks",
                         entry.getKey().toString(), null, String.valueOf(failure));
@@ -189,10 +193,10 @@ public final class BlockExtractor extends AbstractExtractor {
     /** Assembles one block's catalogue entry from the parts below. */
     private static BlockData describe(Registry<Block> registry, Identifier id, Block block,
                                       Map<Block, List<String>> harvestTools, Set<Block> withBlockEntity,
-                                      int precision) {
+                                      Registry<BlockSoundSet> soundSets, int precision) {
         BlockState defaultState = block.defaultBlockState();
         StateSpan span = describeStates(id, block);
-        Physics physics = describePhysics(block, defaultState, precision);
+        Physics physics = describePhysics(block, defaultState, soundSets, precision);
         Behaviour behaviour = describeBehaviour(defaultState);
         Interaction interaction = describeInteraction(defaultState, withBlockEntity.contains(block));
 
@@ -263,7 +267,8 @@ public final class BlockExtractor extends AbstractExtractor {
      * <p>The destroy speed is queried against an empty world, which is what makes it a property of
      * the block alone rather than of where it happens to stand.
      */
-    private static Physics describePhysics(Block block, BlockState defaultState, int precision) {
+    private static Physics describePhysics(Block block, BlockState defaultState,
+                                           Registry<BlockSoundSet> soundSets, int precision) {
         return new Physics(
                 MathUtil.round(defaultState.getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO),
                         precision),
@@ -272,7 +277,7 @@ public final class BlockExtractor extends AbstractExtractor {
                 MathUtil.round(block.getJumpFactor(), precision),
                 MathUtil.round(block.getSpeedFactor(), precision),
                 defaultState.getLightEmission(),
-                soundTypeName(defaultState),
+                soundTypeName(defaultState, soundSets),
                 ColorUtil.toHex(block.defaultMapColor().col)
         );
     }
@@ -415,10 +420,19 @@ public final class BlockExtractor extends AbstractExtractor {
     }
 
     /** Sound group identified by the identifier of its break sound. */
-    private static String soundTypeName(BlockState state) {
-        var soundEvent = state.getSoundType().getBreakSound();
-        Identifier key = BuiltInRegistries.SOUND_EVENT.getKey(soundEvent);
-        return key != null ? key.toString() : null;
+    private static String soundTypeName(BlockState state, Registry<BlockSoundSet> soundSets) {
+        // 26.4 moved block sounds into the BLOCK_SOUND_SET registry: a state names its sound set by
+        // key, and the set carries Optional<Holder<SoundEvent>> slots instead of a SoundType record.
+        if (soundSets == null) {
+            return null;
+        }
+        return state.getSounds()
+                .map(soundSets::getValue)
+                .flatMap(BlockSoundSet::breakSound)
+                .map(Holder::value)
+                .map(sound -> BuiltInRegistries.SOUND_EVENT.getKey(sound))
+                .map(Identifier::toString)
+                .orElse(null);
     }
 }
 

@@ -413,8 +413,8 @@ public final class StructureTemplateExtractor extends AbstractExtractor {
      */
     private static int[] reloadedSize(CompoundTag tag) {
         try {
-            StructureTemplate probe = new StructureTemplate();
-            probe.load(BuiltInRegistries.BLOCK, tag);
+            // 26.4 made the constructor private; load() is the factory the game itself uses.
+            StructureTemplate probe = StructureTemplate.load(BuiltInRegistries.BLOCK, tag);
             var loaded = probe.getSize();
             if (loaded == null) {
                 return null;
