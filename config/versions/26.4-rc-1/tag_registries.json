@@ -1,20 +1,21 @@
 {
   "protocol": 1073742176,
   "client_tag_registries": [
+    "minecraft:worldgen/biome",
+    "minecraft:potion",
+    "minecraft:instrument",
+    "minecraft:point_of_interest_type",
+    "minecraft:timeline",
     "minecraft:banner_pattern",
-    "minecraft:block",
-    "minecraft:damage_type",
-    "minecraft:dialog",
-    "minecraft:enchantment",
     "minecraft:entity_type",
     "minecraft:fluid",
+    "minecraft:block_sound_set",
     "minecraft:game_event",
-    "minecraft:instrument",
-    "minecraft:item",
     "minecraft:painting_variant",
-    "minecraft:point_of_interest_type",
-    "minecraft:potion",
-    "minecraft:timeline",
-    "minecraft:worldgen/biome"
+    "minecraft:enchantment",
+    "minecraft:item",
+    "minecraft:damage_type",
+    "minecraft:dialog",
+    "minecraft:block"
   ]
 }

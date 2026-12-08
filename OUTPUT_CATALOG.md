@@ -1,7 +1,7 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2026-12-06 21:52:08 UTC** · run time **10.9 s**
+> Last extraction: **2026-12-08 17:55:48 UTC** · run time **41.7 s**
 >
 > Target: **Minecraft 26.4 Release Candidate 1** · protocol **1073742176** · data pack **129.0** · world version **5134**
 
@@ -11,18 +11,18 @@
 
 | Measure | Value |
 | --- | ---: |
-| Successful extractors | 119 / 119 |
-| Reported entries | 58,119 |
-| Output files | 10,715 |
-| JSON documents | 10,554 |
-| NBT payloads | 160 |
-| NBT registries | 155 |
-| Packet structures | 235 |
-| Packet fields | 592 |
-| Total output size | 242.9 MiB |
-| Schema validation | 3,222 / 3,222 |
+| Successful extractors | 120 / 120 |
+| Reported entries | 59,265 |
+| Output files | 10,878 |
+| JSON documents | 10,713 |
+| NBT payloads | 164 |
+| NBT registries | 159 |
+| Packet structures | 238 |
+| Packet fields | 596 |
+| Total output size | 247.6 MiB |
+| Schema validation | 3,252 / 3,252 |
 | Schema definitions | 50 |
-| Errors / warnings | 5 / 1 |
+| Errors / warnings | 0 / 0 |
 
 **Coverage note:** `tags/by_entry.json` is a separate side output and is not added to the `_meta.total_entries` counter; it holds **3,542** tagged entries and **20,676** tag memberships. `gameplay/` documents **59** rules and **48** potions with **47** effects. `packets/structures.json` explains **264** packet occurrences as **238** structures, **237** classes and **596** fields; **264** of **264** payloads carry a resolved codec, **1** has none and **0** is unresolved. The handshake surface covers **4** feature flags and **1** known packs. The block entity mapping covers **191** blocks with **49** block entity types.
 
@@ -32,31 +32,31 @@
 
 | Folder | Files | Size | Contents |
 | --- | ---: | ---: | --- |
-| (root) | 3 | 39.4 KiB | Run summary, the error/warning log and the schema validation report. |
-| `advancements/` | 2 | 2.7 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
-| `assets/` | 7,331 | 6.1 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
-| `blocks/` | 1,293 | 41.1 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
-| `commands/` | 3 | 2.0 MiB | Live command tree JSON, the game's own command report and the framed NBT tree. |
+| (root) | 3 | 39.9 KiB | Run summary, the error/warning log and the schema validation report. |
+| `advancements/` | 2 | 2.8 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
+| `assets/` | 7,460 | 6.2 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
+| `blocks/` | 1,318 | 44.0 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
+| `commands/` | 3 | 2.4 MiB | Live command tree JSON, the game's own command report and the framed NBT tree. |
 | `damage_types/` | 1 | 11.3 KiB | Damage type definitions. |
-| `enchantments/` | 2 | 69.6 KiB | Enchantment definitions and their effect components. |
-| `entities/` | 4 | 74.6 KiB | Entity catalog, attribute table, metadata types and pose list. |
-| `functions/` | 1 | 948 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
-| `gameplay/` | 2 | 35.5 KiB | Game rule and potion/effect catalogs. |
+| `enchantments/` | 2 | 69.7 KiB | Enchantment definitions and their effect components. |
+| `entities/` | 4 | 75.3 KiB | Entity catalog, attribute table, metadata types and pose list. |
+| `functions/` | 1 | 975 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
+| `gameplay/` | 2 | 36.3 KiB | Game rule and potion/effect catalogs. |
 | `item_modifiers/` | 1 | 2.8 KiB | Item modifier definitions; vanilla ships none, so an annotated empty document. |
 | `items/` | 6 | 5.1 MiB | Item catalog, component maps, food, tools and enchantability documents. |
 | `loot/` | 3 | 2.1 MiB | Loot tables, the per-block loot index and a counted id + NBT wire stream. |
-| `misc/` | 51 | 328.6 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
-| `packets/` | 2 | 510.6 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
-| `predicates/` | 1 | 4.9 KiB | Predicate definitions. |
-| `protocol/` | 4 | 46.8 KiB | Version/protocol summary, feature flags, known packs and the JSON-RPC surface. |
-| `recipes/` | 5 | 2.3 MiB | Every recipe definition, its type groups and a counted id + NBT wire stream. |
-| `registries/` | 313 | 12.2 MiB | Registry manifest, one dump per registry, each registry's direct registry_data wire payload, the game report and the data pack formats. |
+| `misc/` | 52 | 336.1 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
+| `packets/` | 2 | 520.3 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
+| `predicates/` | 1 | 4.6 KiB | Predicate definitions. |
+| `protocol/` | 4 | 47.0 KiB | Version/protocol summary, feature flags, known packs and the JSON-RPC surface. |
+| `recipes/` | 5 | 2.4 MiB | Every recipe definition, its type groups and a counted id + NBT wire stream. |
+| `registries/` | 321 | 12.7 MiB | Registry manifest, one dump per registry, each registry's direct registry_data wire payload, the game report and the data pack formats. |
 | `structures/` | 1,512 | 67.9 MiB | Structure index and the resolved JSON of every NBT template. |
-| `tags/` | 12 | 3.1 MiB | Curated tag documents, the all-registry tag sweep, the inverse membership index and the raw update_tags wire payload. |
+| `tags/` | 12 | 3.2 MiB | Curated tag documents, the all-registry tag sweep, the inverse membership index and the raw update_tags wire payload. |
 | `translations/` | 148 | 90.7 MiB | Language tables, the key inventory, the locale manifest and one document per locale. |
-| `trims/` | 2 | 7.7 KiB | Trim material and trim pattern definitions. |
-| `worldgen/` | 13 | 6.9 MiB | Biome, feature, structure, density function and other world generation documents. |
-| **Total** | **10,715** | **242.9 MiB** | **All output** |
+| `trims/` | 2 | 7.8 KiB | Trim material and trim pattern definitions. |
+| `worldgen/` | 13 | 7.0 MiB | Biome, feature, structure, density function and other world generation documents. |
+| **Total** | **10,878** | **247.6 MiB** | **All output** |
 
 ### Coverage details
 
@@ -64,11 +64,11 @@
 - **Items:** 1,686 items with component maps, component defaults, food, tool and enchantability documents; the game's own per-item component report is compared against every map (25,152 assignments over 70 distinct components).
 - **Registries:** 159 registries (62 data pack, 97 built-in); the dumps hold 14,953 entries.
 - **Structures:** 1,511 templates; every palette, block position, block entity and entity is preserved.
-- **Tags:** 20 tag registries, 883 tags and 20,156 resolved values.
-- **Translations:** 145 locales including `en_us`, the full key inventory (1,815 registry keys) and per-locale coverage in the manifest.
-- **Assets:** 11,603 assets in the index; 7,329 JSON assets mirrored under their original paths and 4,274 binary assets listed with size and SHA-256 (3,961 distinct contents).
-- **Packets:** 260 occurrences across 235 structures, 234 classes and 592 fields; 260 payloads resolved, 1 packet without a codec, 0 unresolved.
-- **NBT:** 160 files (6,230,224 bytes) written uncompressed and unframed. 155 of them are direct `registry_data` payloads; 60 data pack registries carry entry NBT, while built-in registries carry `has_nbt=0` and their identity. `tags/all.nbt` is the direct `update_tags` payload, the `.nbt` files under `recipes/`, `loot/` and `advancements/` are counted `id + NBT` streams, and `commands/tree.nbt` is a single VarInt-length-framed command tree. Every payload is produced from the game codecs through `NbtOps`, never through a JSON round trip.
+- **Tags:** 21 tag registries, 917 tags and 20,676 resolved values.
+- **Translations:** 145 locales including `en_us`, the full key inventory (1,843 registry keys) and per-locale coverage in the manifest.
+- **Assets:** 11,785 assets in the index; 7,458 JSON assets mirrored under their original paths and 4,327 binary assets listed with size and SHA-256 (4,012 distinct contents).
+- **Packets:** 264 occurrences across 238 structures, 237 classes and 596 fields; 264 payloads resolved, 1 packet without a codec, 0 unresolved.
+- **NBT:** 164 files (6,446,993 bytes) written uncompressed and unframed. 159 of them are direct `registry_data` payloads; 62 data pack registries carry entry NBT, while built-in registries carry `has_nbt=0` and their identity. `tags/all.nbt` is the direct `update_tags` payload, the `.nbt` files under `recipes/`, `loot/` and `advancements/` are counted `id + NBT` streams, and `commands/tree.nbt` is a single VarInt-length-framed command tree. Every payload is produced from the game codecs through `NbtOps`, never through a JSON round trip.
 
 ## Packet structures
 
@@ -705,7 +705,7 @@ Output location: `build/extractor_output`. The catalog is assembled from `_meta.
 ## Appendix: full file list
 
 <details>
-<summary><strong>Show all 10,715 files</strong></summary>
+<summary><strong>Show all 10,878 files</strong></summary>
 
 ```text
 _errors.json
