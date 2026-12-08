@@ -7,7 +7,7 @@
 Extracts the nearly **complete** Minecraft data set — every registry, every data pack file, every structure
 template, every protocol table and the whole resource pack — into JSON consumed by the Terila server.
 
-Current target: **Minecraft 26.4-rc-1** (protocol 1073742176, data pack 129.0, world version 5134).
+Current target: **Minecraft 26.4** (protocol 778, data pack 129.0, world version 5136).
 
 ## Quick start
 
