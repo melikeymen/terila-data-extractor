@@ -1,7 +1,7 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2026-12-08 19:03:20 UTC** · run time **59.4 s**
+> Last extraction: **2026-12-08 19:30:14 UTC** · run time **10.3 s**
 >
 > Target: **Minecraft 26.4** · protocol **778** · data pack **129.0** · world version **5136**
 
@@ -22,7 +22,7 @@
 | Total output size | 247.6 MiB |
 | Schema validation | 3,252 / 3,252 |
 | Schema definitions | 50 |
-| Errors / warnings | 0 / 1 |
+| Errors / warnings | 0 / 0 |
 
 **Coverage note:** `tags/by_entry.json` is a separate side output and is not added to the `_meta.total_entries` counter; it holds **3,542** tagged entries and **20,676** tag memberships. `gameplay/` documents **59** rules and **48** potions with **47** effects. `packets/structures.json` explains **264** packet occurrences as **238** structures, **237** classes and **596** fields; **264** of **264** payloads carry a resolved codec, **1** has none and **0** is unresolved. The handshake surface covers **4** feature flags and **1** known packs. The block entity mapping covers **191** blocks with **49** block entity types.
 
@@ -32,7 +32,7 @@
 
 | Folder | Files | Size | Contents |
 | --- | ---: | ---: | --- |
-| (root) | 3 | 40.1 KiB | Run summary, the error/warning log and the schema validation report. |
+| (root) | 3 | 39.8 KiB | Run summary, the error/warning log and the schema validation report. |
 | `advancements/` | 2 | 2.8 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
 | `assets/` | 7,460 | 6.2 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
 | `blocks/` | 1,318 | 44.0 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
