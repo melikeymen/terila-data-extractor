@@ -8,7 +8,7 @@ import com.mojang.serialization.JsonOps;
 import com.terila.extractor.core.AbstractExtractor;
 import com.terila.extractor.core.DataType;
 import com.terila.extractor.core.ExtractorContext;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.terila.extractor.version.Versions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
@@ -19,7 +19,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -413,14 +412,9 @@ public final class StructureTemplateExtractor extends AbstractExtractor {
      */
     private static int[] reloadedSize(CompoundTag tag) {
         try {
-            // 26.4 made the constructor private; load() is the factory the game itself uses.
-            StructureTemplate probe = StructureTemplate.load(BuiltInRegistries.BLOCK, tag);
-            var loaded = probe.getSize();
-            if (loaded == null) {
-                return null;
-            }
-            int[] size = {loaded.getX(), loaded.getY(), loaded.getZ()};
-            return size[0] == 0 && size[1] == 0 && size[2] == 0 ? null : size;
+            // How the game turns a template tag into a loaded StructureTemplate changed in 26.4; the
+            // version adapter owns that difference.
+            return Versions.current().structureTemplateSize(tag);
         } catch (RuntimeException incomplete) {
             // A template the game cannot load is still dumped from its raw tags.
             return null;

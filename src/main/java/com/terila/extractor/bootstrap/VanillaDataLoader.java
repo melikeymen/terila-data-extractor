@@ -5,7 +5,7 @@ import com.terila.extractor.core.ExtractorLogger;
 import com.terila.extractor.core.FunctionTagSource;
 import com.terila.extractor.core.PackReader;
 import com.terila.extractor.core.ResourcePackReader;
-import com.terila.extractor.util.CommandTrees;
+import com.terila.extractor.version.Versions;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.LayeredRegistryAccess;
@@ -154,14 +154,15 @@ public final class VanillaDataLoader implements AutoCloseable {
         RegistryAccess.Frozen access = reloadable.layers().compositeAccess();
         log.info("loaded %d registries, %d recipes, %d commands in %s (data %s / server %s)",
                 access.listRegistryKeys().count(), serverResources.getRecipeManager().getRecipes().size(),
-                CommandTrees.vanillaDispatcher().getRoot().getChildren().size(),
+                Versions.current().commandDispatcher(serverResources.getCommands())
+                        .map(dispatcher -> dispatcher.getRoot().getChildren().size()).orElse(0),
                 millis(start, System.nanoTime()),
                 millis(start, dataLoaded), millis(dataLoaded, serverLoaded));
 
         return new VanillaDataLoader(resources, access, reloadable.layers(),
                 serverResources.fullRegistries(), serverResources.getRecipeManager(),
                 serverResources.getCommands(),
-                FunctionTagSource.of(serverResources.getFunctionLibrary()));
+                Versions.current().functionTags(serverResources.getFunctionLibrary()));
     }
 
     /** The packs to load: vanilla first, then each datapack in order so later packs win. */

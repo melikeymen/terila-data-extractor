@@ -5,6 +5,8 @@ import com.terila.extractor.core.DataExtractor;
 import com.terila.extractor.core.DataType;
 import com.terila.extractor.extractors.registry.CodecRegistryDumpExtractor;
 import com.terila.extractor.extractors.registry.IdentityRegistryDumpExtractor;
+import com.terila.extractor.version.MiscRegistrySpec;
+import com.terila.extractor.version.Versions;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -112,11 +114,12 @@ public final class MiscRegistryExtractors {
         extractors.add(identity("block_predicate_types", "misc/block_predicate_types.json",
                 Registries.BLOCK_PREDICATE_TYPE));
         extractors.add(identity("pos_rule_tests", "misc/pos_rule_tests.json", Registries.POS_RULE_TEST));
-        // 26.4 turned rule tests into codec entries (RULE_TEST_TYPE) and added block-entity rule
-        // modifiers for the data-driven dispenser rework.
-        extractors.add(identity("rule_test_types", "misc/rule_test_types.json", Registries.RULE_TEST_TYPE));
-        extractors.add(identity("rule_block_entity_modifier_types",
-                "misc/rule_block_entity_modifier_types.json", Registries.RULE_BLOCK_ENTITY_MODIFIER));
+        // The rule-test registries are the one slice of this table that changed shape in 26.4
+        // (RULE_TEST became the codec registry RULE_TEST_TYPE plus RULE_BLOCK_ENTITY_MODIFIER), so
+        // the version adapter names them.
+        for (MiscRegistrySpec spec : Versions.current().ruleTestRegistries()) {
+            extractors.add(identityRuleTest(spec));
+        }
         // 26.3 folded ConfiguredFeature into Feature, so FEATURE is the configured feature registry
         // (dumped as worldgen/features). The type vocabulary is FEATURE_TYPE.
         extractors.add(identity("feature_types", "misc/feature_types.json", Registries.FEATURE_TYPE));
@@ -139,6 +142,19 @@ public final class MiscRegistryExtractors {
 
     private static <T> DataExtractor identity(String name, String path, ResourceKey<Registry<T>> key) {
         return new IdentityRegistryDumpExtractor<>(name, DataType.MISC, path, key);
+    }
+
+    /**
+     * Builds an identity dump for a version-supplied registry key.
+     *
+     * <p>The spec carries the key as a wildcard because the list mixes registries of different
+     * element types; the extractor only reads entries through the registry, so the erased key is
+     * safe here.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static DataExtractor identityRuleTest(MiscRegistrySpec spec) {
+        return new IdentityRegistryDumpExtractor(spec.name(), DataType.MISC, spec.path(),
+                (ResourceKey) spec.registry());
     }
 }
 

@@ -1,10 +1,7 @@
 package com.terila.extractor.core;
 
 // Written by AI
-import net.minecraft.commands.functions.CommandFunction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.ServerFunctionLibrary;
-import net.minecraft.server.ServerFunctionManager;
 
 import java.util.List;
 
@@ -17,7 +14,9 @@ import java.util.List;
  * asks the same runtime that executes functions.
  *
  * <p>Both entry points provide an implementation: the head-less loader wraps
- * {@link ServerFunctionLibrary}, while the in-game entry point wraps {@link ServerFunctionManager}.
+ * {@code ServerFunctionLibrary}, while the in-game entry point wraps {@code ServerFunctionManager}.
+ * The wrappers live in the version adapters ({@code Versions.current().functionTags(...)}) because
+ * the tag lookup's return type changed between Minecraft versions.
  */
 public interface FunctionTagSource {
 
@@ -29,53 +28,4 @@ public interface FunctionTagSource {
 
     /** Number of loaded function sources, including functions not referenced by any tag. */
     int functionCount();
-
-    /** Adapts the head-less server resource's function library. */
-    static FunctionTagSource of(ServerFunctionLibrary library) {
-        return new FunctionTagSource() {
-            @Override
-            public Iterable<Identifier> tagIds() {
-                return library.getAvailableTags();
-            }
-
-            @Override
-            public List<Identifier> functions(Identifier tag) {
-                return library.getTag(tag)
-                        .map(functions -> functions.stream().map(CommandFunction::id).toList())
-                        .orElse(List.of());
-            }
-
-            @Override
-            public int functionCount() {
-                return library.getFunctions().size();
-            }
-        };
-    }
-
-    /** Adapts a running server's function manager. */
-    static FunctionTagSource of(ServerFunctionManager manager) {
-        return new FunctionTagSource() {
-            @Override
-            public Iterable<Identifier> tagIds() {
-                return manager.getTagNames();
-            }
-
-            @Override
-            public List<Identifier> functions(Identifier tag) {
-                return manager.getTag(tag)
-                        .map(functions -> functions.stream().map(CommandFunction::id).toList())
-                        .orElse(List.of());
-            }
-
-            @Override
-            public int functionCount() {
-                int count = 0;
-                for (Identifier ignored : manager.getFunctionNames()) {
-                    count++;
-                }
-                return count;
-            }
-        };
-    }
 }
-

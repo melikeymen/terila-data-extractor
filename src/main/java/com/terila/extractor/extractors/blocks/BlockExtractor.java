@@ -12,6 +12,7 @@ import com.terila.extractor.extractors.blocks.model.BlockStateData;
 import com.terila.extractor.util.ColorUtil;
 import com.terila.extractor.util.MathUtil;
 import com.terila.extractor.util.TextUtil;
+import com.terila.extractor.version.Versions;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,7 +25,6 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.core.BlockPos;
 
@@ -87,10 +87,6 @@ public final class BlockExtractor extends AbstractExtractor {
                                        int precision) {
         Map<Block, List<String>> harvestTools = harvestTools(registry);
         Set<Block> withBlockEntity = blocksWithBlockEntity(registry);
-        // 26.4 resolves block sounds through the BLOCK_SOUND_SET datapack registry.
-        Registry<BlockSoundSet> soundSets =
-                context.registry(Registries.BLOCK_SOUND_SET).orElse(null);
-
         List<Map.Entry<Identifier, Block>> entries = new ArrayList<>(registry.entrySet().stream()
                 .map(entry -> Map.entry(entry.getKey().identifier(), entry.getValue()))
                 .toList());
@@ -101,7 +97,7 @@ public final class BlockExtractor extends AbstractExtractor {
             Block block = entry.getValue();
             try {
                 blocks.add(describe(registry, entry.getKey(), block, harvestTools, withBlockEntity,
-                        soundSets, precision));
+                        precision, context));
             } catch (RuntimeException failure) {
                 context.errors().error("BLOCK_EXTRACTION_FAILED", "blocks",
                         entry.getKey().toString(), null, String.valueOf(failure));
@@ -193,10 +189,10 @@ public final class BlockExtractor extends AbstractExtractor {
     /** Assembles one block's catalogue entry from the parts below. */
     private static BlockData describe(Registry<Block> registry, Identifier id, Block block,
                                       Map<Block, List<String>> harvestTools, Set<Block> withBlockEntity,
-                                      Registry<BlockSoundSet> soundSets, int precision) {
+                                      int precision, ExtractorContext context) {
         BlockState defaultState = block.defaultBlockState();
         StateSpan span = describeStates(id, block);
-        Physics physics = describePhysics(block, defaultState, soundSets, precision);
+        Physics physics = describePhysics(block, defaultState, precision, context);
         Behaviour behaviour = describeBehaviour(defaultState);
         Interaction interaction = describeInteraction(defaultState, withBlockEntity.contains(block));
 
@@ -268,7 +264,7 @@ public final class BlockExtractor extends AbstractExtractor {
      * the block alone rather than of where it happens to stand.
      */
     private static Physics describePhysics(Block block, BlockState defaultState,
-                                           Registry<BlockSoundSet> soundSets, int precision) {
+                                           int precision, ExtractorContext context) {
         return new Physics(
                 MathUtil.round(defaultState.getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO),
                         precision),
@@ -277,7 +273,7 @@ public final class BlockExtractor extends AbstractExtractor {
                 MathUtil.round(block.getJumpFactor(), precision),
                 MathUtil.round(block.getSpeedFactor(), precision),
                 defaultState.getLightEmission(),
-                soundTypeName(defaultState, soundSets),
+                Versions.current().breakSoundName(defaultState, context),
                 ColorUtil.toHex(block.defaultMapColor().col)
         );
     }
@@ -419,20 +415,5 @@ public final class BlockExtractor extends AbstractExtractor {
         return property.getName((T) value);
     }
 
-    /** Sound group identified by the identifier of its break sound. */
-    private static String soundTypeName(BlockState state, Registry<BlockSoundSet> soundSets) {
-        // 26.4 moved block sounds into the BLOCK_SOUND_SET registry: a state names its sound set by
-        // key, and the set carries Optional<Holder<SoundEvent>> slots instead of a SoundType record.
-        if (soundSets == null) {
-            return null;
-        }
-        return state.getSounds()
-                .map(soundSets::getValue)
-                .flatMap(BlockSoundSet::breakSound)
-                .map(Holder::value)
-                .map(sound -> BuiltInRegistries.SOUND_EVENT.getKey(sound))
-                .map(Identifier::toString)
-                .orElse(null);
-    }
 }
 

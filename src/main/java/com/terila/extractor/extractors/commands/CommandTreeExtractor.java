@@ -8,15 +8,13 @@ import com.terila.extractor.core.AbstractExtractor;
 import com.terila.extractor.core.DataType;
 import com.terila.extractor.core.ExtractorContext;
 import com.terila.extractor.core.RawNbtWriter;
-import com.terila.extractor.util.CommandTrees;
 import com.terila.extractor.util.WireFormat;
+import com.terila.extractor.version.Versions;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.arguments.SerializableArgument;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 
@@ -45,9 +43,14 @@ public final class CommandTreeExtractor extends AbstractExtractor {
 
     @Override
     public int extract(ExtractorContext context) throws IOException {
-        // 26.4 keeps the dispatcher inside Commands' parse/suggestion boxes, so the tree is rebuilt
-        // through the same registration entry point the server uses instead of read back from it.
-        CommandDispatcher<CommandSourceStack> dispatcher = CommandTrees.vanillaDispatcher();
+        CommandDispatcher<CommandSourceStack> dispatcher = Versions.current()
+                .commandDispatcher(context.commands().orElse(null))
+                .orElse(null);
+        if (dispatcher == null) {
+            context.errors().warning("COMMANDS_UNAVAILABLE", name(), null,
+                    "The command dispatcher requires a loaded server; skipped in this environment");
+            return 0;
+        }
         CommandNode<CommandSourceStack> root = dispatcher.getRoot();
 
         // The tree is written recursively, so the entry count is every node, not just the top level.
@@ -123,19 +126,11 @@ public final class CommandTreeExtractor extends AbstractExtractor {
         } else if (node instanceof ArgumentCommandNode<CommandSourceStack, ?> argument) {
             json.addProperty("type", "argument");
             var argumentType = argument.getType();
-            // 26.4 replaced ArgumentTypeInfos with SerializableArgument types held by the
-            // COMMAND_ARGUMENT_TYPE registry; unwrap the brigadier type to find its registry name.
-            String parser = null;
-            try {
-                var key = BuiltInRegistries.COMMAND_ARGUMENT_TYPE
-                        .getKey(SerializableArgument.unwrapOrThrow(argumentType).type());
-                if (key != null) {
-                    parser = key.toString();
-                }
-            } catch (RuntimeException notSerializable) {
-                // A raw brigadier type has no registry entry; fall through to the class name.
-            }
-            json.addProperty("parser", parser != null ? parser : argumentType.getClass().getSimpleName());
+            // How an argument type maps back to a COMMAND_ARGUMENT_TYPE registry name changed in
+            // 26.4; the version adapter owns that difference.
+            String parserName = Versions.current().argumentParserName(argumentType);
+            json.addProperty("parser",
+                    parserName != null ? parserName : argumentType.getClass().getSimpleName());
             json.addProperty("parser_class", argumentType.getClass().getSimpleName());
 
             Collection<String> examples = argumentType.getExamples();
