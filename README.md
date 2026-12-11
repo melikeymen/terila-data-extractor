@@ -1,6 +1,6 @@
 # Terila Data Extractor
 
-![Static Badge](https://img.shields.io/badge/version-26.4--rc--1-blue)
+![Static Badge](https://img.shields.io/badge/version-26.4-blue)
 ![AI-assisted](https://img.shields.io/badge/AI--assisted-heavy-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
