@@ -1,7 +1,7 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2026-12-11 13:22:03 UTC** · run time **76.3 s**
+> Last extraction: **2026-12-11 13:51:58 UTC** · run time **7.2 s**
 >
 > Target: **Minecraft 26.4** · protocol **778** · data pack **129.0** · world version **5136**
 
@@ -32,7 +32,7 @@
 
 | Folder | Files | Size | Contents |
 | --- | ---: | ---: | --- |
-| (root) | 3 | 39.9 KiB | Run summary, the error/warning log and the schema validation report. |
+| (root) | 3 | 39.8 KiB | Run summary, the error/warning log and the schema validation report. |
 | `advancements/` | 2 | 2.8 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
 | `assets/` | 7,460 | 6.2 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
 | `blocks/` | 1,318 | 44.0 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
