@@ -1,7 +1,7 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2026-12-27 13:40:42 UTC** · run time **47.0 s**
+> Last extraction: **2026-12-27 16:33:21 UTC** · run time **13.1 s**
 >
 > Target: **Minecraft 26.4.1** · protocol **779** · data pack **129.0** · world version **5141**
 
@@ -11,20 +11,20 @@
 
 | Measure | Value |
 | --- | ---: |
-| Successful extractors | 119 / 119 |
-| Reported entries | 59,035 |
-| Output files | 10,877 |
-| JSON documents | 10,712 |
+| Successful extractors | 120 / 120 |
+| Reported entries | 59,265 |
+| Output files | 10,878 |
+| JSON documents | 10,713 |
 | NBT payloads | 164 |
 | NBT registries | 159 |
-| Packet structures | 233 |
-| Packet fields | 588 |
-| Total output size | 246.5 MiB |
-| Schema validation | 3,251 / 3,251 |
+| Packet structures | 238 |
+| Packet fields | 596 |
+| Total output size | 247.6 MiB |
+| Schema validation | 3,252 / 3,252 |
 | Schema definitions | 50 |
-| Errors / warnings | 0 / 4 |
+| Errors / warnings | 0 / 0 |
 
-**Coverage note:** `tags/by_entry.json` is a separate side output and is not added to the `_meta.total_entries` counter; it holds **3,542** tagged entries and **20,676** tag memberships. `gameplay/` documents **59** rules and **48** potions with **47** effects. `packets/structures.json` explains **260** packet occurrences as **233** structures, **232** classes and **588** fields; **258** of **260** payloads carry a resolved codec, **1** has none and **2** is unresolved. The handshake surface covers **4** feature flags and **1** known packs. The block entity mapping covers **191** blocks with **49** block entity types.
+**Coverage note:** `tags/by_entry.json` is a separate side output and is not added to the `_meta.total_entries` counter; it holds **3,542** tagged entries and **20,676** tag memberships. `gameplay/` documents **59** rules and **48** potions with **47** effects. `packets/structures.json` explains **264** packet occurrences as **238** structures, **237** classes and **596** fields; **264** of **264** payloads carry a resolved codec, **1** has none and **0** is unresolved. The handshake surface covers **4** feature flags and **1** known packs. The block entity mapping covers **191** blocks with **49** block entity types.
 
 ## Data catalog
 
@@ -32,43 +32,43 @@
 
 | Folder | Files | Size | Contents |
 | --- | ---: | ---: | --- |
-| (root) | 3 | 40.8 KiB | Run summary, the error/warning log and the schema validation report. |
+| (root) | 3 | 39.8 KiB | Run summary, the error/warning log and the schema validation report. |
 | `advancements/` | 2 | 2.8 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
 | `assets/` | 7,460 | 6.2 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
-| `blocks/` | 1,318 | 43.5 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
-| `commands/` | 3 | 2.0 MiB | Live command tree JSON, the game's own command report and the framed NBT tree. |
+| `blocks/` | 1,318 | 44.0 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
+| `commands/` | 3 | 2.4 MiB | Live command tree JSON, the game's own command report and the framed NBT tree. |
 | `damage_types/` | 1 | 11.3 KiB | Damage type definitions. |
 | `enchantments/` | 2 | 69.7 KiB | Enchantment definitions and their effect components. |
 | `entities/` | 4 | 75.2 KiB | Entity catalog, attribute table, metadata types and pose list. |
 | `functions/` | 1 | 950 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
 | `gameplay/` | 2 | 36.3 KiB | Game rule and potion/effect catalogs. |
 | `item_modifiers/` | 1 | 2.8 KiB | Item modifier definitions; vanilla ships none, so an annotated empty document. |
-| `items/` | 6 | 5.0 MiB | Item catalog, component maps, food, tools and enchantability documents. |
+| `items/` | 6 | 5.1 MiB | Item catalog, component maps, food, tools and enchantability documents. |
 | `loot/` | 3 | 2.1 MiB | Loot tables, the per-block loot index and a counted id + NBT wire stream. |
-| `misc/` | 51 | 334.2 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
-| `packets/` | 2 | 511.0 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
+| `misc/` | 52 | 334.9 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
+| `packets/` | 2 | 520.3 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
 | `predicates/` | 1 | 4.5 KiB | Predicate definitions. |
 | `protocol/` | 4 | 46.9 KiB | Version/protocol summary, feature flags, known packs and the JSON-RPC surface. |
 | `recipes/` | 5 | 2.4 MiB | Every recipe definition, its type groups and a counted id + NBT wire stream. |
 | `registries/` | 321 | 12.7 MiB | Registry manifest, one dump per registry, each registry's direct registry_data wire payload, the game report and the data pack formats. |
 | `structures/` | 1,512 | 67.9 MiB | Structure index and the resolved JSON of every NBT template. |
 | `tags/` | 12 | 3.2 MiB | Curated tag documents, the all-registry tag sweep, the inverse membership index and the raw update_tags wire payload. |
-| `translations/` | 148 | 90.6 MiB | Language tables, the key inventory, the locale manifest and one document per locale. |
+| `translations/` | 148 | 90.7 MiB | Language tables, the key inventory, the locale manifest and one document per locale. |
 | `trims/` | 2 | 7.7 KiB | Trim material and trim pattern definitions. |
 | `worldgen/` | 13 | 7.0 MiB | Biome, feature, structure, density function and other world generation documents. |
-| **Total** | **10,877** | **246.5 MiB** | **All output** |
+| **Total** | **10,878** | **247.6 MiB** | **All output** |
 
 ### Coverage details
 
-- **Blocks:** 1,286 blocks with their properties, materials, sounds and shapes; 35,723 block states with a complete state id table (highest id 35,722).
-- **Items:** 1,686 items with component maps, component defaults, food, tool and enchantability documents; the game's own per-item component report is compared against every map (23,072 assignments over 69 distinct components).
+- **Blocks:** 1,311 blocks with their properties, materials, sounds and shapes; 37,840 block states with a complete state id table (highest id 37,839).
+- **Items:** 1,686 items with component maps, component defaults, food, tool and enchantability documents; the game's own per-item component report is compared against every map (25,152 assignments over 70 distinct components).
 - **Registries:** 159 registries (62 data pack, 97 built-in); the dumps hold 14,953 entries.
 - **Structures:** 1,511 templates; every palette, block position, block entity and entity is preserved.
 - **Tags:** 21 tag registries, 917 tags and 20,676 resolved values.
 - **Translations:** 145 locales including `en_us`, the full key inventory (1,843 registry keys) and per-locale coverage in the manifest.
 - **Assets:** 11,785 assets in the index; 7,458 JSON assets mirrored under their original paths and 4,327 binary assets listed with size and SHA-256 (4,012 distinct contents).
-- **Packets:** 260 occurrences across 233 structures, 232 classes and 588 fields; 258 payloads resolved, 1 packet without a codec, 2 unresolved.
-- **NBT:** 164 files (6,446,495 bytes) written uncompressed and unframed. 159 of them are direct `registry_data` payloads; 62 data pack registries carry entry NBT, while built-in registries carry `has_nbt=0` and their identity. `tags/all.nbt` is the direct `update_tags` payload, the `.nbt` files under `recipes/`, `loot/` and `advancements/` are counted `id + NBT` streams, and `commands/tree.nbt` is a single VarInt-length-framed command tree. Every payload is produced from the game codecs through `NbtOps`, never through a JSON round trip.
+- **Packets:** 264 occurrences across 238 structures, 237 classes and 596 fields; 264 payloads resolved, 1 packet without a codec, 0 unresolved.
+- **NBT:** 164 files (6,446,993 bytes) written uncompressed and unframed. 159 of them are direct `registry_data` payloads; 62 data pack registries carry entry NBT, while built-in registries carry `has_nbt=0` and their identity. `tags/all.nbt` is the direct `update_tags` payload, the `.nbt` files under `recipes/`, `loot/` and `advancements/` are counted `id + NBT` streams, and `commands/tree.nbt` is a single VarInt-length-framed command tree. Every payload is produced from the game codecs through `NbtOps`, never through a JSON round trip.
 
 ## Packet structures
 
@@ -115,8 +115,8 @@
 | `minecraft:client_tick_end` | serverbound | `play:13` | `net.minecraft.network.protocol.game.ServerboundClientTickEndPacket` | record | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:code_of_conduct` | clientbound | `configuration:20` | `net.minecraft.network.protocol.configuration.ClientboundCodeOfConductPacket` | record | 1 | codeOfConduct | `STREAM_CODEC` | composite (1) |
 | `minecraft:command_suggestion` | serverbound | `play:15` | `net.minecraft.network.protocol.game.ServerboundCommandSuggestionPacket` | record | 2 | id, command | `STREAM_CODEC` | composite (2) |
-| `minecraft:command_suggestions` | clientbound | `play:15` | `net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket` | record | 4 | id, start, length, suggestions | `STREAM_CODEC` | composite (4) |
-| `minecraft:commands` | clientbound | `play:16` | `net.minecraft.network.protocol.game.ClientboundCommandsPacket` | class | 2 | rootIndex, entries | `STREAM_CODEC` | custom (0) |
+| `minecraft:command_suggestions` | clientbound | `play:16` | `net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket` | record | 4 | id, start, length, suggestions | `STREAM_CODEC` | composite (4) |
+| `minecraft:commands` | clientbound | `configuration:21, play:17` | `net.minecraft.network.protocol.game.ClientboundCommandsPacket` | class | 2 | rootIndex, entries | `STREAM_CODEC` | custom (0) |
 | `minecraft:configuration_acknowledged` | serverbound | `play:16` | `net.minecraft.network.protocol.game.ServerboundConfigurationAcknowledgedPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:container_button_click` | serverbound | `play:17` | `net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket` | record | 2 | containerId, buttonId | `STREAM_CODEC` | composite (2) |
 | `minecraft:container_click` | serverbound | `play:18` | `net.minecraft.network.protocol.game.ServerboundContainerClickPacket` | record | 7 | containerId, stateId, slotNum, buttonNum, containerInput, changedSlots, carriedItem | `STREAM_CODEC` | composite (7) |
@@ -148,42 +148,43 @@
 | `minecraft:disconnect` | clientbound | `configuration:2, play:33` | `net.minecraft.network.protocol.common.ClientboundDisconnectPacket` | record | 1 | reason | `STREAM_CODEC` | custom (0) |
 | `minecraft:disguised_chat` | clientbound | `play:34` | `net.minecraft.network.protocol.game.ClientboundDisguisedChatPacket` | record | 2 | message, chatType | `STREAM_CODEC` | composite (2) |
 | `minecraft:edit_book` | serverbound | `play:24` | `net.minecraft.network.protocol.game.ServerboundEditBookPacket` | record | 3 | slot, pages, title | `STREAM_CODEC` | composite (3) |
-| `minecraft:entity_event` | clientbound | `play:34` | `net.minecraft.network.protocol.game.ClientboundEntityEventPacket` | class | 2 | entityId, eventId | `STREAM_CODEC` | custom (0) |
-| `minecraft:entity_position_sync` | clientbound | `play:35` | `net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket` | record | 6 | id, position, yRot, xRot, yHeadRot, onGround | `STREAM_CODEC` | composite (6) |
+| `minecraft:entity_event` | clientbound | `play:35` | `net.minecraft.network.protocol.game.ClientboundEntityEventPacket` | class | 2 | entityId, eventId | `STREAM_CODEC` | custom (0) |
+| `minecraft:entity_position_sync` | clientbound | `play:36` | `net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket` | record | 6 | id, position, yRot, xRot, yHeadRot, onGround | `STREAM_CODEC` | composite (6) |
 | `minecraft:entity_tag_query` | serverbound | `play:25` | `net.minecraft.network.protocol.game.ServerboundEntityTagQueryPacket` | class | 2 | transactionId, entityId | `STREAM_CODEC` | custom (0) |
-| `minecraft:explode` | clientbound | `play:36` | `net.minecraft.network.protocol.game.ClientboundExplodePacket` | record | 6 | center, radius, blockCount, explosionParticle, explosionSound, blockParticles | `STREAM_CODEC` | composite (6) |
+| `minecraft:explode` | clientbound | `play:37` | `net.minecraft.network.protocol.game.ClientboundExplodePacket` | record | 6 | center, radius, blockCount, explosionParticle, explosionSound, blockParticles | `STREAM_CODEC` | composite (6) |
 | `minecraft:finish_configuration` | clientbound | `configuration:3` | `net.minecraft.network.protocol.configuration.ClientboundFinishConfigurationPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:finish_configuration` | serverbound | `configuration:3` | `net.minecraft.network.protocol.configuration.ServerboundFinishConfigurationPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:forget_level_chunk` | clientbound | `play:38` | `net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket` | record | 1 | pos | `STREAM_CODEC` | custom (0) |
-| `minecraft:game_event` | clientbound | `play:39` | `net.minecraft.network.protocol.game.ClientboundGameEventPacket` | class | 2 | event, param | `STREAM_CODEC` | custom (0) |
-| `minecraft:game_rule_values` | clientbound | `play:40` | `net.minecraft.network.protocol.game.ClientboundGameRuleValuesPacket` | record | 1 | values | `STREAM_CODEC` | custom (0) |
-| `minecraft:game_test_highlight_pos` | clientbound | `play:41` | `net.minecraft.network.protocol.game.ClientboundGameTestHighlightPosPacket` | record | 2 | absolutePos, relativePos | `STREAM_CODEC` | composite (2) |
+| `minecraft:forget_level_chunk` | clientbound | `play:39` | `net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket` | record | 1 | pos | `STREAM_CODEC` | custom (0) |
+| `minecraft:game_event` | clientbound | `play:40` | `net.minecraft.network.protocol.game.ClientboundGameEventPacket` | class | 2 | event, param | `STREAM_CODEC` | custom (0) |
+| `minecraft:game_rule_values` | clientbound | `play:41` | `net.minecraft.network.protocol.game.ClientboundGameRuleValuesPacket` | record | 1 | values | `STREAM_CODEC` | custom (0) |
+| `minecraft:game_test_highlight_pos` | clientbound | `play:42` | `net.minecraft.network.protocol.game.ClientboundGameTestHighlightPosPacket` | record | 2 | absolutePos, relativePos | `STREAM_CODEC` | composite (2) |
 | `minecraft:hello` | serverbound | `login:0` | `net.minecraft.network.protocol.login.ServerboundHelloPacket` | record | 2 | name, profileId | `STREAM_CODEC` | custom (0) |
-| `minecraft:hurt_animation` | clientbound | `play:43` | `net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket` | record | 2 | id, yaw | `STREAM_CODEC` | custom (0) |
-| `minecraft:initialize_border` | clientbound | `play:44` | `net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket` | class | 8 | newCenterX, newCenterZ, oldSize, newSize, lerpTime, newAbsoluteMaxSize, warningBlocks, warningTime | `STREAM_CODEC` | custom (0) |
+| `minecraft:hurt_animation` | clientbound | `play:44` | `net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket` | record | 2 | id, yaw | `STREAM_CODEC` | custom (0) |
+| `minecraft:initialize_border` | clientbound | `play:45` | `net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket` | class | 8 | newCenterX, newCenterZ, oldSize, newSize, lerpTime, newAbsoluteMaxSize, warningBlocks, warningTime | `STREAM_CODEC` | custom (0) |
 | `minecraft:intention` | serverbound | `handshake:0` | `net.minecraft.network.protocol.handshake.ClientIntentionPacket` | record | 4 | protocolVersion, hostName, port, intention | `STREAM_CODEC` | composite (4) |
 | `minecraft:interact` | serverbound | `play:26` | `net.minecraft.network.protocol.game.ServerboundInteractPacket` | record | 4 | entityId, hand, location, usingSecondaryAction | `STREAM_CODEC` | composite (4) |
 | `minecraft:jigsaw_generate` | serverbound | `play:27` | `net.minecraft.network.protocol.game.ServerboundJigsawGeneratePacket` | class | 3 | pos, levels, keepJigsaws | `STREAM_CODEC` | custom (0) |
 | `minecraft:keep_alive` | clientbound | `configuration:4, play:46` | `net.minecraft.network.protocol.common.ClientboundKeepAlivePacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
 | `minecraft:keep_alive` | serverbound | `configuration:4, play:28` | `net.minecraft.network.protocol.common.ServerboundKeepAlivePacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
+| `minecraft:key` | clientbound | `login:1` | `net.minecraft.network.protocol.login.ClientboundKeyPacket` | record | 4 | salt, serverId, serverKey, shouldAuthenticate | `STREAM_CODEC` | composite (4) |
 | `minecraft:key` | serverbound | `login:1` | `net.minecraft.network.protocol.login.ServerboundKeyPacket` | record | 2 | clientKey, signature | `STREAM_CODEC` | composite (2) |
-| `minecraft:level_chunk_with_light` | clientbound | `play:46` | `net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket` | record | 4 | x, z, chunkData, lightData | `STREAM_CODEC` | composite (4) |
-| `minecraft:level_event` | clientbound | `play:47` | `net.minecraft.network.protocol.game.ClientboundLevelEventPacket` | class | 4 | type, pos, data, globalEvent | `STREAM_CODEC` | custom (0) |
-| `minecraft:level_particles` | clientbound | `play:48` | `net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket` | record | 14 | particle, overrideLimiter, alwaysShow, x, y, z, xDist, yDist, zDist, xMaxSpeed, yMaxSpeed, zMaxSpeed, count, randomizationType | `STREAM_CODEC` | composite (14) |
-| `minecraft:light_update` | clientbound | `play:49` | `net.minecraft.network.protocol.game.ClientboundLightUpdatePacket` | record | 3 | x, z, lightData | `STREAM_CODEC` | composite (3) |
+| `minecraft:level_chunk_with_light` | clientbound | `play:47` | `net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket` | record | 4 | x, z, chunkData, lightData | `STREAM_CODEC` | composite (4) |
+| `minecraft:level_event` | clientbound | `play:48` | `net.minecraft.network.protocol.game.ClientboundLevelEventPacket` | class | 4 | type, pos, data, globalEvent | `STREAM_CODEC` | custom (0) |
+| `minecraft:level_particles` | clientbound | `play:49` | `net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket` | record | 14 | particle, overrideLimiter, alwaysShow, x, y, z, xDist, yDist, zDist, xMaxSpeed, yMaxSpeed, zMaxSpeed, count, randomizationType | `STREAM_CODEC` | composite (14) |
+| `minecraft:light_update` | clientbound | `play:50` | `net.minecraft.network.protocol.game.ClientboundLightUpdatePacket` | record | 3 | x, z, lightData | `STREAM_CODEC` | composite (3) |
 | `minecraft:lock_difficulty` | serverbound | `play:29` | `net.minecraft.network.protocol.game.ServerboundLockDifficultyPacket` | class | 1 | locked | `STREAM_CODEC` | custom (0) |
 | `minecraft:login` | clientbound | `play:51` | `net.minecraft.network.protocol.game.ClientboundLoginPacket` | record | 12 | playerId, hardcore, levels, maxPlayers, chunkRadius, simulationDistance, reducedDebugInfo, showDeathScreen, doLimitedCrafting, commonPlayerSpawnInfo, onlineMode, enforcesSecureChat | `STREAM_CODEC` | composite (12) |
 | `minecraft:login_acknowledged` | serverbound | `login:3` | `net.minecraft.network.protocol.login.ServerboundLoginAcknowledgedPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:login_disconnect` | clientbound | `login:0` | `net.minecraft.network.protocol.login.ClientboundLoginDisconnectPacket` | record | 1 | reason | `STREAM_CODEC` | composite (1) |
 | `minecraft:login_finished` | clientbound | `login:2` | `net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket` | record | 3 | gameProfile, sessionId, options | `STREAM_CODEC` | composite (3) |
-| `minecraft:low_disk_space_warning` | clientbound | `play:51` | `net.minecraft.network.protocol.game.ClientboundLowDiskSpaceWarningPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:map_item_data` | clientbound | `play:52` | `net.minecraft.network.protocol.game.ClientboundMapItemDataPacket` | record | 5 | mapId, scale, locked, decorations, colorPatch | `STREAM_CODEC` | composite (5) |
-| `minecraft:merchant_offers` | clientbound | `play:53` | `net.minecraft.network.protocol.game.ClientboundMerchantOffersPacket` | class | 6 | containerId, offers, villagerLevel, villagerXp, showProgress, canRestock | `STREAM_CODEC` | custom (0) |
-| `minecraft:mount_screen_open` | clientbound | `play:42` | `net.minecraft.network.protocol.game.ClientboundMountScreenOpenPacket` | class | 3 | containerId, inventoryColumns, entityId | `STREAM_CODEC` | custom (0) |
-| `minecraft:move_entity_pos` | clientbound | `play:54` | `net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$Pos` | class | 7 | entityId, delta, yRot, xRot, onGround, hasRot, hasPos | `STREAM_CODEC` | custom (0) |
-| `minecraft:move_entity_pos_rot` | clientbound | `play:55` | `net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$PosRot` | class | 7 | entityId, delta, yRot, xRot, onGround, hasRot, hasPos | `STREAM_CODEC` | custom (0) |
-| `minecraft:move_entity_rot` | clientbound | `play:57` | `net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$Rot` | class | 7 | entityId, delta, yRot, xRot, onGround, hasRot, hasPos | `STREAM_CODEC` | custom (0) |
-| `minecraft:move_minecart_along_track` | clientbound | `play:56` | `net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket` | record | 2 | entityId, lerpSteps | `STREAM_CODEC` | composite (2) |
+| `minecraft:low_disk_space_warning` | clientbound | `play:52` | `net.minecraft.network.protocol.game.ClientboundLowDiskSpaceWarningPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
+| `minecraft:map_item_data` | clientbound | `play:53` | `net.minecraft.network.protocol.game.ClientboundMapItemDataPacket` | record | 5 | mapId, scale, locked, decorations, colorPatch | `STREAM_CODEC` | composite (5) |
+| `minecraft:merchant_offers` | clientbound | `play:54` | `net.minecraft.network.protocol.game.ClientboundMerchantOffersPacket` | class | 6 | containerId, offers, villagerLevel, villagerXp, showProgress, canRestock | `STREAM_CODEC` | custom (0) |
+| `minecraft:mount_screen_open` | clientbound | `play:43` | `net.minecraft.network.protocol.game.ClientboundMountScreenOpenPacket` | class | 3 | containerId, inventoryColumns, entityId | `STREAM_CODEC` | custom (0) |
+| `minecraft:move_entity_pos` | clientbound | `play:55` | `net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$Pos` | class | 7 | entityId, delta, yRot, xRot, onGround, hasRot, hasPos | `STREAM_CODEC` | custom (0) |
+| `minecraft:move_entity_pos_rot` | clientbound | `play:56` | `net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$PosRot` | class | 7 | entityId, delta, yRot, xRot, onGround, hasRot, hasPos | `STREAM_CODEC` | custom (0) |
+| `minecraft:move_entity_rot` | clientbound | `play:58` | `net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$Rot` | class | 7 | entityId, delta, yRot, xRot, onGround, hasRot, hasPos | `STREAM_CODEC` | custom (0) |
+| `minecraft:move_minecart_along_track` | clientbound | `play:57` | `net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket` | record | 2 | entityId, lerpSteps | `STREAM_CODEC` | composite (2) |
 | `minecraft:move_player_pos` | serverbound | `play:30` | `net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Pos` | class | 9 | x, y, z, yRot, xRot, onGround, horizontalCollision, hasPos, hasRot | `STREAM_CODEC` | custom (0) |
 | `minecraft:move_player_pos_rot` | serverbound | `play:31` | `net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$PosRot` | class | 9 | x, y, z, yRot, xRot, onGround, horizontalCollision, hasPos, hasRot | `STREAM_CODEC` | custom (0) |
 | `minecraft:move_player_rot` | serverbound | `play:32` | `net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Rot` | class | 9 | x, y, z, yRot, xRot, onGround, horizontalCollision, hasPos, hasRot | `STREAM_CODEC` | custom (0) |
@@ -292,22 +293,22 @@
 | `minecraft:start_configuration` | clientbound | `play:121` | `net.minecraft.network.protocol.game.ClientboundStartConfigurationPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:status_request` | serverbound | `status:0` | `net.minecraft.network.protocol.status.ServerboundStatusRequestPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:status_response` | clientbound | `status:0` | `net.minecraft.network.protocol.status.ClientboundStatusResponsePacket` | record | 1 | status | `STREAM_CODEC` | composite (1) |
-| `minecraft:stop_sound` | clientbound | `play:121` | `net.minecraft.network.protocol.game.ClientboundStopSoundPacket` | class | 2 | name, source | `STREAM_CODEC` | custom (0) |
-| `minecraft:store_cookie` | clientbound | `configuration:11, play:122` | `net.minecraft.network.protocol.common.ClientboundStoreCookiePacket` | record | 2 | key, payload | `STREAM_CODEC` | custom (0) |
-| `minecraft:swing_animation` | clientbound | `play:123` | `net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket` | record | 3 | entityId, hand, animation | `STREAM_CODEC` | composite (3) |
-| `minecraft:system_chat` | clientbound | `play:124` | `net.minecraft.network.protocol.game.ClientboundSystemChatPacket` | record | 2 | content, overlay | `STREAM_CODEC` | composite (2) |
-| `minecraft:tab_list` | clientbound | `play:125` | `net.minecraft.network.protocol.game.ClientboundTabListPacket` | record | 2 | header, footer | `STREAM_CODEC` | composite (2) |
-| `minecraft:tag_query` | clientbound | `play:126` | `net.minecraft.network.protocol.game.ClientboundTagQueryPacket` | class | 2 | transactionId, tag | `STREAM_CODEC` | custom (0) |
-| `minecraft:take_item_entity` | clientbound | `play:127` | `net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket` | record | 3 | itemId, playerId, amount | `STREAM_CODEC` | composite (3) |
-| `minecraft:teleport_entity` | clientbound | `play:128` | `net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket` | record | 4 | id, change, relatives, onGround | `STREAM_CODEC` | composite (4) |
+| `minecraft:stop_sound` | clientbound | `play:122` | `net.minecraft.network.protocol.game.ClientboundStopSoundPacket` | class | 2 | name, source | `STREAM_CODEC` | custom (0) |
+| `minecraft:store_cookie` | clientbound | `configuration:11, play:123` | `net.minecraft.network.protocol.common.ClientboundStoreCookiePacket` | record | 2 | key, payload | `STREAM_CODEC` | custom (0) |
+| `minecraft:swing_animation` | clientbound | `play:124` | `net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket` | record | 3 | entityId, hand, animation | `STREAM_CODEC` | composite (3) |
+| `minecraft:system_chat` | clientbound | `play:125` | `net.minecraft.network.protocol.game.ClientboundSystemChatPacket` | record | 2 | content, overlay | `STREAM_CODEC` | composite (2) |
+| `minecraft:tab_list` | clientbound | `play:126` | `net.minecraft.network.protocol.game.ClientboundTabListPacket` | record | 2 | header, footer | `STREAM_CODEC` | composite (2) |
+| `minecraft:tag_query` | clientbound | `play:127` | `net.minecraft.network.protocol.game.ClientboundTagQueryPacket` | class | 2 | transactionId, tag | `STREAM_CODEC` | custom (0) |
+| `minecraft:take_item_entity` | clientbound | `play:128` | `net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket` | record | 3 | itemId, playerId, amount | `STREAM_CODEC` | composite (3) |
+| `minecraft:teleport_entity` | clientbound | `play:129` | `net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket` | record | 4 | id, change, relatives, onGround | `STREAM_CODEC` | composite (4) |
 | `minecraft:teleport_to_entity` | serverbound | `play:64` | `net.minecraft.network.protocol.game.ServerboundTeleportToEntityPacket` | class | 1 | uuid | `STREAM_CODEC` | custom (0) |
 | `minecraft:test_instance_block_action` | serverbound | `play:65` | `net.minecraft.network.protocol.game.ServerboundTestInstanceBlockActionPacket` | record | 3 | pos, action, data | `STREAM_CODEC` | composite (3) |
-| `minecraft:test_instance_block_status` | clientbound | `play:129` | `net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus` | record | 2 | status, size | `STREAM_CODEC` | composite (2) |
-| `minecraft:ticking_state` | clientbound | `play:130` | `net.minecraft.network.protocol.game.ClientboundTickingStatePacket` | record | 2 | tickRate, isFrozen | `STREAM_CODEC` | custom (0) |
-| `minecraft:ticking_step` | clientbound | `play:131` | `net.minecraft.network.protocol.game.ClientboundTickingStepPacket` | record | 1 | tickSteps | `STREAM_CODEC` | custom (0) |
-| `minecraft:transfer` | clientbound | `configuration:12, play:132` | `net.minecraft.network.protocol.common.ClientboundTransferPacket` | record | 3 | host, port, properties | `STREAM_CODEC` | composite (3) |
-| `minecraft:update_advancements` | clientbound | `play:133` | `net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket` | record | 5 | shouldReset, added, removed, progress, showAdvancements | `STREAM_CODEC` | composite (5) |
-| `minecraft:update_attributes` | clientbound | `play:134` | `net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket` | class | 2 | entityId, attributes | `STREAM_CODEC` | composite (2) |
+| `minecraft:test_instance_block_status` | clientbound | `play:130` | `net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus` | record | 2 | status, size | `STREAM_CODEC` | composite (2) |
+| `minecraft:ticking_state` | clientbound | `play:131` | `net.minecraft.network.protocol.game.ClientboundTickingStatePacket` | record | 2 | tickRate, isFrozen | `STREAM_CODEC` | custom (0) |
+| `minecraft:ticking_step` | clientbound | `play:132` | `net.minecraft.network.protocol.game.ClientboundTickingStepPacket` | record | 1 | tickSteps | `STREAM_CODEC` | custom (0) |
+| `minecraft:transfer` | clientbound | `configuration:12, play:133` | `net.minecraft.network.protocol.common.ClientboundTransferPacket` | record | 3 | host, port, properties | `STREAM_CODEC` | composite (3) |
+| `minecraft:update_advancements` | clientbound | `play:134` | `net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket` | record | 5 | shouldReset, added, removed, progress, showAdvancements | `STREAM_CODEC` | composite (5) |
+| `minecraft:update_attributes` | clientbound | `play:135` | `net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket` | class | 2 | entityId, attributes | `STREAM_CODEC` | composite (2) |
 | `minecraft:update_enabled_features` | clientbound | `configuration:13` | `net.minecraft.network.protocol.configuration.ClientboundUpdateEnabledFeaturesPacket` | record | 1 | features | `STREAM_CODEC` | composite (1) |
 | `minecraft:update_mob_effect` | clientbound | `play:136` | `net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket` | class | 5 | entityId, effect, effectAmplifier, effectDurationTicks, flags | `STREAM_CODEC` | custom (0) |
 | `minecraft:update_recipes` | clientbound | `play:137` | `net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket` | record | 2 | itemSets, stonecutterRecipes | `STREAM_CODEC` | composite (2) |
@@ -337,7 +338,7 @@
 | 13 | `block_properties` | BLOCKS | `blocks/properties.json` | 94 | true |
 | 14 | `block_shapes` | BLOCKS | `blocks/shapes.json` | 1,311 | true |
 | 15 | `block_sounds` | BLOCKS | `blocks/sounds.json` | 133 | true |
-| 16 | `block_state_ids` | BLOCKS | `blocks/state_ids.json` | 1,286 | true |
+| 16 | `block_state_ids` | BLOCKS | `blocks/state_ids.json` | 1,311 | true |
 | 17 | `block_tags` | TAGS | `tags/blocks.json` | 318 | true |
 | 18 | `blocks` | BLOCKS | `blocks/minecraft.json` | 1,311 | true |
 | 19 | `blockstates` | BLOCKS | `blocks/blockstates` | 1,311 | true |
@@ -355,7 +356,7 @@
 | 31 | `damage_types` | DAMAGE_TYPES | `damage_types/minecraft.json` | 51 | true |
 | 32 | `data_component_predicate_types` | MISC | `misc/data_component_predicate_types.json` | 15 | true |
 | 33 | `data_component_types` | MISC | `misc/data_component_types.json` | 123 | true |
-| 34 | `datapack_formats` | MISC | `registries/datapack_formats.json` | 155 | true |
+| 34 | `datapack_formats` | MISC | `registries/datapack_formats.json` | 159 | true |
 | 35 | `density_functions` | WORLDGEN | `worldgen/density_functions.json` | 55 | true |
 | 36 | `dialog_action_types` | MISC | `misc/dialog_action_types.json` | 9 | true |
 | 37 | `dialog_body_types` | MISC | `misc/dialog_body_types.json` | 2 | true |
@@ -384,7 +385,7 @@
 | 60 | `game_events` | MISC | `misc/game_events.json` | 61 | true |
 | 61 | `game_rules` | MISC | `gameplay/game_rules.json` | 59 | true |
 | 62 | `instruments` | MISC | `misc/instruments.json` | 8 | true |
-| 63 | `item_component_defaults` | ITEMS | `items/component_defaults.json` | 1,658 | true |
+| 63 | `item_component_defaults` | ITEMS | `items/component_defaults.json` | 1,686 | true |
 | 64 | `item_components` | ITEMS | `items/components.json` | 123 | true |
 | 65 | `item_enchantable` | ITEMS | `items/enchantable.json` | 77 | true |
 | 66 | `item_food` | ITEMS | `items/food.json` | 44 | true |
@@ -403,8 +404,8 @@
 | 79 | `mob_effects` | MISC | `misc/mob_effects.json` | 41 | true |
 | 80 | `multi_noise` | WORLDGEN | `worldgen/multi_noise.json` | 2 | true |
 | 81 | `noise_settings` | WORLDGEN | `worldgen/noise_settings.json` | 7 | true |
-| 82 | `packet_structures` | PACKETS | `packets/structures.json` | 233 | true |
-| 83 | `packets` | PACKETS | `packets/ids.json` | 260 | true |
+| 82 | `packet_structures` | PACKETS | `packets/structures.json` | 238 | true |
+| 83 | `packets` | PACKETS | `packets/ids.json` | 264 | true |
 | 84 | `paintings` | MISC | `misc/paintings.json` | 51 | true |
 | 85 | `particles` | MISC | `misc/particles.json` | 128 | true |
 | 86 | `pig_variants` | MISC | `misc/pig_variants.json` | 3 | true |
@@ -415,32 +416,33 @@
 | 91 | `potions` | MISC | `gameplay/potions.json` | 48 | true |
 | 92 | `predicates` | PREDICATES | `predicates/minecraft.json` | 3 | true |
 | 93 | `processor_lists` | WORLDGEN | `worldgen/processor_lists.json` | 40 | true |
-| 94 | `protocol_summary` | PROTOCOL | `protocol/summary.json` | 294 | true |
+| 94 | `protocol_summary` | PROTOCOL | `protocol/summary.json` | 298 | true |
 | 95 | `recipe_book_categories` | MISC | `misc/recipe_book_categories.json` | 13 | true |
 | 96 | `recipe_serializers` | MISC | `misc/recipe_serializers.json` | 22 | true |
 | 97 | `recipe_types` | MISC | `misc/recipe_types.json` | 8 | true |
 | 98 | `recipes` | RECIPES | `recipes/minecraft.json` | 2,107 | true |
-| 99 | `registry_report` | MISC | `registries/report.json` | 7,053 | true |
-| 100 | `rule_tests` | MISC | `misc/rule_tests.json` | 10 | true |
-| 101 | `slot_display_types` | MISC | `misc/slot_display_types.json` | 11 | true |
-| 102 | `sounds` | MISC | `misc/sounds.json` | 2,049 | true |
-| 103 | `stat_types` | MISC | `misc/stat_types.json` | 9 | true |
-| 104 | `structure_sets` | WORLDGEN | `worldgen/structure_sets.json` | 21 | true |
-| 105 | `structure_templates` | STRUCTURES | `structures/index.json` | 1,511 | true |
-| 106 | `structure_types` | MISC | `misc/structure_types.json` | 16 | true |
-| 107 | `structures` | WORLDGEN | `worldgen/structures.json` | 52 | true |
-| 108 | `sulfur_cube_archetypes` | SULFUR_CUBE_ARCHETYPES | `worldgen/sulfur_cube_archetypes.json` | 13 | true |
-| 109 | `template_pools` | WORLDGEN | `worldgen/template_pools.json` | 245 | true |
-| 110 | `test_environments` | MISC | `misc/test_environments.json` | 1 | true |
-| 111 | `test_instances` | MISC | `misc/test_instances.json` | 1 | true |
-| 112 | `timelines` | MISC | `misc/timelines.json` | 4 | true |
-| 113 | `translations` | TRANSLATIONS | `translations/en_us.json` | 8,805 | true |
-| 114 | `trim_materials` | TRIMS | `trims/materials.json` | 11 | true |
-| 115 | `trim_patterns` | TRIMS | `trims/patterns.json` | 18 | true |
-| 116 | `villager_trade_tags` | TAGS | `tags/villager_trades.json` | 73 | true |
-| 117 | `wolf_variants` | MISC | `misc/wolf_variants.json` | 9 | true |
-| 118 | `world_clocks` | MISC | `misc/world_clocks.json` | 2 | true |
-| 119 | `zombie_nautilus_variants` | MISC | `misc/zombie_nautilus_variants.json` | 2 | true |
+| 99 | `registry_report` | MISC | `registries/report.json` | 7,205 | true |
+| 100 | `rule_block_entity_modifier_types` | MISC | `misc/rule_block_entity_modifier_types.json` | 4 | true |
+| 101 | `rule_test_types` | MISC | `misc/rule_test_types.json` | 10 | true |
+| 102 | `slot_display_types` | MISC | `misc/slot_display_types.json` | 11 | true |
+| 103 | `sounds` | MISC | `misc/sounds.json` | 2,049 | true |
+| 104 | `stat_types` | MISC | `misc/stat_types.json` | 9 | true |
+| 105 | `structure_sets` | WORLDGEN | `worldgen/structure_sets.json` | 21 | true |
+| 106 | `structure_templates` | STRUCTURES | `structures/index.json` | 1,511 | true |
+| 107 | `structure_types` | MISC | `misc/structure_types.json` | 16 | true |
+| 108 | `structures` | WORLDGEN | `worldgen/structures.json` | 52 | true |
+| 109 | `sulfur_cube_archetypes` | SULFUR_CUBE_ARCHETYPES | `worldgen/sulfur_cube_archetypes.json` | 13 | true |
+| 110 | `template_pools` | WORLDGEN | `worldgen/template_pools.json` | 245 | true |
+| 111 | `test_environments` | MISC | `misc/test_environments.json` | 1 | true |
+| 112 | `test_instances` | MISC | `misc/test_instances.json` | 1 | true |
+| 113 | `timelines` | MISC | `misc/timelines.json` | 4 | true |
+| 114 | `translations` | TRANSLATIONS | `translations/en_us.json` | 8,805 | true |
+| 115 | `trim_materials` | TRIMS | `trims/materials.json` | 11 | true |
+| 116 | `trim_patterns` | TRIMS | `trims/patterns.json` | 18 | true |
+| 117 | `villager_trade_tags` | TAGS | `tags/villager_trades.json` | 73 | true |
+| 118 | `wolf_variants` | MISC | `misc/wolf_variants.json` | 9 | true |
+| 119 | `world_clocks` | MISC | `misc/world_clocks.json` | 2 | true |
+| 120 | `zombie_nautilus_variants` | MISC | `misc/zombie_nautilus_variants.json` | 2 | true |
 
 ## Registry inventory
 
@@ -703,7 +705,7 @@ Output location: `build/extractor_output`. The catalog is assembled from `_meta.
 ## Appendix: full file list
 
 <details>
-<summary><strong>Show all 10,877 files</strong></summary>
+<summary><strong>Show all 10,878 files</strong></summary>
 
 ```text
 _errors.json
