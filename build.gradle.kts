@@ -21,7 +21,7 @@ val minecraftProtocolVersion = property("minecraft_protocol_version") as String
 val fabricLoaderVersion = property("fabric_loader_version") as String
 val javaVersion = property("java_version") as String
 
-version = "1.1.2-rc"
+version = "1.2.0-rc"
 group = "com.terila"
 
 base {
