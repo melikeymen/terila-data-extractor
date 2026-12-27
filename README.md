@@ -339,6 +339,29 @@ records, per locale, how many keys it carries and how many of the registry keys 
 translation coverage is measurable instead of assumed. Without the download the extractor still
 produces `en_us` plus the manifest, and says so.
 
+## Notes on 26.4
+
+The 26.4 port changed the following, each verified against the release-candidate jar:
+
+* `Commands` no longer exposes its Brigadier dispatcher; it sits inside the new
+  `ParseBox`/`CommandBox`/`ParseContext` layer. The command tree is rebuilt through the public
+  `Commands.registerVanillaCommands` entry point (`util/CommandTrees`) — the same path
+  `Commands.validate()` uses — rather than read back from a loaded server.
+* `ArgumentTypeInfos` is gone. Argument types are `SerializableArgument.Type` entries of the
+  `COMMAND_ARGUMENT_TYPE` registry, reached through `SerializableArgument.unwrapOrThrow`.
+* `ServerFunctionLibrary.getTag` / `ServerFunctionManager.getTag` return
+  `Optional<List<CommandFunction>>` instead of a bare list.
+* `BlockState.getSoundType()` was removed. Block sounds live in the `BLOCK_SOUND_SET` registry as
+  `BlockSoundSet` records; `sound_type` stays the break sound's identifier and is now omitted for
+  the five `noSound()` blocks (water, lava, fire, soul fire, bubble column) instead of required.
+* `Registries.RULE_TEST` became the codec registry `RULE_TEST_TYPE`; the data-driven dispenser
+  rework also added `RULE_BLOCK_ENTITY_MODIFIER` (dumped as
+  `misc/rule_block_entity_modifier_types.json`).
+* `StructureTemplate`'s constructor is private; `StructureTemplate.load` is the factory.
+* `WorldVersion.name()` is a display string (`"26.4 Release Candidate 1"`), not a file name.
+  `ExtractorVersion.MINECRAFT_VERSION_ID` (`WorldVersion.id()`, e.g. `26.4-rc-1`) keys the
+  `config/versions/<id>/` layout and every jar lookup in `InputLocator`.
+
 ## Verification
 
 The test suite (254 tests) re-runs the full wire pipeline once and runs a separate raw/both fixture;

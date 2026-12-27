@@ -5,6 +5,8 @@ import com.terila.extractor.core.DataExtractor;
 import com.terila.extractor.core.DataType;
 import com.terila.extractor.extractors.registry.CodecRegistryDumpExtractor;
 import com.terila.extractor.extractors.registry.IdentityRegistryDumpExtractor;
+import com.terila.extractor.version.MiscRegistrySpec;
+import com.terila.extractor.version.Versions;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -135,6 +137,19 @@ public final class MiscRegistryExtractors {
 
     private static <T> DataExtractor identity(String name, String path, ResourceKey<Registry<T>> key) {
         return new IdentityRegistryDumpExtractor<>(name, DataType.MISC, path, key);
+    }
+
+    /**
+     * Builds an identity dump for a version-supplied registry key.
+     *
+     * <p>The spec carries the key as a wildcard because the list mixes registries of different
+     * element types; the extractor only reads entries through the registry, so the erased key is
+     * safe here.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static DataExtractor identityRuleTest(MiscRegistrySpec spec) {
+        return new IdentityRegistryDumpExtractor(spec.name(), DataType.MISC, spec.path(),
+                (ResourceKey) spec.registry());
     }
 }
 

@@ -337,6 +337,11 @@ java {
     withSourcesJar()
 }
 
+// Version-specific adapter code lives in src/versions/<id>/java (26.4 -> 26_4). Only the directory
+// matching minecraft_version is compiled, so exactly one MinecraftVersion implementation — and one
+// Versions class — is ever on the classpath.
+sourceSets["main"].java.srcDir("src/versions/${minecraftVersion.replace('.', '_')}/java")
+
 // The tag registry whitelist is versioned data, not code: bundle it at the same relative path so a
 // packaged run finds the configuration a checkout has.
 tasks.processResources {

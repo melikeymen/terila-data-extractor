@@ -5,6 +5,7 @@ import com.terila.extractor.core.ExtractorLogger;
 import com.terila.extractor.core.FunctionTagSource;
 import com.terila.extractor.core.PackReader;
 import com.terila.extractor.core.ResourcePackReader;
+import com.terila.extractor.version.Versions;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.LayeredRegistryAccess;
@@ -160,7 +161,7 @@ public final class VanillaDataLoader implements AutoCloseable {
         return new VanillaDataLoader(resources, access, reloadable.layers(),
                 serverResources.fullRegistries(), serverResources.getRecipeManager(),
                 serverResources.getCommands(),
-                FunctionTagSource.of(serverResources.getFunctionLibrary()));
+                Versions.current().functionTags(serverResources.getFunctionLibrary()));
     }
 
     /** The packs to load: vanilla first, then each datapack in order so later packs win. */

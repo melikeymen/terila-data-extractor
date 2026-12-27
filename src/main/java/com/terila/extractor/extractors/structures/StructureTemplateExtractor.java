@@ -8,7 +8,7 @@ import com.mojang.serialization.JsonOps;
 import com.terila.extractor.core.AbstractExtractor;
 import com.terila.extractor.core.DataType;
 import com.terila.extractor.core.ExtractorContext;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.terila.extractor.version.Versions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
@@ -19,7 +19,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;

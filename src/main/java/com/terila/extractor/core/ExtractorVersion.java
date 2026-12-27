@@ -21,11 +21,20 @@ import net.minecraft.server.packs.metadata.pack.PackFormat;
 public final class ExtractorVersion {
 
     /** Version of the extractor itself; bump on output-format changes. */
-    public static final String VERSION = "1.0.0-beta.1+26.3";
+    public static final String VERSION = "1.1.0-rc";
 
     private static final WorldVersion WORLD = SharedConstants.getCurrentVersion();
 
     public static final String MINECRAFT_VERSION = WORLD.name();
+
+    /**
+     * The version's machine id, e.g. {@code 26.4-rc-1}.
+     *
+     * <p>{@link #MINECRAFT_VERSION} is the display name ({@code "26.4 Release Candidate 1"}); file
+     * paths and the {@code config/versions/<id>/} layout key off this instead, because names contain
+     * spaces and only exist for releases.
+     */
+    public static final String MINECRAFT_VERSION_ID = WORLD.id();
     public static final int PROTOCOL_VERSION = WORLD.protocolVersion();
     public static final int WORLD_VERSION = WORLD.dataVersion().version();
 

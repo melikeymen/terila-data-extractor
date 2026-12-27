@@ -9,6 +9,7 @@ import com.terila.extractor.core.DataType;
 import com.terila.extractor.core.ExtractorContext;
 import com.terila.extractor.core.RawNbtWriter;
 import com.terila.extractor.util.WireFormat;
+import com.terila.extractor.version.Versions;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
@@ -46,8 +47,10 @@ public final class CommandTreeExtractor extends AbstractExtractor {
     @Override
     @SuppressWarnings("unchecked")
     public int extract(ExtractorContext context) throws IOException {
-        var commands = context.commands().orElse(null);
-        if (commands == null) {
+        CommandDispatcher<CommandSourceStack> dispatcher = Versions.current()
+                .commandDispatcher(context.commands().orElse(null))
+                .orElse(null);
+        if (dispatcher == null) {
             context.errors().warning("COMMANDS_UNAVAILABLE", name(), null,
                     "The command dispatcher requires a loaded server; skipped in this environment");
             return 0;

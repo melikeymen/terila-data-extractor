@@ -81,20 +81,22 @@
 | `minecraft:accept_code_of_conduct` | serverbound | `configuration:9` | `net.minecraft.network.protocol.configuration.ServerboundAcceptCodeOfConductPacket` | record | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:accept_teleportation` | serverbound | `play:0` | `net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket` | record | 6 | id, x, y, z, yRot, xRot | `STREAM_CODEC` | composite (6) |
 | `minecraft:add_entity` | clientbound | `play:1` | `net.minecraft.network.protocol.game.ClientboundAddEntityPacket` | class | 11 | id, uuid, type, x, y, z, movement, xRot, yRot, yHeadRot, data | `STREAM_CODEC` | custom (0) |
-| `minecraft:add_transient_block` | clientbound | `play:37` | `net.minecraft.network.protocol.game.ClientboundAddTransientBlockPacket` | class | 2 | pos, blockState | `STREAM_CODEC` | custom (0) |
-| `minecraft:animate` | clientbound | `play:2` | `net.minecraft.network.protocol.game.ClientboundAnimatePacket` | class | 2 | id, action | `STREAM_CODEC` | custom (0) |
+| `minecraft:add_entity_motion` | clientbound | `play:2` | `net.minecraft.network.protocol.game.ClientboundAddEntityMotionPacket` | record | 2 | id, impulse | `STREAM_CODEC` | composite (2) |
+| `minecraft:add_transient_block` | clientbound | `play:38` | `net.minecraft.network.protocol.game.ClientboundAddTransientBlockPacket` | class | 2 | pos, blockState | `STREAM_CODEC` | custom (0) |
+| `minecraft:animate` | clientbound | `play:3` | `net.minecraft.network.protocol.game.ClientboundAnimatePacket` | class | 2 | id, action | `STREAM_CODEC` | custom (0) |
+| `minecraft:apply_options` | clientbound | `login:6` | `net.minecraft.network.protocol.login.ClientboundApplyOptionsPacket` | record | 1 | options | `STREAM_CODEC` | composite (1) |
 | `minecraft:attack` | serverbound | `play:1` | `net.minecraft.network.protocol.game.ServerboundAttackPacket` | record | 1 | entityId | `STREAM_CODEC` | composite (1) |
-| `minecraft:award_stats` | clientbound | `play:3` | `net.minecraft.network.protocol.game.ClientboundAwardStatsPacket` | record | 1 | stats | `STREAM_CODEC` | custom (0) |
-| `minecraft:block_changed_ack` | clientbound | `play:4` | `net.minecraft.network.protocol.game.ClientboundBlockChangedAckPacket` | record | 1 | sequence | `STREAM_CODEC` | custom (0) |
-| `minecraft:block_destruction` | clientbound | `play:5` | `net.minecraft.network.protocol.game.ClientboundBlockDestructionPacket` | class | 3 | id, pos, progress | `STREAM_CODEC` | custom (0) |
-| `minecraft:block_entity_data` | clientbound | `play:6` | `net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket` | class | 3 | pos, type, tag | `STREAM_CODEC` | composite (3) |
+| `minecraft:award_stats` | clientbound | `play:4` | `net.minecraft.network.protocol.game.ClientboundAwardStatsPacket` | record | 1 | stats | `STREAM_CODEC` | custom (0) |
+| `minecraft:block_changed_ack` | clientbound | `play:5` | `net.minecraft.network.protocol.game.ClientboundBlockChangedAckPacket` | record | 1 | sequence | `STREAM_CODEC` | custom (0) |
+| `minecraft:block_destruction` | clientbound | `play:6` | `net.minecraft.network.protocol.game.ClientboundBlockDestructionPacket` | class | 3 | id, pos, progress | `STREAM_CODEC` | custom (0) |
+| `minecraft:block_entity_data` | clientbound | `play:7` | `net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket` | class | 3 | pos, type, tag | `STREAM_CODEC` | composite (3) |
 | `minecraft:block_entity_tag_query` | serverbound | `play:2` | `net.minecraft.network.protocol.game.ServerboundBlockEntityTagQueryPacket` | class | 2 | transactionId, pos | `STREAM_CODEC` | custom (0) |
-| `minecraft:block_event` | clientbound | `play:7` | `net.minecraft.network.protocol.game.ClientboundBlockEventPacket` | class | 4 | pos, b0, b1, block | `STREAM_CODEC` | custom (0) |
-| `minecraft:block_update` | clientbound | `play:8` | `net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket` | class | 2 | pos, blockState | `STREAM_CODEC` | composite (2) |
-| `minecraft:boss_event` | clientbound | `play:9` | `net.minecraft.network.protocol.game.ClientboundBossEventPacket` | class | 2 | id, operation | `STREAM_CODEC` | custom (0) |
+| `minecraft:block_event` | clientbound | `play:8` | `net.minecraft.network.protocol.game.ClientboundBlockEventPacket` | class | 4 | pos, b0, b1, block | `STREAM_CODEC` | custom (0) |
+| `minecraft:block_update` | clientbound | `play:9` | `net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket` | class | 2 | pos, blockState | `STREAM_CODEC` | composite (2) |
+| `minecraft:boss_event` | clientbound | `play:10` | `net.minecraft.network.protocol.game.ClientboundBossEventPacket` | class | 2 | id, operation | `STREAM_CODEC` | custom (0) |
 | `minecraft:bundle_delimiter` | clientbound | `play:0` | `net.minecraft.network.protocol.game.ClientboundBundleDelimiterPacket` | class | 0 | — | `unknown` | missing (0) |
 | `minecraft:bundle_item_selected` | serverbound | `play:3` | `net.minecraft.network.protocol.game.ServerboundSelectBundleItemPacket` | record | 2 | slotId, selectedItemIndex | `STREAM_CODEC` | custom (0) |
-| `minecraft:change_difficulty` | clientbound | `play:10` | `net.minecraft.network.protocol.game.ClientboundChangeDifficultyPacket` | record | 2 | difficulty, locked | `STREAM_CODEC` | composite (2) |
+| `minecraft:change_difficulty` | clientbound | `play:11` | `net.minecraft.network.protocol.game.ClientboundChangeDifficultyPacket` | record | 2 | difficulty, locked | `STREAM_CODEC` | composite (2) |
 | `minecraft:change_difficulty` | serverbound | `play:4` | `net.minecraft.network.protocol.game.ServerboundChangeDifficultyPacket` | record | 1 | difficulty | `STREAM_CODEC` | composite (1) |
 | `minecraft:change_game_mode` | serverbound | `play:5` | `net.minecraft.network.protocol.game.ServerboundChangeGameModePacket` | record | 1 | mode | `STREAM_CODEC` | composite (1) |
 | `minecraft:chat` | serverbound | `play:9` | `net.minecraft.network.protocol.game.ServerboundChatPacket` | record | 5 | message, timeStamp, salt, signature, lastSeenMessages | `STREAM_CODEC` | composite (5) |
@@ -102,12 +104,12 @@
 | `minecraft:chat_command` | serverbound | `play:7` | `net.minecraft.network.protocol.game.ServerboundChatCommandPacket` | record | 1 | command | `STREAM_CODEC` | custom (0) |
 | `minecraft:chat_command_signed` | serverbound | `play:8` | `net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket` | record | 5 | command, timeStamp, salt, argumentSignatures, lastSeenMessages | `STREAM_CODEC` | composite (5) |
 | `minecraft:chat_session_update` | serverbound | `play:10` | `net.minecraft.network.protocol.game.ServerboundChatSessionUpdatePacket` | record | 1 | chatSession | `STREAM_CODEC` | custom (0) |
-| `minecraft:chunk_batch_finished` | clientbound | `play:11` | `net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket` | record | 1 | batchSize | `STREAM_CODEC` | custom (0) |
+| `minecraft:chunk_batch_finished` | clientbound | `play:12` | `net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket` | record | 1 | batchSize | `STREAM_CODEC` | custom (0) |
 | `minecraft:chunk_batch_received` | serverbound | `play:11` | `net.minecraft.network.protocol.game.ServerboundChunkBatchReceivedPacket` | record | 1 | desiredChunksPerTick | `STREAM_CODEC` | custom (0) |
-| `minecraft:chunk_batch_start` | clientbound | `play:12` | `net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:chunks_biomes` | clientbound | `play:13` | `net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket` | record | 1 | chunkBiomeData | `STREAM_CODEC` | composite (1) |
-| `minecraft:clear_dialog` | clientbound | `configuration:18, play:142` | `net.minecraft.network.protocol.common.ClientboundClearDialogPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:clear_titles` | clientbound | `play:14` | `net.minecraft.network.protocol.game.ClientboundClearTitlesPacket` | class | 1 | resetTimes | `STREAM_CODEC` | custom (0) |
+| `minecraft:chunk_batch_start` | clientbound | `play:13` | `net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
+| `minecraft:chunks_biomes` | clientbound | `play:14` | `net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket` | record | 1 | chunkBiomeData | `STREAM_CODEC` | composite (1) |
+| `minecraft:clear_dialog` | clientbound | `configuration:18, play:143` | `net.minecraft.network.protocol.common.ClientboundClearDialogPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
+| `minecraft:clear_titles` | clientbound | `play:15` | `net.minecraft.network.protocol.game.ClientboundClearTitlesPacket` | class | 1 | resetTimes | `STREAM_CODEC` | custom (0) |
 | `minecraft:client_command` | serverbound | `play:12` | `net.minecraft.network.protocol.game.ServerboundClientCommandPacket` | class | 1 | action | `STREAM_CODEC` | custom (0) |
 | `minecraft:client_information` | serverbound | `configuration:0, play:14` | `net.minecraft.network.protocol.common.ServerboundClientInformationPacket` | record | 1 | information | `STREAM_CODEC` | custom (0) |
 | `minecraft:client_tick_end` | serverbound | `play:13` | `net.minecraft.network.protocol.game.ServerboundClientTickEndPacket` | record | 0 | — | `STREAM_CODEC` | custom (0) |
@@ -118,33 +120,33 @@
 | `minecraft:configuration_acknowledged` | serverbound | `play:16` | `net.minecraft.network.protocol.game.ServerboundConfigurationAcknowledgedPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:container_button_click` | serverbound | `play:17` | `net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket` | record | 2 | containerId, buttonId | `STREAM_CODEC` | composite (2) |
 | `minecraft:container_click` | serverbound | `play:18` | `net.minecraft.network.protocol.game.ServerboundContainerClickPacket` | record | 7 | containerId, stateId, slotNum, buttonNum, containerInput, changedSlots, carriedItem | `STREAM_CODEC` | composite (7) |
-| `minecraft:container_close` | clientbound | `play:17` | `net.minecraft.network.protocol.game.ClientboundContainerClosePacket` | class | 1 | containerId | `STREAM_CODEC` | custom (0) |
+| `minecraft:container_close` | clientbound | `play:18` | `net.minecraft.network.protocol.game.ClientboundContainerClosePacket` | class | 1 | containerId | `STREAM_CODEC` | custom (0) |
 | `minecraft:container_close` | serverbound | `play:19` | `net.minecraft.network.protocol.game.ServerboundContainerClosePacket` | class | 1 | containerId | `STREAM_CODEC` | custom (0) |
-| `minecraft:container_set_content` | clientbound | `play:18` | `net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket` | record | 4 | containerId, stateId, items, carriedItem | `STREAM_CODEC` | composite (4) |
-| `minecraft:container_set_data` | clientbound | `play:19` | `net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket` | class | 3 | containerId, id, value | `STREAM_CODEC` | custom (0) |
-| `minecraft:container_set_slot` | clientbound | `play:20` | `net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket` | class | 4 | containerId, stateId, slot, itemStack | `STREAM_CODEC` | custom (0) |
+| `minecraft:container_set_content` | clientbound | `play:19` | `net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket` | record | 4 | containerId, stateId, items, carriedItem | `STREAM_CODEC` | composite (4) |
+| `minecraft:container_set_data` | clientbound | `play:20` | `net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket` | class | 3 | containerId, id, value | `STREAM_CODEC` | custom (0) |
+| `minecraft:container_set_slot` | clientbound | `play:21` | `net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket` | class | 4 | containerId, stateId, slot, itemStack | `STREAM_CODEC` | custom (0) |
 | `minecraft:container_slot_state_changed` | serverbound | `play:20` | `net.minecraft.network.protocol.game.ServerboundContainerSlotStateChangedPacket` | record | 3 | slotId, containerId, newState | `STREAM_CODEC` | custom (0) |
-| `minecraft:cookie_request` | clientbound | `configuration:0, login:5, play:21` | `net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket` | record | 1 | key | `STREAM_CODEC` | custom (0) |
+| `minecraft:cookie_request` | clientbound | `configuration:0, login:5, play:22` | `net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket` | record | 1 | key | `STREAM_CODEC` | custom (0) |
 | `minecraft:cookie_response` | serverbound | `configuration:1, login:4, play:21` | `net.minecraft.network.protocol.cookie.ServerboundCookieResponsePacket` | record | 2 | key, payload | `STREAM_CODEC` | custom (0) |
-| `minecraft:cooldown` | clientbound | `play:22` | `net.minecraft.network.protocol.game.ClientboundCooldownPacket` | record | 2 | cooldownGroup, duration | `STREAM_CODEC` | composite (2) |
-| `minecraft:custom_chat_completions` | clientbound | `play:23` | `net.minecraft.network.protocol.game.ClientboundCustomChatCompletionsPacket` | record | 2 | action, entries | `STREAM_CODEC` | composite (2) |
+| `minecraft:cooldown` | clientbound | `play:23` | `net.minecraft.network.protocol.game.ClientboundCooldownPacket` | record | 2 | cooldownGroup, duration | `STREAM_CODEC` | composite (2) |
+| `minecraft:custom_chat_completions` | clientbound | `play:24` | `net.minecraft.network.protocol.game.ClientboundCustomChatCompletionsPacket` | record | 2 | action, entries | `STREAM_CODEC` | composite (2) |
 | `minecraft:custom_click_action` | serverbound | `configuration:8, play:68` | `net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket` | record | 2 | id, payload | `STREAM_CODEC` | composite (2) |
 | `minecraft:custom_payload` | clientbound | `configuration:1` | `net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket` | record | 1 | payload | `CONFIG_STREAM_CODEC` | custom (0) |
-| `minecraft:custom_payload` | clientbound | `play:24` | `net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket` | record | 1 | payload | `GAMEPLAY_STREAM_CODEC` | custom (0) |
+| `minecraft:custom_payload` | clientbound | `play:25` | `net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket` | record | 1 | payload | `GAMEPLAY_STREAM_CODEC` | custom (0) |
 | `minecraft:custom_payload` | serverbound | `configuration:2, play:22` | `net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket` | record | 1 | payload | `STREAM_CODEC` | custom (0) |
 | `minecraft:custom_query` | clientbound | `login:4` | `net.minecraft.network.protocol.login.ClientboundCustomQueryPacket` | record | 2 | transactionId, payload | `STREAM_CODEC` | custom (0) |
 | `minecraft:custom_query_answer` | serverbound | `login:2` | `net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket` | record | 2 | transactionId, payload | `STREAM_CODEC` | custom (0) |
-| `minecraft:custom_report_details` | clientbound | `configuration:16, play:139` | `net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket` | record | 1 | details | `STREAM_CODEC` | composite (1) |
-| `minecraft:damage_event` | clientbound | `play:25` | `net.minecraft.network.protocol.game.ClientboundDamageEventPacket` | record | 5 | entityId, sourceType, sourceCauseId, sourceDirectId, sourcePosition | `STREAM_CODEC` | custom (0) |
-| `minecraft:debug/block_value` | clientbound | `play:26` | `net.minecraft.network.protocol.game.ClientboundDebugBlockValuePacket` | record | 2 | blockPos, update | `STREAM_CODEC` | composite (2) |
-| `minecraft:debug/chunk_value` | clientbound | `play:27` | `net.minecraft.network.protocol.game.ClientboundDebugChunkValuePacket` | record | 2 | chunkPos, update | `STREAM_CODEC` | composite (2) |
-| `minecraft:debug/entity_value` | clientbound | `play:28` | `net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket` | record | 2 | entityId, update | `STREAM_CODEC` | composite (2) |
-| `minecraft:debug/event` | clientbound | `play:29` | `net.minecraft.network.protocol.game.ClientboundDebugEventPacket` | record | 1 | event | `STREAM_CODEC` | composite (1) |
-| `minecraft:debug_sample` | clientbound | `play:30` | `net.minecraft.network.protocol.game.ClientboundDebugSamplePacket` | record | 2 | sample, debugSampleType | `STREAM_CODEC` | custom (0) |
+| `minecraft:custom_report_details` | clientbound | `configuration:16, play:140` | `net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket` | record | 1 | details | `STREAM_CODEC` | composite (1) |
+| `minecraft:damage_event` | clientbound | `play:26` | `net.minecraft.network.protocol.game.ClientboundDamageEventPacket` | record | 5 | entityId, sourceType, sourceCauseId, sourceDirectId, sourcePosition | `STREAM_CODEC` | custom (0) |
+| `minecraft:debug/block_value` | clientbound | `play:27` | `net.minecraft.network.protocol.game.ClientboundDebugBlockValuePacket` | record | 2 | blockPos, update | `STREAM_CODEC` | composite (2) |
+| `minecraft:debug/chunk_value` | clientbound | `play:28` | `net.minecraft.network.protocol.game.ClientboundDebugChunkValuePacket` | record | 2 | chunkPos, update | `STREAM_CODEC` | composite (2) |
+| `minecraft:debug/entity_value` | clientbound | `play:29` | `net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket` | record | 2 | entityId, update | `STREAM_CODEC` | composite (2) |
+| `minecraft:debug/event` | clientbound | `play:30` | `net.minecraft.network.protocol.game.ClientboundDebugEventPacket` | record | 1 | event | `STREAM_CODEC` | composite (1) |
+| `minecraft:debug_sample` | clientbound | `play:31` | `net.minecraft.network.protocol.game.ClientboundDebugSamplePacket` | record | 2 | sample, debugSampleType | `STREAM_CODEC` | custom (0) |
 | `minecraft:debug_subscription_request` | serverbound | `play:23` | `net.minecraft.network.protocol.game.ServerboundDebugSubscriptionRequestPacket` | record | 1 | subscriptions | `STREAM_CODEC` | custom (0) |
-| `minecraft:delete_chat` | clientbound | `play:31` | `net.minecraft.network.protocol.game.ClientboundDeleteChatPacket` | record | 1 | messageSignature | `STREAM_CODEC` | composite (1) |
-| `minecraft:disconnect` | clientbound | `configuration:2, play:32` | `net.minecraft.network.protocol.common.ClientboundDisconnectPacket` | record | 1 | reason | `STREAM_CODEC` | custom (0) |
-| `minecraft:disguised_chat` | clientbound | `play:33` | `net.minecraft.network.protocol.game.ClientboundDisguisedChatPacket` | record | 2 | message, chatType | `STREAM_CODEC` | composite (2) |
+| `minecraft:delete_chat` | clientbound | `play:32` | `net.minecraft.network.protocol.game.ClientboundDeleteChatPacket` | record | 1 | messageSignature | `STREAM_CODEC` | composite (1) |
+| `minecraft:disconnect` | clientbound | `configuration:2, play:33` | `net.minecraft.network.protocol.common.ClientboundDisconnectPacket` | record | 1 | reason | `STREAM_CODEC` | custom (0) |
+| `minecraft:disguised_chat` | clientbound | `play:34` | `net.minecraft.network.protocol.game.ClientboundDisguisedChatPacket` | record | 2 | message, chatType | `STREAM_CODEC` | composite (2) |
 | `minecraft:edit_book` | serverbound | `play:24` | `net.minecraft.network.protocol.game.ServerboundEditBookPacket` | record | 3 | slot, pages, title | `STREAM_CODEC` | composite (3) |
 | `minecraft:entity_event` | clientbound | `play:34` | `net.minecraft.network.protocol.game.ClientboundEntityEventPacket` | class | 2 | entityId, eventId | `STREAM_CODEC` | custom (0) |
 | `minecraft:entity_position_sync` | clientbound | `play:35` | `net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket` | record | 6 | id, position, yRot, xRot, yHeadRot, onGround | `STREAM_CODEC` | composite (6) |
@@ -162,7 +164,7 @@
 | `minecraft:intention` | serverbound | `handshake:0` | `net.minecraft.network.protocol.handshake.ClientIntentionPacket` | record | 4 | protocolVersion, hostName, port, intention | `STREAM_CODEC` | composite (4) |
 | `minecraft:interact` | serverbound | `play:26` | `net.minecraft.network.protocol.game.ServerboundInteractPacket` | record | 4 | entityId, hand, location, usingSecondaryAction | `STREAM_CODEC` | composite (4) |
 | `minecraft:jigsaw_generate` | serverbound | `play:27` | `net.minecraft.network.protocol.game.ServerboundJigsawGeneratePacket` | class | 3 | pos, levels, keepJigsaws | `STREAM_CODEC` | custom (0) |
-| `minecraft:keep_alive` | clientbound | `configuration:4, play:45` | `net.minecraft.network.protocol.common.ClientboundKeepAlivePacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
+| `minecraft:keep_alive` | clientbound | `configuration:4, play:46` | `net.minecraft.network.protocol.common.ClientboundKeepAlivePacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
 | `minecraft:keep_alive` | serverbound | `configuration:4, play:28` | `net.minecraft.network.protocol.common.ServerboundKeepAlivePacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
 | `minecraft:key` | serverbound | `login:1` | `net.minecraft.network.protocol.login.ServerboundKeyPacket` | record | 2 | clientKey, signature | `STREAM_CODEC` | composite (2) |
 | `minecraft:level_chunk_with_light` | clientbound | `play:46` | `net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket` | record | 4 | x, z, chunkData, lightData | `STREAM_CODEC` | composite (4) |
@@ -170,7 +172,7 @@
 | `minecraft:level_particles` | clientbound | `play:48` | `net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket` | record | 14 | particle, overrideLimiter, alwaysShow, x, y, z, xDist, yDist, zDist, xMaxSpeed, yMaxSpeed, zMaxSpeed, count, randomizationType | `STREAM_CODEC` | composite (14) |
 | `minecraft:light_update` | clientbound | `play:49` | `net.minecraft.network.protocol.game.ClientboundLightUpdatePacket` | record | 3 | x, z, lightData | `STREAM_CODEC` | composite (3) |
 | `minecraft:lock_difficulty` | serverbound | `play:29` | `net.minecraft.network.protocol.game.ServerboundLockDifficultyPacket` | class | 1 | locked | `STREAM_CODEC` | custom (0) |
-| `minecraft:login` | clientbound | `play:50` | `net.minecraft.network.protocol.game.ClientboundLoginPacket` | record | 12 | playerId, hardcore, levels, maxPlayers, chunkRadius, simulationDistance, reducedDebugInfo, showDeathScreen, doLimitedCrafting, commonPlayerSpawnInfo, onlineMode, enforcesSecureChat | `STREAM_CODEC` | composite (12) |
+| `minecraft:login` | clientbound | `play:51` | `net.minecraft.network.protocol.game.ClientboundLoginPacket` | record | 12 | playerId, hardcore, levels, maxPlayers, chunkRadius, simulationDistance, reducedDebugInfo, showDeathScreen, doLimitedCrafting, commonPlayerSpawnInfo, onlineMode, enforcesSecureChat | `STREAM_CODEC` | composite (12) |
 | `minecraft:login_acknowledged` | serverbound | `login:3` | `net.minecraft.network.protocol.login.ServerboundLoginAcknowledgedPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:login_disconnect` | clientbound | `login:0` | `net.minecraft.network.protocol.login.ClientboundLoginDisconnectPacket` | record | 1 | reason | `STREAM_CODEC` | composite (1) |
 | `minecraft:login_finished` | clientbound | `login:2` | `net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket` | record | 3 | gameProfile, sessionId, options | `STREAM_CODEC` | composite (3) |
@@ -186,106 +188,108 @@
 | `minecraft:move_player_pos_rot` | serverbound | `play:31` | `net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$PosRot` | class | 9 | x, y, z, yRot, xRot, onGround, horizontalCollision, hasPos, hasRot | `STREAM_CODEC` | custom (0) |
 | `minecraft:move_player_rot` | serverbound | `play:32` | `net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Rot` | class | 9 | x, y, z, yRot, xRot, onGround, horizontalCollision, hasPos, hasRot | `STREAM_CODEC` | custom (0) |
 | `minecraft:move_player_status_only` | serverbound | `play:33` | `net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$StatusOnly` | class | 9 | x, y, z, yRot, xRot, onGround, horizontalCollision, hasPos, hasRot | `STREAM_CODEC` | custom (0) |
-| `minecraft:move_vehicle` | clientbound | `play:58` | `net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket` | record | 1 | movingTo | `STREAM_CODEC` | custom (0) |
+| `minecraft:move_vehicle` | clientbound | `play:59` | `net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket` | record | 1 | movingTo | `STREAM_CODEC` | custom (0) |
 | `minecraft:move_vehicle` | serverbound | `play:34` | `net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket` | record | 2 | movingTo, onGround | `STREAM_CODEC` | composite (2) |
-| `minecraft:open_book` | clientbound | `play:59` | `net.minecraft.network.protocol.game.ClientboundOpenBookPacket` | record | 1 | hand | `STREAM_CODEC` | composite (1) |
-| `minecraft:open_screen` | clientbound | `play:60` | `net.minecraft.network.protocol.game.ClientboundOpenScreenPacket` | class | 3 | containerId, type, title | `STREAM_CODEC` | composite (3) |
-| `minecraft:open_sign_editor` | clientbound | `play:61` | `net.minecraft.network.protocol.game.ClientboundOpenSignEditorPacket` | record | 2 | pos, slot | `STREAM_CODEC` | composite (2) |
+| `minecraft:open_book` | clientbound | `play:60` | `net.minecraft.network.protocol.game.ClientboundOpenBookPacket` | record | 1 | hand | `STREAM_CODEC` | composite (1) |
+| `minecraft:open_screen` | clientbound | `play:61` | `net.minecraft.network.protocol.game.ClientboundOpenScreenPacket` | class | 3 | containerId, type, title | `STREAM_CODEC` | composite (3) |
+| `minecraft:open_sign_editor` | clientbound | `play:62` | `net.minecraft.network.protocol.game.ClientboundOpenSignEditorPacket` | record | 2 | pos, slot | `STREAM_CODEC` | composite (2) |
+| `minecraft:options_applied` | serverbound | `login:5` | `net.minecraft.network.protocol.login.ServerboundOptionsAppliedPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:paddle_boat` | serverbound | `play:35` | `net.minecraft.network.protocol.game.ServerboundPaddleBoatPacket` | class | 2 | left, right | `STREAM_CODEC` | custom (0) |
 | `minecraft:pick_item_from_block` | serverbound | `play:36` | `net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket` | record | 2 | pos, includeData | `STREAM_CODEC` | composite (2) |
 | `minecraft:pick_item_from_entity` | serverbound | `play:37` | `net.minecraft.network.protocol.game.ServerboundPickItemFromEntityPacket` | record | 2 | id, includeData | `STREAM_CODEC` | composite (2) |
-| `minecraft:ping` | clientbound | `configuration:5, play:62` | `net.minecraft.network.protocol.common.ClientboundPingPacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
+| `minecraft:ping` | clientbound | `configuration:5, play:63` | `net.minecraft.network.protocol.common.ClientboundPingPacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
 | `minecraft:ping_request` | serverbound | `play:38, status:1` | `net.minecraft.network.protocol.ping.ServerboundPingRequestPacket` | class | 1 | time | `STREAM_CODEC` | custom (0) |
-| `minecraft:place_ghost_recipe` | clientbound | `play:64` | `net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket` | record | 2 | containerId, recipeDisplay | `STREAM_CODEC` | composite (2) |
+| `minecraft:place_ghost_recipe` | clientbound | `play:65` | `net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket` | record | 2 | containerId, recipeDisplay | `STREAM_CODEC` | composite (2) |
 | `minecraft:place_recipe` | serverbound | `play:39` | `net.minecraft.network.protocol.game.ServerboundPlaceRecipePacket` | record | 3 | containerId, recipe, useMaxItems | `STREAM_CODEC` | composite (3) |
-| `minecraft:player_abilities` | clientbound | `play:65` | `net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket` | class | 6 | invulnerable, isFlying, canFly, instabuild, flyingSpeed, walkingSpeed | `STREAM_CODEC` | custom (0) |
+| `minecraft:player_abilities` | clientbound | `play:66` | `net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket` | class | 6 | invulnerable, isFlying, canFly, instabuild, flyingSpeed, walkingSpeed | `STREAM_CODEC` | custom (0) |
 | `minecraft:player_abilities` | serverbound | `play:40` | `net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket` | class | 1 | isFlying | `STREAM_CODEC` | custom (0) |
 | `minecraft:player_action` | serverbound | `play:41` | `net.minecraft.network.protocol.game.ServerboundPlayerActionPacket` | class | 4 | pos, direction, action, sequence | `STREAM_CODEC` | custom (0) |
-| `minecraft:player_chat` | clientbound | `play:66` | `net.minecraft.network.protocol.game.ClientboundPlayerChatPacket` | record | 8 | globalIndex, sender, index, signature, body, unsignedContent, filterMask, chatType | `STREAM_CODEC` | composite (8) |
-| `minecraft:player_combat_end` | clientbound | `play:67` | `net.minecraft.network.protocol.game.ClientboundPlayerCombatEndPacket` | class | 1 | duration | `STREAM_CODEC` | custom (0) |
-| `minecraft:player_combat_enter` | clientbound | `play:68` | `net.minecraft.network.protocol.game.ClientboundPlayerCombatEnterPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:player_combat_kill` | clientbound | `play:69` | `net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket` | record | 2 | playerId, message | `STREAM_CODEC` | composite (2) |
+| `minecraft:player_chat` | clientbound | `play:67` | `net.minecraft.network.protocol.game.ClientboundPlayerChatPacket` | record | 8 | globalIndex, sender, index, signature, body, unsignedContent, filterMask, chatType | `STREAM_CODEC` | composite (8) |
+| `minecraft:player_combat_end` | clientbound | `play:68` | `net.minecraft.network.protocol.game.ClientboundPlayerCombatEndPacket` | class | 1 | duration | `STREAM_CODEC` | custom (0) |
+| `minecraft:player_combat_enter` | clientbound | `play:69` | `net.minecraft.network.protocol.game.ClientboundPlayerCombatEnterPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
+| `minecraft:player_combat_kill` | clientbound | `play:70` | `net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket` | record | 2 | playerId, message | `STREAM_CODEC` | composite (2) |
 | `minecraft:player_command` | serverbound | `play:42` | `net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket` | class | 3 | id, action, data | `STREAM_CODEC` | custom (0) |
-| `minecraft:player_info_remove` | clientbound | `play:70` | `net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket` | record | 1 | profileIds | `STREAM_CODEC` | composite (1) |
-| `minecraft:player_info_update` | clientbound | `play:71` | `net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket` | class | 2 | actions, entries | `STREAM_CODEC` | custom (0) |
+| `minecraft:player_info_remove` | clientbound | `play:71` | `net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket` | record | 1 | profileIds | `STREAM_CODEC` | composite (1) |
+| `minecraft:player_info_update` | clientbound | `play:72` | `net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket` | class | 2 | actions, entries | `STREAM_CODEC` | custom (0) |
 | `minecraft:player_input` | serverbound | `play:43` | `net.minecraft.network.protocol.game.ServerboundPlayerInputPacket` | record | 1 | input | `STREAM_CODEC` | composite (1) |
 | `minecraft:player_loaded` | serverbound | `play:44` | `net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket` | record | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:player_look_at` | clientbound | `play:72` | `net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket` | class | 7 | x, y, z, entity, fromAnchor, toAnchor, atEntity | `STREAM_CODEC` | custom (0) |
-| `minecraft:player_position` | clientbound | `play:73` | `net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket` | record | 3 | id, change, relatives | `STREAM_CODEC` | composite (3) |
-| `minecraft:player_rotation` | clientbound | `play:74` | `net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket` | record | 4 | yRot, relativeY, xRot, relativeX | `STREAM_CODEC` | composite (4) |
+| `minecraft:player_look_at` | clientbound | `play:73` | `net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket` | class | 7 | x, y, z, entity, fromAnchor, toAnchor, atEntity | `STREAM_CODEC` | custom (0) |
+| `minecraft:player_position` | clientbound | `play:74` | `net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket` | record | 3 | id, change, relatives | `STREAM_CODEC` | composite (3) |
+| `minecraft:player_rotation` | clientbound | `play:75` | `net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket` | record | 4 | yRot, relativeY, xRot, relativeX | `STREAM_CODEC` | composite (4) |
 | `minecraft:pong` | serverbound | `configuration:5, play:45` | `net.minecraft.network.protocol.common.ServerboundPongPacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
-| `minecraft:pong_response` | clientbound | `play:63, status:1` | `net.minecraft.network.protocol.ping.ClientboundPongResponsePacket` | record | 1 | time | `STREAM_CODEC` | custom (0) |
-| `minecraft:post_effects` | clientbound | `configuration:10, play:83` | `net.minecraft.network.protocol.common.ClientboundPostEffectsPacket` | record | 1 | postEffects | `STREAM_CODEC` | composite (1) |
-| `minecraft:projectile_power` | clientbound | `play:138` | `net.minecraft.network.protocol.game.ClientboundProjectilePowerPacket` | class | 2 | id, accelerationPower | `STREAM_CODEC` | custom (0) |
+| `minecraft:pong_response` | clientbound | `play:64, status:1` | `net.minecraft.network.protocol.ping.ClientboundPongResponsePacket` | record | 1 | time | `STREAM_CODEC` | custom (0) |
+| `minecraft:post_effects` | clientbound | `configuration:10, play:84` | `net.minecraft.network.protocol.common.ClientboundPostEffectsPacket` | record | 1 | postEffects | `STREAM_CODEC` | composite (1) |
+| `minecraft:projectile_power` | clientbound | `play:139` | `net.minecraft.network.protocol.game.ClientboundProjectilePowerPacket` | class | 2 | id, accelerationPower | `STREAM_CODEC` | custom (0) |
 | `minecraft:punch` | serverbound | `play:46` | `net.minecraft.network.protocol.game.ServerboundPunchPacket` | record | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:recipe_book_add` | clientbound | `play:75` | `net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket` | record | 2 | entries, replace | `STREAM_CODEC` | composite (2) |
+| `minecraft:recipe_book_add` | clientbound | `play:76` | `net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket` | record | 2 | entries, replace | `STREAM_CODEC` | composite (2) |
 | `minecraft:recipe_book_change_settings` | serverbound | `play:47` | `net.minecraft.network.protocol.game.ServerboundRecipeBookChangeSettingsPacket` | class | 3 | bookType, isOpen, isFiltering | `STREAM_CODEC` | custom (0) |
-| `minecraft:recipe_book_remove` | clientbound | `play:76` | `net.minecraft.network.protocol.game.ClientboundRecipeBookRemovePacket` | record | 1 | recipes | `STREAM_CODEC` | composite (1) |
+| `minecraft:recipe_book_remove` | clientbound | `play:77` | `net.minecraft.network.protocol.game.ClientboundRecipeBookRemovePacket` | record | 1 | recipes | `STREAM_CODEC` | composite (1) |
 | `minecraft:recipe_book_seen_recipe` | serverbound | `play:48` | `net.minecraft.network.protocol.game.ServerboundRecipeBookSeenRecipePacket` | record | 1 | recipe | `STREAM_CODEC` | composite (1) |
-| `minecraft:recipe_book_settings` | clientbound | `play:77` | `net.minecraft.network.protocol.game.ClientboundRecipeBookSettingsPacket` | record | 1 | bookSettings | `STREAM_CODEC` | composite (1) |
+| `minecraft:recipe_book_settings` | clientbound | `play:78` | `net.minecraft.network.protocol.game.ClientboundRecipeBookSettingsPacket` | record | 1 | bookSettings | `STREAM_CODEC` | composite (1) |
 | `minecraft:registry_data` | clientbound | `configuration:7` | `net.minecraft.network.protocol.configuration.ClientboundRegistryDataPacket` | record | 2 | registry, entries | `STREAM_CODEC` | composite (2) |
-| `minecraft:remove_entities` | clientbound | `play:78` | `net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket` | record | 1 | entityIds | `STREAM_CODEC` | composite (1) |
-| `minecraft:remove_mob_effect` | clientbound | `play:79` | `net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket` | record | 2 | entityId, effect | `STREAM_CODEC` | composite (2) |
+| `minecraft:remove_entities` | clientbound | `play:79` | `net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket` | record | 1 | entityIds | `STREAM_CODEC` | composite (1) |
+| `minecraft:remove_mob_effect` | clientbound | `play:80` | `net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket` | record | 2 | entityId, effect | `STREAM_CODEC` | composite (2) |
 | `minecraft:rename_item` | serverbound | `play:49` | `net.minecraft.network.protocol.game.ServerboundRenameItemPacket` | class | 1 | name | `STREAM_CODEC` | custom (0) |
 | `minecraft:reset_chat` | clientbound | `configuration:6` | `net.minecraft.network.protocol.configuration.ClientboundResetChatPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:reset_score` | clientbound | `play:80` | `net.minecraft.network.protocol.game.ClientboundResetScorePacket` | record | 2 | owner, objectiveName | `STREAM_CODEC` | custom (0) |
+| `minecraft:reset_score` | clientbound | `play:81` | `net.minecraft.network.protocol.game.ClientboundResetScorePacket` | record | 2 | owner, objectiveName | `STREAM_CODEC` | custom (0) |
 | `minecraft:resource_pack` | serverbound | `configuration:6, play:50` | `net.minecraft.network.protocol.common.ServerboundResourcePackPacket` | record | 2 | id, action | `STREAM_CODEC` | custom (0) |
-| `minecraft:resource_pack_pop` | clientbound | `configuration:8, play:81` | `net.minecraft.network.protocol.common.ClientboundResourcePackPopPacket` | record | 1 | id | `STREAM_CODEC` | custom (0) |
-| `minecraft:resource_pack_push` | clientbound | `configuration:9, play:82` | `net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket` | record | 5 | id, url, hash, required, prompt | `STREAM_CODEC` | composite (5) |
-| `minecraft:respawn` | clientbound | `play:84` | `net.minecraft.network.protocol.game.ClientboundRespawnPacket` | record | 2 | commonPlayerSpawnInfo, dataToKeep | `STREAM_CODEC` | composite (2) |
-| `minecraft:rotate_head` | clientbound | `play:85` | `net.minecraft.network.protocol.game.ClientboundRotateHeadPacket` | class | 2 | entityId, yHeadRot | `STREAM_CODEC` | custom (0) |
-| `minecraft:section_blocks_update` | clientbound | `play:86` | `net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket` | class | 3 | sectionPos, positions, states | `STREAM_CODEC` | custom (0) |
+| `minecraft:resource_pack_pop` | clientbound | `configuration:8, play:82` | `net.minecraft.network.protocol.common.ClientboundResourcePackPopPacket` | record | 1 | id | `STREAM_CODEC` | custom (0) |
+| `minecraft:resource_pack_push` | clientbound | `configuration:9, play:83` | `net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket` | record | 5 | id, url, hash, required, prompt | `STREAM_CODEC` | composite (5) |
+| `minecraft:respawn` | clientbound | `play:85` | `net.minecraft.network.protocol.game.ClientboundRespawnPacket` | record | 2 | commonPlayerSpawnInfo, dataToKeep | `STREAM_CODEC` | composite (2) |
+| `minecraft:rotate_head` | clientbound | `play:86` | `net.minecraft.network.protocol.game.ClientboundRotateHeadPacket` | class | 2 | entityId, yHeadRot | `STREAM_CODEC` | custom (0) |
+| `minecraft:section_blocks_update` | clientbound | `play:87` | `net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket` | class | 3 | sectionPos, positions, states | `STREAM_CODEC` | custom (0) |
 | `minecraft:seen_advancements` | serverbound | `play:51` | `net.minecraft.network.protocol.game.ServerboundSeenAdvancementsPacket` | class | 2 | action, tab | `STREAM_CODEC` | custom (0) |
-| `minecraft:select_advancements_tab` | clientbound | `play:87` | `net.minecraft.network.protocol.game.ClientboundSelectAdvancementsTabPacket` | class | 1 | tab | `STREAM_CODEC` | custom (0) |
+| `minecraft:select_advancements_tab` | clientbound | `play:88` | `net.minecraft.network.protocol.game.ClientboundSelectAdvancementsTabPacket` | class | 1 | tab | `STREAM_CODEC` | custom (0) |
 | `minecraft:select_known_packs` | clientbound | `configuration:15` | `net.minecraft.network.protocol.configuration.ClientboundSelectKnownPacks` | record | 1 | knownPacks | `STREAM_CODEC` | composite (1) |
 | `minecraft:select_known_packs` | serverbound | `configuration:7` | `net.minecraft.network.protocol.configuration.ServerboundSelectKnownPacks` | record | 1 | knownPacks | `STREAM_CODEC` | composite (1) |
 | `minecraft:select_trade` | serverbound | `play:52` | `net.minecraft.network.protocol.game.ServerboundSelectTradePacket` | class | 1 | item | `STREAM_CODEC` | custom (0) |
-| `minecraft:server_data` | clientbound | `play:88` | `net.minecraft.network.protocol.game.ClientboundServerDataPacket` | record | 2 | motd, iconBytes | `STREAM_CODEC` | composite (2) |
-| `minecraft:server_links` | clientbound | `configuration:17, play:140` | `net.minecraft.network.protocol.common.ClientboundServerLinksPacket` | record | 1 | links | `STREAM_CODEC` | composite (1) |
-| `minecraft:set_action_bar_text` | clientbound | `play:89` | `net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket` | record | 1 | text | `STREAM_CODEC` | composite (1) |
+| `minecraft:server_data` | clientbound | `play:89` | `net.minecraft.network.protocol.game.ClientboundServerDataPacket` | record | 2 | motd, iconBytes | `STREAM_CODEC` | composite (2) |
+| `minecraft:server_links` | clientbound | `configuration:17, play:141` | `net.minecraft.network.protocol.common.ClientboundServerLinksPacket` | record | 1 | links | `STREAM_CODEC` | composite (1) |
+| `minecraft:set_action_bar_text` | clientbound | `play:90` | `net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket` | record | 1 | text | `STREAM_CODEC` | composite (1) |
 | `minecraft:set_beacon` | serverbound | `play:53` | `net.minecraft.network.protocol.game.ServerboundSetBeaconPacket` | record | 2 | primary, secondary | `STREAM_CODEC` | composite (2) |
-| `minecraft:set_border_center` | clientbound | `play:90` | `net.minecraft.network.protocol.game.ClientboundSetBorderCenterPacket` | class | 2 | newCenterX, newCenterZ | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_border_lerp_size` | clientbound | `play:91` | `net.minecraft.network.protocol.game.ClientboundSetBorderLerpSizePacket` | class | 3 | oldSize, newSize, lerpTime | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_border_size` | clientbound | `play:92` | `net.minecraft.network.protocol.game.ClientboundSetBorderSizePacket` | class | 1 | size | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_border_warning_delay` | clientbound | `play:93` | `net.minecraft.network.protocol.game.ClientboundSetBorderWarningDelayPacket` | class | 1 | warningDelay | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_border_warning_distance` | clientbound | `play:94` | `net.minecraft.network.protocol.game.ClientboundSetBorderWarningDistancePacket` | class | 1 | warningBlocks | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_camera` | clientbound | `play:95` | `net.minecraft.network.protocol.game.ClientboundSetCameraPacket` | class | 1 | cameraId | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_border_center` | clientbound | `play:91` | `net.minecraft.network.protocol.game.ClientboundSetBorderCenterPacket` | class | 2 | newCenterX, newCenterZ | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_border_lerp_size` | clientbound | `play:92` | `net.minecraft.network.protocol.game.ClientboundSetBorderLerpSizePacket` | class | 3 | oldSize, newSize, lerpTime | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_border_size` | clientbound | `play:93` | `net.minecraft.network.protocol.game.ClientboundSetBorderSizePacket` | class | 1 | size | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_border_warning_delay` | clientbound | `play:94` | `net.minecraft.network.protocol.game.ClientboundSetBorderWarningDelayPacket` | class | 1 | warningDelay | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_border_warning_distance` | clientbound | `play:95` | `net.minecraft.network.protocol.game.ClientboundSetBorderWarningDistancePacket` | class | 1 | warningBlocks | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_camera` | clientbound | `play:96` | `net.minecraft.network.protocol.game.ClientboundSetCameraPacket` | class | 1 | cameraId | `STREAM_CODEC` | custom (0) |
 | `minecraft:set_carried_item` | serverbound | `play:54` | `net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket` | class | 1 | slot | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_chunk_cache_center` | clientbound | `play:96` | `net.minecraft.network.protocol.game.ClientboundSetChunkCacheCenterPacket` | class | 2 | x, z | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_chunk_cache_radius` | clientbound | `play:97` | `net.minecraft.network.protocol.game.ClientboundSetChunkCacheRadiusPacket` | class | 1 | radius | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_chunk_cache_center` | clientbound | `play:97` | `net.minecraft.network.protocol.game.ClientboundSetChunkCacheCenterPacket` | class | 2 | x, z | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_chunk_cache_radius` | clientbound | `play:98` | `net.minecraft.network.protocol.game.ClientboundSetChunkCacheRadiusPacket` | class | 1 | radius | `STREAM_CODEC` | custom (0) |
 | `minecraft:set_command_block` | serverbound | `play:55` | `net.minecraft.network.protocol.game.ServerboundSetCommandBlockPacket` | class | 6 | pos, command, trackOutput, conditional, automatic, mode | `STREAM_CODEC` | custom (0) |
 | `minecraft:set_command_minecart` | serverbound | `play:56` | `net.minecraft.network.protocol.game.ServerboundSetCommandMinecartPacket` | class | 3 | entity, command, trackOutput | `STREAM_CODEC` | custom (0) |
 | `minecraft:set_creative_mode_slot` | serverbound | `play:57` | `net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket` | record | 2 | slotNum, itemStack | `STREAM_CODEC` | composite (2) |
-| `minecraft:set_cursor_item` | clientbound | `play:98` | `net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket` | record | 1 | contents | `STREAM_CODEC` | composite (1) |
-| `minecraft:set_default_spawn_position` | clientbound | `play:99` | `net.minecraft.network.protocol.game.ClientboundSetDefaultSpawnPositionPacket` | record | 1 | respawnData | `STREAM_CODEC` | composite (1) |
-| `minecraft:set_display_objective` | clientbound | `play:100` | `net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket` | class | 2 | slot, objectiveName | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_entity_data` | clientbound | `play:101` | `net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket` | record | 2 | id, packedItems | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_entity_link` | clientbound | `play:102` | `net.minecraft.network.protocol.game.ClientboundSetEntityLinkPacket` | class | 2 | sourceId, destId | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_entity_motion` | clientbound | `play:103` | `net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket` | record | 2 | id, movement | `STREAM_CODEC` | composite (2) |
-| `minecraft:set_equipment` | clientbound | `play:104` | `net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket` | class | 2 | entity, slots | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_experience` | clientbound | `play:105` | `net.minecraft.network.protocol.game.ClientboundSetExperiencePacket` | class | 3 | experienceProgress, totalExperience, experienceLevel | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_cursor_item` | clientbound | `play:99` | `net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket` | record | 1 | contents | `STREAM_CODEC` | composite (1) |
+| `minecraft:set_default_spawn_position` | clientbound | `play:100` | `net.minecraft.network.protocol.game.ClientboundSetDefaultSpawnPositionPacket` | record | 1 | respawnData | `STREAM_CODEC` | composite (1) |
+| `minecraft:set_display_objective` | clientbound | `play:101` | `net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket` | class | 2 | slot, objectiveName | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_entity_data` | clientbound | `play:102` | `net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket` | record | 2 | id, packedItems | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_entity_link` | clientbound | `play:103` | `net.minecraft.network.protocol.game.ClientboundSetEntityLinkPacket` | class | 2 | sourceId, destId | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_entity_motion` | clientbound | `play:104` | `net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket` | record | 2 | id, movement | `STREAM_CODEC` | composite (2) |
+| `minecraft:set_equipment` | clientbound | `play:105` | `net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket` | class | 2 | entity, slots | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_experience` | clientbound | `play:106` | `net.minecraft.network.protocol.game.ClientboundSetExperiencePacket` | class | 3 | experienceProgress, totalExperience, experienceLevel | `STREAM_CODEC` | custom (0) |
 | `minecraft:set_game_rule` | serverbound | `play:58` | `net.minecraft.network.protocol.game.ServerboundSetGameRulePacket` | record | 1 | entries | `STREAM_CODEC` | composite (1) |
-| `minecraft:set_health` | clientbound | `play:106` | `net.minecraft.network.protocol.game.ClientboundSetHealthPacket` | class | 3 | health, food, saturation | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_held_slot` | clientbound | `play:107` | `net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket` | record | 1 | slot | `STREAM_CODEC` | composite (1) |
+| `minecraft:set_health` | clientbound | `play:107` | `net.minecraft.network.protocol.game.ClientboundSetHealthPacket` | class | 3 | health, food, saturation | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_held_slot` | clientbound | `play:108` | `net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket` | record | 1 | slot | `STREAM_CODEC` | composite (1) |
 | `minecraft:set_jigsaw_block` | serverbound | `play:59` | `net.minecraft.network.protocol.game.ServerboundSetJigsawBlockPacket` | class | 8 | pos, name, target, pool, finalState, joint, selectionPriority, placementPriority | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_objective` | clientbound | `play:108` | `net.minecraft.network.protocol.game.ClientboundSetObjectivePacket` | class | 5 | objectiveName, displayName, renderType, numberFormat, method | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_passengers` | clientbound | `play:109` | `net.minecraft.network.protocol.game.ClientboundSetPassengersPacket` | class | 2 | vehicle, passengers | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_player_inventory` | clientbound | `play:110` | `net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket` | record | 2 | slot, contents | `STREAM_CODEC` | composite (2) |
-| `minecraft:set_player_team` | clientbound | `play:111` | `net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket` | class | 4 | method, name, players, parameters | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_score` | clientbound | `play:112` | `net.minecraft.network.protocol.game.ClientboundSetScorePacket` | record | 5 | owner, objectiveName, score, display, numberFormat | `STREAM_CODEC` | composite (5) |
-| `minecraft:set_simulation_distance` | clientbound | `play:113` | `net.minecraft.network.protocol.game.ClientboundSetSimulationDistancePacket` | record | 1 | simulationDistance | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_objective` | clientbound | `play:109` | `net.minecraft.network.protocol.game.ClientboundSetObjectivePacket` | class | 5 | objectiveName, displayName, renderType, numberFormat, method | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_passengers` | clientbound | `play:110` | `net.minecraft.network.protocol.game.ClientboundSetPassengersPacket` | class | 2 | vehicle, passengers | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_player_inventory` | clientbound | `play:111` | `net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket` | record | 2 | slot, contents | `STREAM_CODEC` | composite (2) |
+| `minecraft:set_player_team` | clientbound | `play:112` | `net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket` | class | 4 | method, name, players, parameters | `STREAM_CODEC` | custom (0) |
+| `minecraft:set_score` | clientbound | `play:113` | `net.minecraft.network.protocol.game.ClientboundSetScorePacket` | record | 5 | owner, objectiveName, score, display, numberFormat | `STREAM_CODEC` | composite (5) |
+| `minecraft:set_simulation_distance` | clientbound | `play:114` | `net.minecraft.network.protocol.game.ClientboundSetSimulationDistancePacket` | record | 1 | simulationDistance | `STREAM_CODEC` | custom (0) |
 | `minecraft:set_structure_block` | serverbound | `play:60` | `net.minecraft.network.protocol.game.ServerboundSetStructureBlockPacket` | class | 15 | pos, updateType, mode, name, offset, size, mirror, rotation, data, ignoreEntities, strict, showAir, showBoundingBox, integrity, seed | `STREAM_CODEC` | custom (0) |
-| `minecraft:set_subtitle_text` | clientbound | `play:114` | `net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket` | record | 1 | text | `STREAM_CODEC` | composite (1) |
+| `minecraft:set_subtitle_text` | clientbound | `play:115` | `net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket` | record | 1 | text | `STREAM_CODEC` | composite (1) |
 | `minecraft:set_test_block` | serverbound | `play:61` | `net.minecraft.network.protocol.game.ServerboundSetTestBlockPacket` | record | 3 | position, mode, message | `STREAM_CODEC` | composite (3) |
-| `minecraft:set_time` | clientbound | `play:115` | `net.minecraft.network.protocol.game.ClientboundSetTimePacket` | record | 2 | gameTime, clockUpdates | `STREAM_CODEC` | composite (2) |
-| `minecraft:set_title_text` | clientbound | `play:116` | `net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket` | record | 1 | text | `STREAM_CODEC` | composite (1) |
-| `minecraft:set_titles_animation` | clientbound | `play:117` | `net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket` | class | 3 | fadeIn, stay, fadeOut | `STREAM_CODEC` | custom (0) |
-| `minecraft:show_dialog` | clientbound | `configuration:19, play:143` | `net.minecraft.network.protocol.common.ClientboundShowDialogPacket` | record | 1 | dialog | `STREAM_CODEC` | composite (1) |
+| `minecraft:set_time` | clientbound | `play:116` | `net.minecraft.network.protocol.game.ClientboundSetTimePacket` | record | 2 | gameTime, clockUpdates | `STREAM_CODEC` | composite (2) |
+| `minecraft:set_title_text` | clientbound | `play:117` | `net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket` | record | 1 | text | `STREAM_CODEC` | composite (1) |
+| `minecraft:set_titles_animation` | clientbound | `play:118` | `net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket` | class | 3 | fadeIn, stay, fadeOut | `STREAM_CODEC` | custom (0) |
+| `minecraft:setup_compression` | clientbound | `login:3` | `net.minecraft.network.protocol.login.ClientboundSetupCompressionPacket` | record | 1 | compressionThreshold | `STREAM_CODEC` | composite (1) |
+| `minecraft:show_dialog` | clientbound | `configuration:19, play:144` | `net.minecraft.network.protocol.common.ClientboundShowDialogPacket` | record | 1 | dialog | `STREAM_CODEC` | composite (1) |
 | `minecraft:sign_update` | serverbound | `play:62` | `net.minecraft.network.protocol.game.ServerboundSignUpdatePacket` | record | 3 | pos, lines, slot | `STREAM_CODEC` | composite (3) |
-| `minecraft:sound` | clientbound | `play:119` | `net.minecraft.network.protocol.game.ClientboundSoundPacket` | class | 8 | sound, source, x, y, z, volume, pitch, seed | `STREAM_CODEC` | custom (0) |
-| `minecraft:sound_entity` | clientbound | `play:118` | `net.minecraft.network.protocol.game.ClientboundSoundEntityPacket` | class | 6 | sound, source, id, volume, pitch, seed | `STREAM_CODEC` | custom (0) |
+| `minecraft:sound` | clientbound | `play:120` | `net.minecraft.network.protocol.game.ClientboundSoundPacket` | class | 8 | sound, source, x, y, z, volume, pitch, seed | `STREAM_CODEC` | custom (0) |
+| `minecraft:sound_entity` | clientbound | `play:119` | `net.minecraft.network.protocol.game.ClientboundSoundEntityPacket` | class | 6 | sound, source, id, volume, pitch, seed | `STREAM_CODEC` | custom (0) |
 | `minecraft:spectator_action` | serverbound | `play:63` | `net.minecraft.network.protocol.game.ServerboundSpectatorActionPacket` | record | 1 | spectateEntityId | `STREAM_CODEC` | composite (1) |
-| `minecraft:start_configuration` | clientbound | `play:120` | `net.minecraft.network.protocol.game.ClientboundStartConfigurationPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
+| `minecraft:start_configuration` | clientbound | `play:121` | `net.minecraft.network.protocol.game.ClientboundStartConfigurationPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:status_request` | serverbound | `status:0` | `net.minecraft.network.protocol.status.ServerboundStatusRequestPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:status_response` | clientbound | `status:0` | `net.minecraft.network.protocol.status.ClientboundStatusResponsePacket` | record | 1 | status | `STREAM_CODEC` | composite (1) |
 | `minecraft:stop_sound` | clientbound | `play:121` | `net.minecraft.network.protocol.game.ClientboundStopSoundPacket` | class | 2 | name, source | `STREAM_CODEC` | custom (0) |
@@ -305,16 +309,16 @@
 | `minecraft:update_advancements` | clientbound | `play:133` | `net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket` | record | 5 | shouldReset, added, removed, progress, showAdvancements | `STREAM_CODEC` | composite (5) |
 | `minecraft:update_attributes` | clientbound | `play:134` | `net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket` | class | 2 | entityId, attributes | `STREAM_CODEC` | composite (2) |
 | `minecraft:update_enabled_features` | clientbound | `configuration:13` | `net.minecraft.network.protocol.configuration.ClientboundUpdateEnabledFeaturesPacket` | record | 1 | features | `STREAM_CODEC` | composite (1) |
-| `minecraft:update_mob_effect` | clientbound | `play:135` | `net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket` | class | 5 | entityId, effect, effectAmplifier, effectDurationTicks, flags | `STREAM_CODEC` | custom (0) |
-| `minecraft:update_recipes` | clientbound | `play:136` | `net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket` | record | 2 | itemSets, stonecutterRecipes | `STREAM_CODEC` | composite (2) |
-| `minecraft:update_tags` | clientbound | `configuration:14, play:137` | `net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket` | record | 1 | tags | `STREAM_CODEC` | composite (1) |
+| `minecraft:update_mob_effect` | clientbound | `play:136` | `net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket` | class | 5 | entityId, effect, effectAmplifier, effectDurationTicks, flags | `STREAM_CODEC` | custom (0) |
+| `minecraft:update_recipes` | clientbound | `play:137` | `net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket` | record | 2 | itemSets, stonecutterRecipes | `STREAM_CODEC` | composite (2) |
+| `minecraft:update_tags` | clientbound | `configuration:14, play:138` | `net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket` | record | 1 | tags | `STREAM_CODEC` | composite (1) |
 | `minecraft:use_item` | serverbound | `play:67` | `net.minecraft.network.protocol.game.ServerboundUseItemPacket` | record | 4 | hand, sequence, yRot, xRot | `STREAM_CODEC` | composite (4) |
 | `minecraft:use_item_on` | serverbound | `play:66` | `net.minecraft.network.protocol.game.ServerboundUseItemOnPacket` | record | 3 | hand, hitResult, sequence | `STREAM_CODEC` | composite (3) |
-| `minecraft:waypoint` | clientbound | `play:141` | `net.minecraft.network.protocol.game.ClientboundTrackedWaypointPacket` | record | 2 | operation, waypoint | `STREAM_CODEC` | composite (2) |
+| `minecraft:waypoint` | clientbound | `play:142` | `net.minecraft.network.protocol.game.ClientboundTrackedWaypointPacket` | record | 2 | operation, waypoint | `STREAM_CODEC` | composite (2) |
 
 ## Extractor inventory
 
-**119** extractors. Each row is one extractor's reported entry count and primary output; a single extractor can also write group or side documents (for example `recipes`, `all_tags` and `client_assets`).
+**120** extractors. Each row is one extractor's reported entry count and primary output; a single extractor can also write group or side documents (for example `recipes`, `all_tags` and `client_assets`).
 
 | # | Extractor | Type | Primary output | Entries | Succeeded |
 | --- | --- | --- | --- | ---: | --- |
@@ -345,7 +349,7 @@
 | 25 | `client_assets` | ASSETS | `assets/index.json` | 11,785 | true |
 | 26 | `command_argument_types` | MISC | `misc/command_argument_types.json` | 63 | true |
 | 27 | `command_report` | COMMANDS | `commands/report.json` | 2,475 | true |
-| 28 | `commands` | COMMANDS | `commands/tree.json` | 2,467 | true |
+| 28 | `commands` | COMMANDS | `commands/tree.json` | 2,471 | true |
 | 29 | `cow_variants` | MISC | `misc/cow_variants.json` | 3 | true |
 | 30 | `custom_stats` | MISC | `misc/custom_stats.json` | 78 | true |
 | 31 | `damage_types` | DAMAGE_TYPES | `damage_types/minecraft.json` | 51 | true |
@@ -9548,7 +9552,8 @@ misc/position_source_types.json
 misc/recipe_book_categories.json
 misc/recipe_serializers.json
 misc/recipe_types.json
-misc/rule_tests.json
+misc/rule_block_entity_modifier_types.json
+misc/rule_test_types.json
 misc/slot_display_types.json
 misc/sounds.json
 misc/stat_types.json

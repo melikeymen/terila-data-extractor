@@ -6,9 +6,9 @@ import com.terila.extractor.core.ExtractionReport;
 import com.terila.extractor.core.ExtractionRunner;
 import com.terila.extractor.core.ExtractorConfig;
 import com.terila.extractor.core.ExtractorContext;
-import com.terila.extractor.core.FunctionTagSource;
 import com.terila.extractor.core.ResourcePackReader;
 import com.terila.extractor.extractors.Extractors;
+import com.terila.extractor.version.Versions;
 import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -54,7 +54,7 @@ public abstract class MinecraftServerMixin {
                     .recipeManager(server.getRecipeManager())
                     .commands(server.getCommands())
                     .reloadableRegistries(server.reloadableRegistries())
-                    .functionTags(FunctionTagSource.of(server.getFunctions()))
+                    .functionTags(Versions.current().functionTags(server.getFunctions()))
                     // The server's resource manager reaches every active pack, so data without a
                     // registry (advancements, loot tables, predicates, item modifiers) is read from
                     // the world's own datapacks rather than from a --datapack directory. The NBT
