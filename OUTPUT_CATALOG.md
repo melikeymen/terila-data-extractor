@@ -1,7 +1,7 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2026-12-27 16:33:21 UTC** · run time **13.1 s**
+> Last extraction: **2026-12-27 16:36:26 UTC** · run time **11.4 s**
 >
 > Target: **Minecraft 26.4.1** · protocol **779** · data pack **129.0** · world version **5141**
 
