@@ -17,10 +17,11 @@ plugins {
  */
 
 val minecraftVersion = property("minecraft_version") as String
+val minecraftProtocolVersion = property("minecraft_protocol_version") as String
 val fabricLoaderVersion = property("fabric_loader_version") as String
 val javaVersion = property("java_version") as String
 
-version = "1.0.0-beta.1+$minecraftVersion"
+version = "1.1.2-rc"
 group = "com.terila"
 
 base {
@@ -381,7 +382,7 @@ tasks.javadoc {
         windowTitle = "Terila Data Extractor $minecraftVersion - API Reference"
         docTitle = "Terila Data Extractor $minecraftVersion"
         overview = file("docs/overview.html").absolutePath
-        bottom = "<font size=\"-1\">Terila Data Extractor $minecraftVersion &middot; protocol ${property("minecraft_protocol_version")} &middot; hand-written Javadoc</font>"
+        bottom = "<font size=\"-1\">Terila Data Extractor $minecraftVersion &middot; protocol $minecraftProtocolVersion &middot; hand-written Javadoc</font>"
     }
 }
 

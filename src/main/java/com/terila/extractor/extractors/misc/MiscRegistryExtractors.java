@@ -114,7 +114,12 @@ public final class MiscRegistryExtractors {
         extractors.add(identity("block_predicate_types", "misc/block_predicate_types.json",
                 Registries.BLOCK_PREDICATE_TYPE));
         extractors.add(identity("pos_rule_tests", "misc/pos_rule_tests.json", Registries.POS_RULE_TEST));
-        extractors.add(identity("rule_tests", "misc/rule_tests.json", Registries.RULE_TEST_TYPE));
+        // The rule-test registries are the one slice of this table that changed shape in 26.4
+        // (RULE_TEST became the codec registry RULE_TEST_TYPE plus RULE_BLOCK_ENTITY_MODIFIER), so
+        // the version adapter names them.
+        for (MiscRegistrySpec spec : Versions.current().ruleTestRegistries()) {
+            extractors.add(identityRuleTest(spec));
+        }
         // 26.3 folded ConfiguredFeature into Feature, so FEATURE is the configured feature registry
         // (dumped as worldgen/features). The type vocabulary is FEATURE_TYPE.
         extractors.add(identity("feature_types", "misc/feature_types.json", Registries.FEATURE_TYPE));

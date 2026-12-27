@@ -40,7 +40,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .mc-cache
-          key: mc-cache-${{ runner.os }}-26.3
+          key: mc-cache-${{ runner.os }}-${{ hashFiles('gradle.properties') }}
 
       # `build` also installs the versioned git hooks; `test` runs the full pipeline and the
       # raw/both fixture, which is the part that actually verifies the output.

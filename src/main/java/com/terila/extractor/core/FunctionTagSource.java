@@ -28,48 +28,4 @@ public interface FunctionTagSource {
 
     /** Number of loaded function sources, including functions not referenced by any tag. */
     int functionCount();
-
-    /** Adapts the head-less server resource's function library. */
-    static FunctionTagSource of(ServerFunctionLibrary library) {
-        return new FunctionTagSource() {
-            @Override
-            public Iterable<Identifier> tagIds() {
-                return library.getAvailableTags();
-            }
-
-            @Override
-            public List<Identifier> functions(Identifier tag) {
-                return library.getTag(tag).map(fns -> fns.stream().map(CommandFunction::id).toList()).orElse(List.of());
-            }
-
-            @Override
-            public int functionCount() {
-                return library.getFunctions().size();
-            }
-        };
-    }
-
-    /** Adapts a running server's function manager. */
-    static FunctionTagSource of(ServerFunctionManager manager) {
-        return new FunctionTagSource() {
-            @Override
-            public Iterable<Identifier> tagIds() {
-                return manager.getTagNames();
-            }
-
-            @Override
-            public List<Identifier> functions(Identifier tag) {
-                return manager.getTag(tag).map(fns -> fns.stream().map(CommandFunction::id).toList()).orElse(List.of());
-            }
-
-            @Override
-            public int functionCount() {
-                int count = 0;
-                for (Identifier ignored : manager.getFunctionNames()) {
-                    count++;
-                }
-                return count;
-            }
-        };
-    }
 }

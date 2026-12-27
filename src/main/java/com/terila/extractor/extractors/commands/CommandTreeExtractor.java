@@ -14,10 +14,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import net.minecraft.commands.suggestions.SuggestionContext;
-import net.minecraft.commands.arguments.SerializableArgument;
-import com.terila.extractor.util.CommandTrees;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 
@@ -45,7 +42,6 @@ public final class CommandTreeExtractor extends AbstractExtractor {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public int extract(ExtractorContext context) throws IOException {
         CommandDispatcher<CommandSourceStack> dispatcher = Versions.current()
                 .commandDispatcher(context.commands().orElse(null))
@@ -55,12 +51,7 @@ public final class CommandTreeExtractor extends AbstractExtractor {
                     "The command dispatcher requires a loaded server; skipped in this environment");
             return 0;
         }
-
-        // 26.4.1 keeps the command tree inside the suggestion box as a SuggestionContext-typed
-        // dispatcher; Commands no longer exposes the source-stack dispatcher it was built from.
-        CommandDispatcher<SuggestionContext> dispatcher =
-                (CommandDispatcher<SuggestionContext>) CommandTrees.dispatcher(commands);
-        CommandNode<SuggestionContext> root = dispatcher.getRoot();
+        CommandNode<CommandSourceStack> root = dispatcher.getRoot();
 
         // The tree is written recursively, so the entry count is every node, not just the top level.
         int total = count(root);
@@ -116,39 +107,30 @@ public final class CommandTreeExtractor extends AbstractExtractor {
      * JSON made {@code commands/tree.json} differ between two runs of identical data. Sorting makes
      * the document reproducible without changing its meaning: a command tree is a map of names.
      */
-    private static <S> JsonObject children(CommandNode<S> node) {
-        List<CommandNode<S>> sorted = new ArrayList<>(node.getChildren());
+    private static JsonObject children(CommandNode<CommandSourceStack> node) {
+        List<CommandNode<CommandSourceStack>> sorted = new ArrayList<>(node.getChildren());
         sorted.sort(Comparator.comparing(CommandNode::getName));
 
         JsonObject children = new JsonObject();
-        for (CommandNode<S> child : sorted) {
+        for (CommandNode<CommandSourceStack> child : sorted) {
             children.add(child.getName(), describe(child));
         }
         return children;
     }
 
-    private static <S> JsonObject describe(CommandNode<S> node) {
+    private static JsonObject describe(CommandNode<CommandSourceStack> node) {
         JsonObject json = new JsonObject();
 
-        if (node instanceof LiteralCommandNode<S>) {
+        if (node instanceof LiteralCommandNode<CommandSourceStack>) {
             json.addProperty("type", "literal");
-        } else if (node instanceof ArgumentCommandNode<S, ?> argument) {
+        } else if (node instanceof ArgumentCommandNode<CommandSourceStack, ?> argument) {
             json.addProperty("type", "argument");
             var argumentType = argument.getType();
-            // 26.4.1 serialises arguments through SerializableArgument wrappers; the registry maps
-            // each wrapper's Type to its identifier. Non-serialisable Brigadier types fall back to
-            // the class name.
-            String parser = null;
-            try {
-                var serializable = SerializableArgument.unwrapOrThrow(argumentType);
-                var key = BuiltInRegistries.COMMAND_ARGUMENT_TYPE.getKey(serializable.type());
-                if (key != null) {
-                    parser = key.toString();
-                }
-            } catch (RuntimeException notSerializable) {
-                // Brigadier-native argument type: no registry entry exists for it.
-            }
-            json.addProperty("parser", parser != null ? parser : argumentType.getClass().getSimpleName());
+            // How an argument type maps back to a COMMAND_ARGUMENT_TYPE registry name changed in
+            // 26.4; the version adapter owns that difference.
+            String parserName = Versions.current().argumentParserName(argumentType);
+            json.addProperty("parser",
+                    parserName != null ? parserName : argumentType.getClass().getSimpleName());
             json.addProperty("parser_class", argumentType.getClass().getSimpleName());
 
             Collection<String> examples = argumentType.getExamples();
@@ -170,7 +152,7 @@ public final class CommandTreeExtractor extends AbstractExtractor {
         if (node.getRequirement() != null) {
             json.addProperty("has_requirement", true);
         }
-        if (node instanceof ArgumentCommandNode<S, ?> argument
+        if (node instanceof ArgumentCommandNode<CommandSourceStack, ?> argument
                 && argument.getCustomSuggestions() != null) {
             json.addProperty("suggestions", "custom");
         }
@@ -183,9 +165,9 @@ public final class CommandTreeExtractor extends AbstractExtractor {
     }
 
     /** Recursively counts the nodes of the tree. */
-    private static <S> int count(CommandNode<S> node) {
+    private static int count(CommandNode<CommandSourceStack> node) {
         int total = 1;
-        for (CommandNode<S> child : node.getChildren()) {
+        for (CommandNode<CommandSourceStack> child : node.getChildren()) {
             total += count(child);
         }
         return total;

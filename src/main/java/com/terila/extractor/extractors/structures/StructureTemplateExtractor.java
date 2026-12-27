@@ -412,13 +412,9 @@ public final class StructureTemplateExtractor extends AbstractExtractor {
      */
     private static int[] reloadedSize(CompoundTag tag) {
         try {
-            StructureTemplate probe = StructureTemplate.load(BuiltInRegistries.BLOCK, tag);
-            var loaded = probe.getSize();
-            if (loaded == null) {
-                return null;
-            }
-            int[] size = {loaded.getX(), loaded.getY(), loaded.getZ()};
-            return size[0] == 0 && size[1] == 0 && size[2] == 0 ? null : size;
+            // How the game turns a template tag into a loaded StructureTemplate changed in 26.4; the
+            // version adapter owns that difference.
+            return Versions.current().structureTemplateSize(tag);
         } catch (RuntimeException incomplete) {
             // A template the game cannot load is still dumped from its raw tags.
             return null;
