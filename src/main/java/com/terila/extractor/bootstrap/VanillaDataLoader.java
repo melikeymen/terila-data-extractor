@@ -153,7 +153,7 @@ public final class VanillaDataLoader implements AutoCloseable {
         RegistryAccess.Frozen access = reloadable.layers().compositeAccess();
         log.info("loaded %d registries, %d recipes, %d commands in %s (data %s / server %s)",
                 access.listRegistryKeys().count(), serverResources.getRecipeManager().getRecipes().size(),
-                serverResources.getCommands().getDispatcher().getRoot().getChildren().size(),
+                com.terila.extractor.util.CommandTrees.dispatcher(serverResources.getCommands()).getRoot().getChildren().size(),
                 millis(start, System.nanoTime()),
                 millis(start, dataLoaded), millis(dataLoaded, serverLoaded));
 

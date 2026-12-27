@@ -137,7 +137,7 @@ class RawNbtIntegrationTest {
     @Test
     void everyRegistryManifestIsCompleteAndMatchesHasNbt() throws IOException {
         JsonObject index = TestSupport.object(output.resolve("registries/index.json"));
-        assertEquals(155, index.get("raw_registry_count").getAsInt());
+        assertEquals(159, index.get("raw_registry_count").getAsInt());
 
         for (JsonObject entry : TestSupport.objects(index.getAsJsonArray("index"))) {
             String registryId = entry.get("id").getAsString();
@@ -300,7 +300,7 @@ class RawNbtIntegrationTest {
                 checked++;
             }
         }
-        assertEquals(160, checked, "expected the complete wire NBT set");
+        assertEquals(164, checked, "expected the complete wire NBT set");
     }
 
     @Test

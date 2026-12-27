@@ -413,8 +413,7 @@ public final class StructureTemplateExtractor extends AbstractExtractor {
      */
     private static int[] reloadedSize(CompoundTag tag) {
         try {
-            StructureTemplate probe = new StructureTemplate();
-            probe.load(BuiltInRegistries.BLOCK, tag);
+            StructureTemplate probe = StructureTemplate.load(BuiltInRegistries.BLOCK, tag);
             var loaded = probe.getSize();
             if (loaded == null) {
                 return null;

@@ -218,7 +218,7 @@ public final class DocumentSchemas {
     ), true,
             "id", "protocol_id", "name", "translation_key", "hardness", "blast_resistance",
             "friction", "jump_factor",
-            "speed_factor", "light_emission", "sound_type", "map_color", "has_collision",
+            "speed_factor", "light_emission", "map_color", "has_collision",
             "is_solid_render", "can_occlude", "is_light_permeable", "is_air", "is_liquid",
             "requires_correct_tool", "randomly_ticking", "harvest_tools", "state_count", "states",
             "properties", "default_state", "min_state_id", "max_state_id");

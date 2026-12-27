@@ -66,7 +66,7 @@ class AllTagsExtractorTest {
             "minecraft:block/incorrect_for_diamond_tool",
             "minecraft:block/incorrect_for_netherite_tool",
             "minecraft:block/supports_frogspawn",
-            "minecraft:damage_type/bypasses_cooldown",
+            "minecraft:damage_type/no_hurt_sound",
             "minecraft:dialog/pause_screen_additions",
             "minecraft:dialog/quick_actions",
             "minecraft:villager_trade/common_smith/level_3",

@@ -20,7 +20,7 @@ val minecraftVersion = property("minecraft_version") as String
 val fabricLoaderVersion = property("fabric_loader_version") as String
 val javaVersion = property("java_version") as String
 
-version = "1.0.0-beta.1+26.3"
+version = "1.0.0-beta.1+$minecraftVersion"
 group = "com.terila"
 
 base {
@@ -373,10 +373,10 @@ tasks.javadoc {
         // The documentation is written in English; without this javadoc stamps the machine locale
         // into lang="..." on every page.
         locale = "en_US"
-        windowTitle = "Terila Data Extractor 26.3 - API Reference"
-        docTitle = "Terila Data Extractor 26.3"
+        windowTitle = "Terila Data Extractor $minecraftVersion - API Reference"
+        docTitle = "Terila Data Extractor $minecraftVersion"
         overview = file("docs/overview.html").absolutePath
-        bottom = "<font size=\"-1\">Terila Data Extractor 26.3 &middot; protocol 777 &middot; hand-written Javadoc</font>"
+        bottom = "<font size=\"-1\">Terila Data Extractor $minecraftVersion &middot; protocol ${property("minecraft_protocol_version")} &middot; hand-written Javadoc</font>"
     }
 }
 

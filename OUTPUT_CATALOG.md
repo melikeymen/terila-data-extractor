@@ -1,9 +1,9 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2026-11-15 21:55:39 UTC** · run time **44.2 s**
+> Last extraction: **2026-12-27 13:40:42 UTC** · run time **47.0 s**
 >
-> Target: **Minecraft 26.3** · protocol **777** · data pack **121.0** · world version **5023**
+> Target: **Minecraft 26.4.1** · protocol **779** · data pack **129.0** · world version **5141**
 
 > This file is generated; do not edit it by hand. The pre-commit hook rebuilds it from the output before every commit, so a change to the extracted data and the catalog that describes it land in the same commit. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -12,19 +12,19 @@
 | Measure | Value |
 | --- | ---: |
 | Successful extractors | 119 / 119 |
-| Reported entries | 58,119 |
-| Output files | 10,713 |
-| JSON documents | 10,552 |
-| NBT payloads | 160 |
-| NBT registries | 155 |
-| Packet structures | 235 |
-| Packet fields | 592 |
-| Total output size | 239.0 MiB |
-| Schema validation | 3,220 / 3,220 |
+| Reported entries | 59,035 |
+| Output files | 10,877 |
+| JSON documents | 10,712 |
+| NBT payloads | 164 |
+| NBT registries | 159 |
+| Packet structures | 233 |
+| Packet fields | 588 |
+| Total output size | 246.5 MiB |
+| Schema validation | 3,251 / 3,251 |
 | Schema definitions | 50 |
-| Errors / warnings | 0 / 0 |
+| Errors / warnings | 0 / 4 |
 
-**Coverage note:** `tags/by_entry.json` is a separate side output and is not added to the `_meta.total_entries` counter; it holds **3,482** tagged entries and **20,156** tag memberships. `gameplay/` documents **59** rules and **46** potions with **45** effects. `packets/structures.json` explains **260** packet occurrences as **235** structures, **234** classes and **592** fields; **260** of **260** payloads carry a resolved codec, **1** has none and **0** is unresolved. The handshake surface covers **4** feature flags and **1** known packs. The block entity mapping covers **191** blocks with **49** block entity types.
+**Coverage note:** `tags/by_entry.json` is a separate side output and is not added to the `_meta.total_entries` counter; it holds **3,542** tagged entries and **20,676** tag memberships. `gameplay/` documents **59** rules and **48** potions with **47** effects. `packets/structures.json` explains **260** packet occurrences as **233** structures, **232** classes and **588** fields; **258** of **260** payloads carry a resolved codec, **1** has none and **2** is unresolved. The handshake surface covers **4** feature flags and **1** known packs. The block entity mapping covers **191** blocks with **49** block entity types.
 
 ## Data catalog
 
@@ -32,43 +32,43 @@
 
 | Folder | Files | Size | Contents |
 | --- | ---: | ---: | --- |
-| (root) | 3 | 39.5 KiB | Run summary, the error/warning log and the schema validation report. |
-| `advancements/` | 2 | 2.7 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
-| `assets/` | 7,331 | 6.1 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
-| `blocks/` | 1,293 | 41.1 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
+| (root) | 3 | 40.8 KiB | Run summary, the error/warning log and the schema validation report. |
+| `advancements/` | 2 | 2.8 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
+| `assets/` | 7,460 | 6.2 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
+| `blocks/` | 1,318 | 43.5 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
 | `commands/` | 3 | 2.0 MiB | Live command tree JSON, the game's own command report and the framed NBT tree. |
 | `damage_types/` | 1 | 11.3 KiB | Damage type definitions. |
-| `enchantments/` | 2 | 69.6 KiB | Enchantment definitions and their effect components. |
-| `entities/` | 4 | 74.7 KiB | Entity catalog, attribute table, metadata types and pose list. |
-| `functions/` | 1 | 982 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
-| `gameplay/` | 2 | 35.5 KiB | Game rule and potion/effect catalogs. |
+| `enchantments/` | 2 | 69.7 KiB | Enchantment definitions and their effect components. |
+| `entities/` | 4 | 75.2 KiB | Entity catalog, attribute table, metadata types and pose list. |
+| `functions/` | 1 | 950 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
+| `gameplay/` | 2 | 36.3 KiB | Game rule and potion/effect catalogs. |
 | `item_modifiers/` | 1 | 2.8 KiB | Item modifier definitions; vanilla ships none, so an annotated empty document. |
-| `items/` | 6 | 4.7 MiB | Item catalog, component maps, food, tools and enchantability documents. |
+| `items/` | 6 | 5.0 MiB | Item catalog, component maps, food, tools and enchantability documents. |
 | `loot/` | 3 | 2.1 MiB | Loot tables, the per-block loot index and a counted id + NBT wire stream. |
-| `misc/` | 51 | 330.3 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
-| `packets/` | 2 | 510.7 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
-| `predicates/` | 1 | 4.9 KiB | Predicate definitions. |
+| `misc/` | 51 | 334.2 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
+| `packets/` | 2 | 511.0 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
+| `predicates/` | 1 | 4.5 KiB | Predicate definitions. |
 | `protocol/` | 4 | 46.9 KiB | Version/protocol summary, feature flags, known packs and the JSON-RPC surface. |
-| `recipes/` | 5 | 2.3 MiB | Every recipe definition, its type groups and a counted id + NBT wire stream. |
-| `registries/` | 313 | 12.2 MiB | Registry manifest, one dump per registry, each registry's direct registry_data wire payload, the game report and the data pack formats. |
+| `recipes/` | 5 | 2.4 MiB | Every recipe definition, its type groups and a counted id + NBT wire stream. |
+| `registries/` | 321 | 12.7 MiB | Registry manifest, one dump per registry, each registry's direct registry_data wire payload, the game report and the data pack formats. |
 | `structures/` | 1,512 | 67.9 MiB | Structure index and the resolved JSON of every NBT template. |
-| `tags/` | 12 | 3.1 MiB | Curated tag documents, the all-registry tag sweep, the inverse membership index and the raw update_tags wire payload. |
-| `translations/` | 146 | 86.7 MiB | Language tables, the key inventory, the locale manifest and one document per locale. |
-| `trims/` | 2 | 7.8 KiB | Trim material and trim pattern definitions. |
-| `worldgen/` | 13 | 6.9 MiB | Biome, feature, structure, density function and other world generation documents. |
-| **Total** | **10,713** | **239.0 MiB** | **All output** |
+| `tags/` | 12 | 3.2 MiB | Curated tag documents, the all-registry tag sweep, the inverse membership index and the raw update_tags wire payload. |
+| `translations/` | 148 | 90.6 MiB | Language tables, the key inventory, the locale manifest and one document per locale. |
+| `trims/` | 2 | 7.7 KiB | Trim material and trim pattern definitions. |
+| `worldgen/` | 13 | 7.0 MiB | Biome, feature, structure, density function and other world generation documents. |
+| **Total** | **10,877** | **246.5 MiB** | **All output** |
 
 ### Coverage details
 
 - **Blocks:** 1,286 blocks with their properties, materials, sounds and shapes; 35,723 block states with a complete state id table (highest id 35,722).
-- **Items:** 1,658 items with component maps, component defaults, food, tool and enchantability documents; the game's own per-item component report is compared against every map (23,072 assignments over 69 distinct components).
-- **Registries:** 155 registries (60 data pack, 95 built-in); the dumps hold 14,436 entries.
+- **Items:** 1,686 items with component maps, component defaults, food, tool and enchantability documents; the game's own per-item component report is compared against every map (23,072 assignments over 69 distinct components).
+- **Registries:** 159 registries (62 data pack, 97 built-in); the dumps hold 14,953 entries.
 - **Structures:** 1,511 templates; every palette, block position, block entity and entity is preserved.
-- **Tags:** 20 tag registries, 883 tags and 20,156 resolved values.
-- **Translations:** 143 locales including `en_us`, the full key inventory (1,815 registry keys) and per-locale coverage in the manifest.
-- **Assets:** 11,603 assets in the index; 7,329 JSON assets mirrored under their original paths and 4,274 binary assets listed with size and SHA-256 (3,961 distinct contents).
-- **Packets:** 260 occurrences across 235 structures, 234 classes and 592 fields; 260 payloads resolved, 1 packet without a codec, 0 unresolved.
-- **NBT:** 160 files (6,230,224 bytes) written uncompressed and unframed. 155 of them are direct `registry_data` payloads; 60 data pack registries carry entry NBT, while built-in registries carry `has_nbt=0` and their identity. `tags/all.nbt` is the direct `update_tags` payload, the `.nbt` files under `recipes/`, `loot/` and `advancements/` are counted `id + NBT` streams, and `commands/tree.nbt` is a single VarInt-length-framed command tree. Every payload is produced from the game codecs through `NbtOps`, never through a JSON round trip.
+- **Tags:** 21 tag registries, 917 tags and 20,676 resolved values.
+- **Translations:** 145 locales including `en_us`, the full key inventory (1,843 registry keys) and per-locale coverage in the manifest.
+- **Assets:** 11,785 assets in the index; 7,458 JSON assets mirrored under their original paths and 4,327 binary assets listed with size and SHA-256 (4,012 distinct contents).
+- **Packets:** 260 occurrences across 233 structures, 232 classes and 588 fields; 258 payloads resolved, 1 packet without a codec, 2 unresolved.
+- **NBT:** 164 files (6,446,495 bytes) written uncompressed and unframed. 159 of them are direct `registry_data` payloads; 62 data pack registries carry entry NBT, while built-in registries carry `has_nbt=0` and their identity. `tags/all.nbt` is the direct `update_tags` payload, the `.nbt` files under `recipes/`, `loot/` and `advancements/` are counted `id + NBT` streams, and `commands/tree.nbt` is a single VarInt-length-framed command tree. Every payload is produced from the game codecs through `NbtOps`, never through a JSON round trip.
 
 ## Packet structures
 
@@ -114,7 +114,7 @@
 | `minecraft:code_of_conduct` | clientbound | `configuration:20` | `net.minecraft.network.protocol.configuration.ClientboundCodeOfConductPacket` | record | 1 | codeOfConduct | `STREAM_CODEC` | composite (1) |
 | `minecraft:command_suggestion` | serverbound | `play:15` | `net.minecraft.network.protocol.game.ServerboundCommandSuggestionPacket` | record | 2 | id, command | `STREAM_CODEC` | composite (2) |
 | `minecraft:command_suggestions` | clientbound | `play:15` | `net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket` | record | 4 | id, start, length, suggestions | `STREAM_CODEC` | composite (4) |
-| `minecraft:commands` | clientbound | `play:16` | `net.minecraft.network.protocol.game.ClientboundCommandsPacket` | class | 2 | rootIndex, entries | `STREAM_CODEC` | composite (2) |
+| `minecraft:commands` | clientbound | `play:16` | `net.minecraft.network.protocol.game.ClientboundCommandsPacket` | class | 2 | rootIndex, entries | `STREAM_CODEC` | custom (0) |
 | `minecraft:configuration_acknowledged` | serverbound | `play:16` | `net.minecraft.network.protocol.game.ServerboundConfigurationAcknowledgedPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:container_button_click` | serverbound | `play:17` | `net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket` | record | 2 | containerId, buttonId | `STREAM_CODEC` | composite (2) |
 | `minecraft:container_click` | serverbound | `play:18` | `net.minecraft.network.protocol.game.ServerboundContainerClickPacket` | record | 7 | containerId, stateId, slotNum, buttonNum, containerInput, changedSlots, carriedItem | `STREAM_CODEC` | composite (7) |
@@ -147,25 +147,24 @@
 | `minecraft:disguised_chat` | clientbound | `play:33` | `net.minecraft.network.protocol.game.ClientboundDisguisedChatPacket` | record | 2 | message, chatType | `STREAM_CODEC` | composite (2) |
 | `minecraft:edit_book` | serverbound | `play:24` | `net.minecraft.network.protocol.game.ServerboundEditBookPacket` | record | 3 | slot, pages, title | `STREAM_CODEC` | composite (3) |
 | `minecraft:entity_event` | clientbound | `play:34` | `net.minecraft.network.protocol.game.ClientboundEntityEventPacket` | class | 2 | entityId, eventId | `STREAM_CODEC` | custom (0) |
-| `minecraft:entity_position_sync` | clientbound | `play:35` | `net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket` | record | 5 | id, position, yRot, xRot, onGround | `STREAM_CODEC` | composite (5) |
+| `minecraft:entity_position_sync` | clientbound | `play:35` | `net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket` | record | 6 | id, position, yRot, xRot, yHeadRot, onGround | `STREAM_CODEC` | composite (6) |
 | `minecraft:entity_tag_query` | serverbound | `play:25` | `net.minecraft.network.protocol.game.ServerboundEntityTagQueryPacket` | class | 2 | transactionId, entityId | `STREAM_CODEC` | custom (0) |
-| `minecraft:explode` | clientbound | `play:36` | `net.minecraft.network.protocol.game.ClientboundExplodePacket` | record | 8 | center, radius, blockCount, playerKnockback, explosionParticle, explosionSound, blockParticles, playSound | `STREAM_CODEC` | composite (8) |
+| `minecraft:explode` | clientbound | `play:36` | `net.minecraft.network.protocol.game.ClientboundExplodePacket` | record | 6 | center, radius, blockCount, explosionParticle, explosionSound, blockParticles | `STREAM_CODEC` | composite (6) |
 | `minecraft:finish_configuration` | clientbound | `configuration:3` | `net.minecraft.network.protocol.configuration.ClientboundFinishConfigurationPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:finish_configuration` | serverbound | `configuration:3` | `net.minecraft.network.protocol.configuration.ServerboundFinishConfigurationPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:forget_level_chunk` | clientbound | `play:38` | `net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket` | record | 1 | pos | `STREAM_CODEC` | custom (0) |
 | `minecraft:game_event` | clientbound | `play:39` | `net.minecraft.network.protocol.game.ClientboundGameEventPacket` | class | 2 | event, param | `STREAM_CODEC` | custom (0) |
 | `minecraft:game_rule_values` | clientbound | `play:40` | `net.minecraft.network.protocol.game.ClientboundGameRuleValuesPacket` | record | 1 | values | `STREAM_CODEC` | custom (0) |
 | `minecraft:game_test_highlight_pos` | clientbound | `play:41` | `net.minecraft.network.protocol.game.ClientboundGameTestHighlightPosPacket` | record | 2 | absolutePos, relativePos | `STREAM_CODEC` | composite (2) |
-| `minecraft:hello` | clientbound | `login:1` | `net.minecraft.network.protocol.login.ClientboundHelloPacket` | class | 4 | serverId, publicKey, challenge, shouldAuthenticate | `STREAM_CODEC` | custom (0) |
 | `minecraft:hello` | serverbound | `login:0` | `net.minecraft.network.protocol.login.ServerboundHelloPacket` | record | 2 | name, profileId | `STREAM_CODEC` | custom (0) |
 | `minecraft:hurt_animation` | clientbound | `play:43` | `net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket` | record | 2 | id, yaw | `STREAM_CODEC` | custom (0) |
 | `minecraft:initialize_border` | clientbound | `play:44` | `net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket` | class | 8 | newCenterX, newCenterZ, oldSize, newSize, lerpTime, newAbsoluteMaxSize, warningBlocks, warningTime | `STREAM_CODEC` | custom (0) |
-| `minecraft:intention` | serverbound | `handshake:0` | `net.minecraft.network.protocol.handshake.ClientIntentionPacket` | record | 4 | protocolVersion, hostName, port, intention | `STREAM_CODEC` | custom (0) |
+| `minecraft:intention` | serverbound | `handshake:0` | `net.minecraft.network.protocol.handshake.ClientIntentionPacket` | record | 4 | protocolVersion, hostName, port, intention | `STREAM_CODEC` | composite (4) |
 | `minecraft:interact` | serverbound | `play:26` | `net.minecraft.network.protocol.game.ServerboundInteractPacket` | record | 4 | entityId, hand, location, usingSecondaryAction | `STREAM_CODEC` | composite (4) |
 | `minecraft:jigsaw_generate` | serverbound | `play:27` | `net.minecraft.network.protocol.game.ServerboundJigsawGeneratePacket` | class | 3 | pos, levels, keepJigsaws | `STREAM_CODEC` | custom (0) |
 | `minecraft:keep_alive` | clientbound | `configuration:4, play:45` | `net.minecraft.network.protocol.common.ClientboundKeepAlivePacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
 | `minecraft:keep_alive` | serverbound | `configuration:4, play:28` | `net.minecraft.network.protocol.common.ServerboundKeepAlivePacket` | class | 1 | id | `STREAM_CODEC` | custom (0) |
-| `minecraft:key` | serverbound | `login:1` | `net.minecraft.network.protocol.login.ServerboundKeyPacket` | class | 2 | keybytes, encryptedChallenge | `STREAM_CODEC` | custom (0) |
+| `minecraft:key` | serverbound | `login:1` | `net.minecraft.network.protocol.login.ServerboundKeyPacket` | record | 2 | clientKey, signature | `STREAM_CODEC` | composite (2) |
 | `minecraft:level_chunk_with_light` | clientbound | `play:46` | `net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket` | record | 4 | x, z, chunkData, lightData | `STREAM_CODEC` | composite (4) |
 | `minecraft:level_event` | clientbound | `play:47` | `net.minecraft.network.protocol.game.ClientboundLevelEventPacket` | class | 4 | type, pos, data, globalEvent | `STREAM_CODEC` | custom (0) |
 | `minecraft:level_particles` | clientbound | `play:48` | `net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket` | record | 14 | particle, overrideLimiter, alwaysShow, x, y, z, xDist, yDist, zDist, xMaxSpeed, yMaxSpeed, zMaxSpeed, count, randomizationType | `STREAM_CODEC` | composite (14) |
@@ -173,9 +172,8 @@
 | `minecraft:lock_difficulty` | serverbound | `play:29` | `net.minecraft.network.protocol.game.ServerboundLockDifficultyPacket` | class | 1 | locked | `STREAM_CODEC` | custom (0) |
 | `minecraft:login` | clientbound | `play:50` | `net.minecraft.network.protocol.game.ClientboundLoginPacket` | record | 12 | playerId, hardcore, levels, maxPlayers, chunkRadius, simulationDistance, reducedDebugInfo, showDeathScreen, doLimitedCrafting, commonPlayerSpawnInfo, onlineMode, enforcesSecureChat | `STREAM_CODEC` | composite (12) |
 | `minecraft:login_acknowledged` | serverbound | `login:3` | `net.minecraft.network.protocol.login.ServerboundLoginAcknowledgedPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
-| `minecraft:login_compression` | clientbound | `login:3` | `net.minecraft.network.protocol.login.ClientboundLoginCompressionPacket` | class | 1 | compressionThreshold | `STREAM_CODEC` | custom (0) |
 | `minecraft:login_disconnect` | clientbound | `login:0` | `net.minecraft.network.protocol.login.ClientboundLoginDisconnectPacket` | record | 1 | reason | `STREAM_CODEC` | composite (1) |
-| `minecraft:login_finished` | clientbound | `login:2` | `net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket` | record | 2 | gameProfile, sessionId | `STREAM_CODEC` | composite (2) |
+| `minecraft:login_finished` | clientbound | `login:2` | `net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket` | record | 3 | gameProfile, sessionId, options | `STREAM_CODEC` | composite (3) |
 | `minecraft:low_disk_space_warning` | clientbound | `play:51` | `net.minecraft.network.protocol.game.ClientboundLowDiskSpaceWarningPacket` | class | 0 | — | `STREAM_CODEC` | custom (0) |
 | `minecraft:map_item_data` | clientbound | `play:52` | `net.minecraft.network.protocol.game.ClientboundMapItemDataPacket` | record | 5 | mapId, scale, locked, decorations, colorPatch | `STREAM_CODEC` | composite (5) |
 | `minecraft:merchant_offers` | clientbound | `play:53` | `net.minecraft.network.protocol.game.ClientboundMerchantOffersPacket` | class | 6 | containerId, offers, villagerLevel, villagerXp, showProgress, canRestock | `STREAM_CODEC` | custom (0) |
@@ -296,14 +294,14 @@
 | `minecraft:system_chat` | clientbound | `play:124` | `net.minecraft.network.protocol.game.ClientboundSystemChatPacket` | record | 2 | content, overlay | `STREAM_CODEC` | composite (2) |
 | `minecraft:tab_list` | clientbound | `play:125` | `net.minecraft.network.protocol.game.ClientboundTabListPacket` | record | 2 | header, footer | `STREAM_CODEC` | composite (2) |
 | `minecraft:tag_query` | clientbound | `play:126` | `net.minecraft.network.protocol.game.ClientboundTagQueryPacket` | class | 2 | transactionId, tag | `STREAM_CODEC` | custom (0) |
-| `minecraft:take_item_entity` | clientbound | `play:127` | `net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket` | class | 3 | itemId, playerId, amount | `STREAM_CODEC` | custom (0) |
+| `minecraft:take_item_entity` | clientbound | `play:127` | `net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket` | record | 3 | itemId, playerId, amount | `STREAM_CODEC` | composite (3) |
 | `minecraft:teleport_entity` | clientbound | `play:128` | `net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket` | record | 4 | id, change, relatives, onGround | `STREAM_CODEC` | composite (4) |
 | `minecraft:teleport_to_entity` | serverbound | `play:64` | `net.minecraft.network.protocol.game.ServerboundTeleportToEntityPacket` | class | 1 | uuid | `STREAM_CODEC` | custom (0) |
 | `minecraft:test_instance_block_action` | serverbound | `play:65` | `net.minecraft.network.protocol.game.ServerboundTestInstanceBlockActionPacket` | record | 3 | pos, action, data | `STREAM_CODEC` | composite (3) |
 | `minecraft:test_instance_block_status` | clientbound | `play:129` | `net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus` | record | 2 | status, size | `STREAM_CODEC` | composite (2) |
 | `minecraft:ticking_state` | clientbound | `play:130` | `net.minecraft.network.protocol.game.ClientboundTickingStatePacket` | record | 2 | tickRate, isFrozen | `STREAM_CODEC` | custom (0) |
 | `minecraft:ticking_step` | clientbound | `play:131` | `net.minecraft.network.protocol.game.ClientboundTickingStepPacket` | record | 1 | tickSteps | `STREAM_CODEC` | custom (0) |
-| `minecraft:transfer` | clientbound | `configuration:12, play:132` | `net.minecraft.network.protocol.common.ClientboundTransferPacket` | record | 2 | host, port | `STREAM_CODEC` | custom (0) |
+| `minecraft:transfer` | clientbound | `configuration:12, play:132` | `net.minecraft.network.protocol.common.ClientboundTransferPacket` | record | 3 | host, port, properties | `STREAM_CODEC` | composite (3) |
 | `minecraft:update_advancements` | clientbound | `play:133` | `net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket` | record | 5 | shouldReset, added, removed, progress, showAdvancements | `STREAM_CODEC` | composite (5) |
 | `minecraft:update_attributes` | clientbound | `play:134` | `net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket` | class | 2 | entityId, attributes | `STREAM_CODEC` | composite (2) |
 | `minecraft:update_enabled_features` | clientbound | `configuration:13` | `net.minecraft.network.protocol.configuration.ClientboundUpdateEnabledFeaturesPacket` | record | 1 | features | `STREAM_CODEC` | composite (1) |
@@ -320,39 +318,39 @@
 
 | # | Extractor | Type | Primary output | Entries | Succeeded |
 | --- | --- | --- | --- | ---: | --- |
-| 1 | `advancements` | ADVANCEMENTS | `advancements/minecraft.json` | 1,866 | true |
-| 2 | `all_registries` | MISC | `registries/index.json` | 155 | true |
-| 3 | `all_tags` | TAGS | `tags/all.json` | 883 | true |
+| 1 | `advancements` | ADVANCEMENTS | `advancements/minecraft.json` | 1,919 | true |
+| 2 | `all_registries` | MISC | `registries/index.json` | 159 | true |
+| 3 | `all_tags` | TAGS | `tags/all.json` | 917 | true |
 | 4 | `attributes` | MISC | `misc/attributes.json` | 40 | true |
 | 5 | `banner_patterns` | MISC | `misc/banner_patterns.json` | 43 | true |
 | 6 | `biome_parameters` | WORLDGEN | `worldgen/biome_parameters.json` | 2 | true |
-| 7 | `biomes` | WORLDGEN | `worldgen/biomes.json` | 67 | true |
+| 7 | `biomes` | WORLDGEN | `worldgen/biomes.json` | 68 | true |
 | 8 | `block_entities` | BLOCKS | `blocks/block_entities.json` | 191 | true |
 | 9 | `block_entity_types` | MISC | `misc/block_entity_types.json` | 49 | true |
-| 10 | `block_loot` | LOOT | `loot/blocks.json` | 1,264 | true |
-| 11 | `block_materials` | BLOCKS | `blocks/materials.json` | 1,286 | true |
-| 12 | `block_predicate_types` | MISC | `misc/block_predicate_types.json` | 16 | true |
-| 13 | `block_properties` | BLOCKS | `blocks/properties.json` | 93 | true |
-| 14 | `block_shapes` | BLOCKS | `blocks/shapes.json` | 1,286 | true |
-| 15 | `block_sounds` | BLOCKS | `blocks/sounds.json` | 126 | true |
+| 10 | `block_loot` | LOOT | `loot/blocks.json` | 1,289 | true |
+| 11 | `block_materials` | BLOCKS | `blocks/materials.json` | 1,311 | true |
+| 12 | `block_predicate_types` | MISC | `misc/block_predicate_types.json` | 17 | true |
+| 13 | `block_properties` | BLOCKS | `blocks/properties.json` | 94 | true |
+| 14 | `block_shapes` | BLOCKS | `blocks/shapes.json` | 1,311 | true |
+| 15 | `block_sounds` | BLOCKS | `blocks/sounds.json` | 133 | true |
 | 16 | `block_state_ids` | BLOCKS | `blocks/state_ids.json` | 1,286 | true |
-| 17 | `block_tags` | TAGS | `tags/blocks.json` | 300 | true |
-| 18 | `blocks` | BLOCKS | `blocks/minecraft.json` | 1,286 | true |
-| 19 | `blockstates` | BLOCKS | `blocks/blockstates` | 1,286 | true |
+| 17 | `block_tags` | TAGS | `tags/blocks.json` | 318 | true |
+| 18 | `blocks` | BLOCKS | `blocks/minecraft.json` | 1,311 | true |
+| 19 | `blockstates` | BLOCKS | `blocks/blockstates` | 1,311 | true |
 | 20 | `carver_types` | MISC | `misc/carver_types.json` | 2 | true |
 | 21 | `carvers` | MISC | `misc/carvers.json` | 4 | true |
 | 22 | `cat_variants` | MISC | `misc/cat_variants.json` | 11 | true |
 | 23 | `chat_types` | MISC | `misc/chat_types.json` | 7 | true |
 | 24 | `chicken_variants` | MISC | `misc/chicken_variants.json` | 3 | true |
-| 25 | `client_assets` | ASSETS | `assets/index.json` | 11,603 | true |
-| 26 | `command_argument_types` | MISC | `misc/command_argument_types.json` | 62 | true |
+| 25 | `client_assets` | ASSETS | `assets/index.json` | 11,785 | true |
+| 26 | `command_argument_types` | MISC | `misc/command_argument_types.json` | 63 | true |
 | 27 | `command_report` | COMMANDS | `commands/report.json` | 2,475 | true |
 | 28 | `commands` | COMMANDS | `commands/tree.json` | 2,467 | true |
 | 29 | `cow_variants` | MISC | `misc/cow_variants.json` | 3 | true |
 | 30 | `custom_stats` | MISC | `misc/custom_stats.json` | 78 | true |
 | 31 | `damage_types` | DAMAGE_TYPES | `damage_types/minecraft.json` | 51 | true |
 | 32 | `data_component_predicate_types` | MISC | `misc/data_component_predicate_types.json` | 15 | true |
-| 33 | `data_component_types` | MISC | `misc/data_component_types.json` | 122 | true |
+| 33 | `data_component_types` | MISC | `misc/data_component_types.json` | 123 | true |
 | 34 | `datapack_formats` | MISC | `registries/datapack_formats.json` | 155 | true |
 | 35 | `density_functions` | WORLDGEN | `worldgen/density_functions.json` | 55 | true |
 | 36 | `dialog_action_types` | MISC | `misc/dialog_action_types.json` | 9 | true |
@@ -364,17 +362,17 @@
 | 42 | `enchantment_effects` | ENCHANTMENTS | `enchantments/effects.json` | 31 | true |
 | 43 | `enchantment_value_effect_types` | MISC | `misc/enchantment_value_effect_types.json` | 6 | true |
 | 44 | `enchantments` | ENCHANTMENTS | `enchantments/minecraft.json` | 43 | true |
-| 45 | `entities` | ENTITIES | `entities/minecraft.json` | 161 | true |
+| 45 | `entities` | ENTITIES | `entities/minecraft.json` | 163 | true |
 | 46 | `entity_attributes` | ENTITIES | `entities/attributes.json` | 40 | true |
 | 47 | `entity_metadata` | ENTITIES | `entities/metadata_types.json` | 44 | true |
 | 48 | `entity_poses` | ENTITIES | `entities/poses.json` | 18 | true |
 | 49 | `entity_sub_predicate_types` | MISC | `misc/entity_sub_predicate_types.json` | 25 | true |
-| 50 | `entity_tags` | TAGS | `tags/entities.json` | 49 | true |
+| 50 | `entity_tags` | TAGS | `tags/entities.json` | 53 | true |
 | 51 | `feature_flags` | PROTOCOL | `protocol/feature_flags.json` | 4 | true |
-| 52 | `feature_types` | MISC | `misc/feature_types.json` | 58 | true |
-| 53 | `features` | WORLDGEN | `worldgen/features.json` | 240 | true |
-| 54 | `fluid_tags` | TAGS | `tags/fluids.json` | 10 | true |
-| 55 | `fluids` | MISC | `misc/fluids.json` | 5 | true |
+| 52 | `feature_types` | MISC | `misc/feature_types.json` | 59 | true |
+| 53 | `features` | WORLDGEN | `worldgen/features.json` | 261 | true |
+| 54 | `fluid_tags` | TAGS | `tags/fluids.json` | 11 | true |
+| 55 | `fluids` | MISC | `misc/fluids.json` | 3 | true |
 | 56 | `frog_variants` | MISC | `misc/frog_variants.json` | 3 | true |
 | 57 | `function_tags` | TAGS | `tags/functions.json` | 0 | true |
 | 58 | `functions` | FUNCTIONS | `functions/minecraft.json` | 0 | true |
@@ -383,56 +381,56 @@
 | 61 | `game_rules` | MISC | `gameplay/game_rules.json` | 59 | true |
 | 62 | `instruments` | MISC | `misc/instruments.json` | 8 | true |
 | 63 | `item_component_defaults` | ITEMS | `items/component_defaults.json` | 1,658 | true |
-| 64 | `item_components` | ITEMS | `items/components.json` | 122 | true |
+| 64 | `item_components` | ITEMS | `items/components.json` | 123 | true |
 | 65 | `item_enchantable` | ITEMS | `items/enchantable.json` | 77 | true |
 | 66 | `item_food` | ITEMS | `items/food.json` | 44 | true |
 | 67 | `item_modifiers` | ITEM_MODIFIERS | `item_modifiers/minecraft.json` | 0 | true |
-| 68 | `item_tags` | TAGS | `tags/items.json` | 236 | true |
+| 68 | `item_tags` | TAGS | `tags/items.json` | 241 | true |
 | 69 | `item_tools` | ITEMS | `items/tools.json` | 38 | true |
-| 70 | `items` | ITEMS | `items/minecraft.json` | 1,658 | true |
+| 70 | `items` | ITEMS | `items/minecraft.json` | 1,686 | true |
 | 71 | `json_rpc` | PROTOCOL | `protocol/json_rpc.json` | 90 | true |
-| 72 | `jukebox_songs` | MISC | `misc/jukebox_songs.json` | 22 | true |
+| 72 | `jukebox_songs` | MISC | `misc/jukebox_songs.json` | 23 | true |
 | 73 | `known_packs` | PROTOCOL | `protocol/known_packs.json` | 1 | true |
 | 74 | `loot_condition_types` | MISC | `misc/loot_condition_types.json` | 20 | true |
 | 75 | `loot_function_types` | MISC | `misc/loot_function_types.json` | 42 | true |
 | 76 | `loot_pool_entry_types` | MISC | `misc/loot_pool_entry_types.json` | 9 | true |
-| 77 | `loot_tables` | LOOT | `loot/minecraft.json` | 1,447 | true |
-| 78 | `menus` | MISC | `misc/menus.json` | 25 | true |
-| 79 | `mob_effects` | MISC | `misc/mob_effects.json` | 40 | true |
+| 77 | `loot_tables` | LOOT | `loot/minecraft.json` | 1,473 | true |
+| 78 | `menus` | MISC | `misc/menus.json` | 26 | true |
+| 79 | `mob_effects` | MISC | `misc/mob_effects.json` | 41 | true |
 | 80 | `multi_noise` | WORLDGEN | `worldgen/multi_noise.json` | 2 | true |
 | 81 | `noise_settings` | WORLDGEN | `worldgen/noise_settings.json` | 7 | true |
-| 82 | `packet_structures` | PACKETS | `packets/structures.json` | 235 | true |
+| 82 | `packet_structures` | PACKETS | `packets/structures.json` | 233 | true |
 | 83 | `packets` | PACKETS | `packets/ids.json` | 260 | true |
 | 84 | `paintings` | MISC | `misc/paintings.json` | 51 | true |
 | 85 | `particles` | MISC | `misc/particles.json` | 128 | true |
 | 86 | `pig_variants` | MISC | `misc/pig_variants.json` | 3 | true |
-| 87 | `placed_features` | WORLDGEN | `worldgen/placed_features.json` | 273 | true |
+| 87 | `placed_features` | WORLDGEN | `worldgen/placed_features.json` | 299 | true |
 | 88 | `placement_modifiers` | MISC | `misc/placement_modifiers.json` | 18 | true |
 | 89 | `pos_rule_tests` | MISC | `misc/pos_rule_tests.json` | 3 | true |
 | 90 | `position_source_types` | MISC | `misc/position_source_types.json` | 2 | true |
-| 91 | `potions` | MISC | `gameplay/potions.json` | 46 | true |
+| 91 | `potions` | MISC | `gameplay/potions.json` | 48 | true |
 | 92 | `predicates` | PREDICATES | `predicates/minecraft.json` | 3 | true |
 | 93 | `processor_lists` | WORLDGEN | `worldgen/processor_lists.json` | 40 | true |
-| 94 | `protocol_summary` | PROTOCOL | `protocol/summary.json` | 292 | true |
+| 94 | `protocol_summary` | PROTOCOL | `protocol/summary.json` | 294 | true |
 | 95 | `recipe_book_categories` | MISC | `misc/recipe_book_categories.json` | 13 | true |
 | 96 | `recipe_serializers` | MISC | `misc/recipe_serializers.json` | 22 | true |
 | 97 | `recipe_types` | MISC | `misc/recipe_types.json` | 8 | true |
-| 98 | `recipes` | RECIPES | `recipes/minecraft.json` | 2,042 | true |
+| 98 | `recipes` | RECIPES | `recipes/minecraft.json` | 2,107 | true |
 | 99 | `registry_report` | MISC | `registries/report.json` | 7,053 | true |
 | 100 | `rule_tests` | MISC | `misc/rule_tests.json` | 10 | true |
 | 101 | `slot_display_types` | MISC | `misc/slot_display_types.json` | 11 | true |
-| 102 | `sounds` | MISC | `misc/sounds.json` | 1,991 | true |
+| 102 | `sounds` | MISC | `misc/sounds.json` | 2,049 | true |
 | 103 | `stat_types` | MISC | `misc/stat_types.json` | 9 | true |
 | 104 | `structure_sets` | WORLDGEN | `worldgen/structure_sets.json` | 21 | true |
 | 105 | `structure_templates` | STRUCTURES | `structures/index.json` | 1,511 | true |
 | 106 | `structure_types` | MISC | `misc/structure_types.json` | 16 | true |
 | 107 | `structures` | WORLDGEN | `worldgen/structures.json` | 52 | true |
-| 108 | `sulfur_cube_archetypes` | SULFUR_CUBE_ARCHETYPES | `worldgen/sulfur_cube_archetypes.json` | 12 | true |
+| 108 | `sulfur_cube_archetypes` | SULFUR_CUBE_ARCHETYPES | `worldgen/sulfur_cube_archetypes.json` | 13 | true |
 | 109 | `template_pools` | WORLDGEN | `worldgen/template_pools.json` | 245 | true |
 | 110 | `test_environments` | MISC | `misc/test_environments.json` | 1 | true |
 | 111 | `test_instances` | MISC | `misc/test_instances.json` | 1 | true |
 | 112 | `timelines` | MISC | `misc/timelines.json` | 4 | true |
-| 113 | `translations` | TRANSLATIONS | `translations/en_us.json` | 8,559 | true |
+| 113 | `translations` | TRANSLATIONS | `translations/en_us.json` | 8,805 | true |
 | 114 | `trim_materials` | TRIMS | `trims/materials.json` | 11 | true |
 | 115 | `trim_patterns` | TRIMS | `trims/patterns.json` | 18 | true |
 | 116 | `villager_trade_tags` | TAGS | `tags/villager_trades.json` | 73 | true |
@@ -442,39 +440,41 @@
 
 ## Registry inventory
 
-**155** registries. `source=datapack` registries carry a full codec payload; `builtin` registries carry at least their ids and, where the protocol has one, their protocol id. The curated catalogs are additionally available under `blocks/`, `items/`, `entities/`, `worldgen/`, `misc/` and `gameplay/`.
+**159** registries. `source=datapack` registries carry a full codec payload; `builtin` registries carry at least their ids and, where the protocol has one, their protocol id. The curated catalogs are additionally available under `blocks/`, `items/`, `entities/`, `worldgen/`, `misc/` and `gameplay/`.
 
 | Registry | Source | Entries | Protocol ids | Dump | NBT |
 | --- | --- | ---: | ---: | --- | --- |
 | `minecraft:activity` | builtin | 26 | 0–25 | `registries/dump/minecraft/activity.json` | `registries/nbt/minecraft/activity.nbt` |
-| `minecraft:advancement` | datapack | 1,866 | 0–1,865 | `registries/dump/minecraft/advancement.json` | `registries/nbt/minecraft/advancement.nbt` |
+| `minecraft:advancement` | datapack | 1,919 | 0–1,918 | `registries/dump/minecraft/advancement.json` | `registries/nbt/minecraft/advancement.nbt` |
 | `minecraft:attribute` | builtin | 40 | 0–39 | `registries/dump/minecraft/attribute.json` | `registries/nbt/minecraft/attribute.nbt` |
 | `minecraft:attribute_type` | builtin | 15 | 0–14 | `registries/dump/minecraft/attribute_type.json` | `registries/nbt/minecraft/attribute_type.nbt` |
 | `minecraft:banner_pattern` | datapack | 43 | 0–42 | `registries/dump/minecraft/banner_pattern.json` | `registries/nbt/minecraft/banner_pattern.nbt` |
-| `minecraft:block` | builtin | 1,286 | 0–1,285 | `registries/dump/minecraft/block.json` | `registries/nbt/minecraft/block.nbt` |
+| `minecraft:block` | builtin | 1,311 | 0–1,310 | `registries/dump/minecraft/block.json` | `registries/nbt/minecraft/block.nbt` |
 | `minecraft:block_entity_type` | builtin | 49 | 0–48 | `registries/dump/minecraft/block_entity_type.json` | `registries/nbt/minecraft/block_entity_type.nbt` |
-| `minecraft:block_predicate_type` | builtin | 16 | 0–15 | `registries/dump/minecraft/block_predicate_type.json` | `registries/nbt/minecraft/block_predicate_type.nbt` |
-| `minecraft:block_transformer` | datapack | 3 | 0–2 | `registries/dump/minecraft/block_transformer.json` | `registries/nbt/minecraft/block_transformer.nbt` |
+| `minecraft:block_predicate_type` | builtin | 17 | 0–16 | `registries/dump/minecraft/block_predicate_type.json` | `registries/nbt/minecraft/block_predicate_type.nbt` |
+| `minecraft:block_sound_set` | datapack | 138 | 0–137 | `registries/dump/minecraft/block_sound_set.json` | `registries/nbt/minecraft/block_sound_set.nbt` |
+| `minecraft:block_transformer` | datapack | 4 | 0–3 | `registries/dump/minecraft/block_transformer.json` | `registries/nbt/minecraft/block_transformer.nbt` |
 | `minecraft:cat_sound_variant` | datapack | 2 | 0–1 | `registries/dump/minecraft/cat_sound_variant.json` | `registries/nbt/minecraft/cat_sound_variant.nbt` |
 | `minecraft:cat_variant` | datapack | 11 | 0–10 | `registries/dump/minecraft/cat_variant.json` | `registries/nbt/minecraft/cat_variant.nbt` |
 | `minecraft:chat_type` | datapack | 7 | 0–6 | `registries/dump/minecraft/chat_type.json` | `registries/nbt/minecraft/chat_type.nbt` |
 | `minecraft:chicken_sound_variant` | datapack | 2 | 0–1 | `registries/dump/minecraft/chicken_sound_variant.json` | `registries/nbt/minecraft/chicken_sound_variant.nbt` |
 | `minecraft:chicken_variant` | datapack | 3 | 0–2 | `registries/dump/minecraft/chicken_variant.json` | `registries/nbt/minecraft/chicken_variant.nbt` |
-| `minecraft:chunk_status` | builtin | 10 | 0–9 | `registries/dump/minecraft/chunk_status.json` | `registries/nbt/minecraft/chunk_status.nbt` |
-| `minecraft:command_argument_type` | builtin | 62 | 0–61 | `registries/dump/minecraft/command_argument_type.json` | `registries/nbt/minecraft/command_argument_type.nbt` |
+| `minecraft:chunk_status` | builtin | 11 | 0–10 | `registries/dump/minecraft/chunk_status.json` | `registries/nbt/minecraft/chunk_status.nbt` |
+| `minecraft:command_argument_type` | builtin | 63 | 0–62 | `registries/dump/minecraft/command_argument_type.json` | `registries/nbt/minecraft/command_argument_type.nbt` |
+| `minecraft:command_suggestion_type` | builtin | 5 | 0–4 | `registries/dump/minecraft/command_suggestion_type.json` | `registries/nbt/minecraft/command_suggestion_type.nbt` |
 | `minecraft:consume_effect_type` | builtin | 5 | 0–4 | `registries/dump/minecraft/consume_effect_type.json` | `registries/nbt/minecraft/consume_effect_type.nbt` |
 | `minecraft:context_float_provider` | datapack | 4 | 0–3 | `registries/dump/minecraft/context_float_provider.json` | `registries/nbt/minecraft/context_float_provider.nbt` |
 | `minecraft:context_float_provider_type` | builtin | 28 | 0–27 | `registries/dump/minecraft/context_float_provider_type.json` | `registries/nbt/minecraft/context_float_provider_type.nbt` |
 | `minecraft:context_int_provider` | datapack | 26 | 0–25 | `registries/dump/minecraft/context_int_provider.json` | `registries/nbt/minecraft/context_int_provider.nbt` |
 | `minecraft:context_int_provider_type` | builtin | 23 | 0–22 | `registries/dump/minecraft/context_int_provider_type.json` | `registries/nbt/minecraft/context_int_provider_type.nbt` |
-| `minecraft:context_key_set` | builtin | 31 | 0–30 | `registries/dump/minecraft/context_key_set.json` | `registries/nbt/minecraft/context_key_set.nbt` |
+| `minecraft:context_key_set` | builtin | 32 | 0–31 | `registries/dump/minecraft/context_key_set.json` | `registries/nbt/minecraft/context_key_set.nbt` |
 | `minecraft:cow_sound_variant` | datapack | 2 | 0–1 | `registries/dump/minecraft/cow_sound_variant.json` | `registries/nbt/minecraft/cow_sound_variant.nbt` |
 | `minecraft:cow_variant` | datapack | 3 | 0–2 | `registries/dump/minecraft/cow_variant.json` | `registries/nbt/minecraft/cow_variant.nbt` |
 | `minecraft:creative_mode_tab` | builtin | 14 | 0–13 | `registries/dump/minecraft/creative_mode_tab.json` | `registries/nbt/minecraft/creative_mode_tab.nbt` |
 | `minecraft:custom_stat` | builtin | 78 | 0–77 | `registries/dump/minecraft/custom_stat.json` | `registries/nbt/minecraft/custom_stat.nbt` |
 | `minecraft:damage_type` | datapack | 51 | 0–50 | `registries/dump/minecraft/damage_type.json` | `registries/nbt/minecraft/damage_type.nbt` |
 | `minecraft:data_component_predicate_type` | builtin | 15 | 0–14 | `registries/dump/minecraft/data_component_predicate_type.json` | `registries/nbt/minecraft/data_component_predicate_type.nbt` |
-| `minecraft:data_component_type` | builtin | 122 | 0–121 | `registries/dump/minecraft/data_component_type.json` | `registries/nbt/minecraft/data_component_type.nbt` |
+| `minecraft:data_component_type` | builtin | 123 | 0–122 | `registries/dump/minecraft/data_component_type.json` | `registries/nbt/minecraft/data_component_type.nbt` |
 | `minecraft:debug_subscription` | builtin | 16 | 0–15 | `registries/dump/minecraft/debug_subscription.json` | `registries/nbt/minecraft/debug_subscription.nbt` |
 | `minecraft:decorated_pot_pattern` | datapack | 23 | 0–22 | `registries/dump/minecraft/decorated_pot_pattern.json` | `registries/nbt/minecraft/decorated_pot_pattern.nbt` |
 | `minecraft:dialog` | datapack | 3 | 0–2 | `registries/dump/minecraft/dialog.json` | `registries/nbt/minecraft/dialog.nbt` |
@@ -483,6 +483,8 @@
 | `minecraft:dialog_type` | builtin | 5 | 0–4 | `registries/dump/minecraft/dialog_type.json` | `registries/nbt/minecraft/dialog_type.nbt` |
 | `minecraft:dimension` | datapack | 0 | — | `registries/dump/minecraft/dimension.json` | `registries/nbt/minecraft/dimension.nbt` |
 | `minecraft:dimension_type` | datapack | 4 | 0–3 | `registries/dump/minecraft/dimension_type.json` | `registries/nbt/minecraft/dimension_type.nbt` |
+| `minecraft:dispense_behavior` | datapack | 27 | 0–26 | `registries/dump/minecraft/dispense_behavior.json` | `registries/nbt/minecraft/dispense_behavior.nbt` |
+| `minecraft:dispense_behavior_type` | builtin | 24 | 0–23 | `registries/dump/minecraft/dispense_behavior_type.json` | `registries/nbt/minecraft/dispense_behavior_type.nbt` |
 | `minecraft:enchantment` | datapack | 43 | 0–42 | `registries/dump/minecraft/enchantment.json` | `registries/nbt/minecraft/enchantment.nbt` |
 | `minecraft:enchantment_effect_component_type` | builtin | 31 | 0–30 | `registries/dump/minecraft/enchantment_effect_component_type.json` | `registries/nbt/minecraft/enchantment_effect_component_type.nbt` |
 | `minecraft:enchantment_entity_effect_type` | builtin | 15 | 0–14 | `registries/dump/minecraft/enchantment_entity_effect_type.json` | `registries/nbt/minecraft/enchantment_entity_effect_type.nbt` |
@@ -492,10 +494,10 @@
 | `minecraft:enchantment_provider_type` | builtin | 3 | 0–2 | `registries/dump/minecraft/enchantment_provider_type.json` | `registries/nbt/minecraft/enchantment_provider_type.nbt` |
 | `minecraft:enchantment_value_effect_type` | builtin | 6 | 0–5 | `registries/dump/minecraft/enchantment_value_effect_type.json` | `registries/nbt/minecraft/enchantment_value_effect_type.nbt` |
 | `minecraft:entity_sub_predicate_type` | builtin | 25 | 0–24 | `registries/dump/minecraft/entity_sub_predicate_type.json` | `registries/nbt/minecraft/entity_sub_predicate_type.nbt` |
-| `minecraft:entity_type` | builtin | 161 | 0–160 | `registries/dump/minecraft/entity_type.json` | `registries/nbt/minecraft/entity_type.nbt` |
-| `minecraft:environment_attribute` | builtin | 51 | 0–50 | `registries/dump/minecraft/environment_attribute.json` | `registries/nbt/minecraft/environment_attribute.nbt` |
+| `minecraft:entity_type` | builtin | 163 | 0–162 | `registries/dump/minecraft/entity_type.json` | `registries/nbt/minecraft/entity_type.nbt` |
+| `minecraft:environment_attribute` | builtin | 52 | 0–51 | `registries/dump/minecraft/environment_attribute.json` | `registries/nbt/minecraft/environment_attribute.nbt` |
 | `minecraft:float_provider_type` | builtin | 4 | 0–3 | `registries/dump/minecraft/float_provider_type.json` | `registries/nbt/minecraft/float_provider_type.nbt` |
-| `minecraft:fluid` | builtin | 5 | 0–4 | `registries/dump/minecraft/fluid.json` | `registries/nbt/minecraft/fluid.nbt` |
+| `minecraft:fluid` | builtin | 3 | 0–2 | `registries/dump/minecraft/fluid.json` | `registries/nbt/minecraft/fluid.nbt` |
 | `minecraft:frog_variant` | datapack | 3 | 0–2 | `registries/dump/minecraft/frog_variant.json` | `registries/nbt/minecraft/frog_variant.nbt` |
 | `minecraft:game_event` | builtin | 61 | 0–60 | `registries/dump/minecraft/game_event.json` | `registries/nbt/minecraft/game_event.nbt` |
 | `minecraft:game_rule` | builtin | 59 | 0–58 | `registries/dump/minecraft/game_rule.json` | `registries/nbt/minecraft/game_rule.nbt` |
@@ -504,19 +506,19 @@
 | `minecraft:input_control_type` | builtin | 4 | 0–3 | `registries/dump/minecraft/input_control_type.json` | `registries/nbt/minecraft/input_control_type.nbt` |
 | `minecraft:instrument` | datapack | 8 | 0–7 | `registries/dump/minecraft/instrument.json` | `registries/nbt/minecraft/instrument.nbt` |
 | `minecraft:int_provider_type` | builtin | 8 | 0–7 | `registries/dump/minecraft/int_provider_type.json` | `registries/nbt/minecraft/int_provider_type.nbt` |
-| `minecraft:item` | builtin | 1,658 | 0–1,657 | `registries/dump/minecraft/item.json` | `registries/nbt/minecraft/item.nbt` |
+| `minecraft:item` | builtin | 1,686 | 0–1,685 | `registries/dump/minecraft/item.json` | `registries/nbt/minecraft/item.nbt` |
 | `minecraft:item_modifier` | datapack | 0 | — | `registries/dump/minecraft/item_modifier.json` | `registries/nbt/minecraft/item_modifier.nbt` |
-| `minecraft:jukebox_song` | datapack | 22 | 0–21 | `registries/dump/minecraft/jukebox_song.json` | `registries/nbt/minecraft/jukebox_song.nbt` |
+| `minecraft:jukebox_song` | datapack | 23 | 0–22 | `registries/dump/minecraft/jukebox_song.json` | `registries/nbt/minecraft/jukebox_song.nbt` |
 | `minecraft:loot_condition_type` | builtin | 20 | 0–19 | `registries/dump/minecraft/loot_condition_type.json` | `registries/nbt/minecraft/loot_condition_type.nbt` |
 | `minecraft:loot_function_type` | builtin | 42 | 0–41 | `registries/dump/minecraft/loot_function_type.json` | `registries/nbt/minecraft/loot_function_type.nbt` |
 | `minecraft:loot_nbt_provider_type` | builtin | 2 | 0–1 | `registries/dump/minecraft/loot_nbt_provider_type.json` | `registries/nbt/minecraft/loot_nbt_provider_type.nbt` |
 | `minecraft:loot_pool_entry_type` | builtin | 9 | 0–8 | `registries/dump/minecraft/loot_pool_entry_type.json` | `registries/nbt/minecraft/loot_pool_entry_type.nbt` |
 | `minecraft:loot_score_provider_type` | builtin | 2 | 0–1 | `registries/dump/minecraft/loot_score_provider_type.json` | `registries/nbt/minecraft/loot_score_provider_type.nbt` |
-| `minecraft:loot_table` | datapack | 1,447 | 0–1,446 | `registries/dump/minecraft/loot_table.json` | `registries/nbt/minecraft/loot_table.nbt` |
+| `minecraft:loot_table` | datapack | 1,473 | 0–1,472 | `registries/dump/minecraft/loot_table.json` | `registries/nbt/minecraft/loot_table.nbt` |
 | `minecraft:map_decoration_type` | builtin | 40 | 0–39 | `registries/dump/minecraft/map_decoration_type.json` | `registries/nbt/minecraft/map_decoration_type.nbt` |
 | `minecraft:memory_module_type` | builtin | 115 | 0–114 | `registries/dump/minecraft/memory_module_type.json` | `registries/nbt/minecraft/memory_module_type.nbt` |
-| `minecraft:menu` | builtin | 25 | 0–24 | `registries/dump/minecraft/menu.json` | `registries/nbt/minecraft/menu.nbt` |
-| `minecraft:mob_effect` | builtin | 40 | 0–39 | `registries/dump/minecraft/mob_effect.json` | `registries/nbt/minecraft/mob_effect.nbt` |
+| `minecraft:menu` | builtin | 26 | 0–25 | `registries/dump/minecraft/menu.json` | `registries/nbt/minecraft/menu.nbt` |
+| `minecraft:mob_effect` | builtin | 41 | 0–40 | `registries/dump/minecraft/mob_effect.json` | `registries/nbt/minecraft/mob_effect.nbt` |
 | `minecraft:number_format_type` | builtin | 3 | 0–2 | `registries/dump/minecraft/number_format_type.json` | `registries/nbt/minecraft/number_format_type.nbt` |
 | `minecraft:outgoing_rpc_methods` | builtin | 21 | 0–20 | `registries/dump/minecraft/outgoing_rpc_methods.json` | `registries/nbt/minecraft/outgoing_rpc_methods.nbt` |
 | `minecraft:painting_variant` | datapack | 51 | 0–50 | `registries/dump/minecraft/painting_variant.json` | `registries/nbt/minecraft/painting_variant.nbt` |
@@ -528,23 +530,23 @@
 | `minecraft:point_of_interest_type` | builtin | 21 | 0–20 | `registries/dump/minecraft/point_of_interest_type.json` | `registries/nbt/minecraft/point_of_interest_type.nbt` |
 | `minecraft:pos_rule_test` | builtin | 3 | 0–2 | `registries/dump/minecraft/pos_rule_test.json` | `registries/nbt/minecraft/pos_rule_test.nbt` |
 | `minecraft:position_source_type` | builtin | 2 | 0–1 | `registries/dump/minecraft/position_source_type.json` | `registries/nbt/minecraft/position_source_type.nbt` |
-| `minecraft:potion` | builtin | 46 | 0–45 | `registries/dump/minecraft/potion.json` | `registries/nbt/minecraft/potion.nbt` |
+| `minecraft:potion` | builtin | 48 | 0–47 | `registries/dump/minecraft/potion.json` | `registries/nbt/minecraft/potion.nbt` |
 | `minecraft:predicate` | datapack | 3 | 0–2 | `registries/dump/minecraft/predicate.json` | `registries/nbt/minecraft/predicate.nbt` |
-| `minecraft:recipe` | datapack | 2,042 | 0–2,041 | `registries/dump/minecraft/recipe.json` | `registries/nbt/minecraft/recipe.nbt` |
+| `minecraft:recipe` | datapack | 2,107 | 0–2,106 | `registries/dump/minecraft/recipe.json` | `registries/nbt/minecraft/recipe.nbt` |
 | `minecraft:recipe_book_category` | builtin | 13 | 0–12 | `registries/dump/minecraft/recipe_book_category.json` | `registries/nbt/minecraft/recipe_book_category.nbt` |
 | `minecraft:recipe_display` | builtin | 5 | 0–4 | `registries/dump/minecraft/recipe_display.json` | `registries/nbt/minecraft/recipe_display.nbt` |
 | `minecraft:recipe_serializer` | builtin | 22 | 0–21 | `registries/dump/minecraft/recipe_serializer.json` | `registries/nbt/minecraft/recipe_serializer.nbt` |
 | `minecraft:recipe_type` | builtin | 8 | 0–7 | `registries/dump/minecraft/recipe_type.json` | `registries/nbt/minecraft/recipe_type.nbt` |
 | `minecraft:rule_block_entity_modifier` | builtin | 4 | 0–3 | `registries/dump/minecraft/rule_block_entity_modifier.json` | `registries/nbt/minecraft/rule_block_entity_modifier.nbt` |
-| `minecraft:rule_test` | builtin | 10 | 0–9 | `registries/dump/minecraft/rule_test.json` | `registries/nbt/minecraft/rule_test.nbt` |
+| `minecraft:rule_test_type` | builtin | 10 | 0–9 | `registries/dump/minecraft/rule_test_type.json` | `registries/nbt/minecraft/rule_test_type.nbt` |
 | `minecraft:sensor_type` | builtin | 24 | 0–23 | `registries/dump/minecraft/sensor_type.json` | `registries/nbt/minecraft/sensor_type.nbt` |
 | `minecraft:slot_display` | builtin | 11 | 0–10 | `registries/dump/minecraft/slot_display.json` | `registries/nbt/minecraft/slot_display.nbt` |
 | `minecraft:slot_source` | datapack | 0 | — | `registries/dump/minecraft/slot_source.json` | `registries/nbt/minecraft/slot_source.nbt` |
 | `minecraft:slot_source_type` | builtin | 6 | 0–5 | `registries/dump/minecraft/slot_source_type.json` | `registries/nbt/minecraft/slot_source_type.nbt` |
-| `minecraft:sound_event` | builtin | 1,991 | 0–1,990 | `registries/dump/minecraft/sound_event.json` | `registries/nbt/minecraft/sound_event.nbt` |
+| `minecraft:sound_event` | builtin | 2,049 | 0–2,048 | `registries/dump/minecraft/sound_event.json` | `registries/nbt/minecraft/sound_event.nbt` |
 | `minecraft:spawn_condition_type` | builtin | 3 | 0–2 | `registries/dump/minecraft/spawn_condition_type.json` | `registries/nbt/minecraft/spawn_condition_type.nbt` |
 | `minecraft:stat_type` | builtin | 9 | 0–8 | `registries/dump/minecraft/stat_type.json` | `registries/nbt/minecraft/stat_type.nbt` |
-| `minecraft:sulfur_cube_archetype` | datapack | 12 | 0–11 | `registries/dump/minecraft/sulfur_cube_archetype.json` | `registries/nbt/minecraft/sulfur_cube_archetype.nbt` |
+| `minecraft:sulfur_cube_archetype` | datapack | 13 | 0–12 | `registries/dump/minecraft/sulfur_cube_archetype.json` | `registries/nbt/minecraft/sulfur_cube_archetype.nbt` |
 | `minecraft:test_environment` | datapack | 1 | 0–0 | `registries/dump/minecraft/test_environment.json` | `registries/nbt/minecraft/test_environment.nbt` |
 | `minecraft:test_environment_definition_type` | builtin | 7 | 0–6 | `registries/dump/minecraft/test_environment_definition_type.json` | `registries/nbt/minecraft/test_environment_definition_type.nbt` |
 | `minecraft:test_function` | builtin | 1 | 0–0 | `registries/dump/minecraft/test_function.json` | `registries/nbt/minecraft/test_function.nbt` |
@@ -558,12 +560,12 @@
 | `minecraft:trim_material` | datapack | 11 | 0–10 | `registries/dump/minecraft/trim_material.json` | `registries/nbt/minecraft/trim_material.nbt` |
 | `minecraft:trim_pattern` | datapack | 18 | 0–17 | `registries/dump/minecraft/trim_pattern.json` | `registries/nbt/minecraft/trim_pattern.nbt` |
 | `minecraft:villager_profession` | builtin | 15 | 0–14 | `registries/dump/minecraft/villager_profession.json` | `registries/nbt/minecraft/villager_profession.nbt` |
-| `minecraft:villager_trade` | datapack | 391 | 0–390 | `registries/dump/minecraft/villager_trade.json` | `registries/nbt/minecraft/villager_trade.nbt` |
+| `minecraft:villager_trade` | datapack | 393 | 0–392 | `registries/dump/minecraft/villager_trade.json` | `registries/nbt/minecraft/villager_trade.nbt` |
 | `minecraft:villager_type` | builtin | 7 | 0–6 | `registries/dump/minecraft/villager_type.json` | `registries/nbt/minecraft/villager_type.nbt` |
 | `minecraft:wolf_sound_variant` | datapack | 7 | 0–6 | `registries/dump/minecraft/wolf_sound_variant.json` | `registries/nbt/minecraft/wolf_sound_variant.nbt` |
 | `minecraft:wolf_variant` | datapack | 9 | 0–8 | `registries/dump/minecraft/wolf_variant.json` | `registries/nbt/minecraft/wolf_variant.nbt` |
 | `minecraft:world_clock` | datapack | 2 | 0–1 | `registries/dump/minecraft/world_clock.json` | `registries/nbt/minecraft/world_clock.nbt` |
-| `minecraft:worldgen/biome` | datapack | 67 | 0–66 | `registries/dump/minecraft/worldgen/biome.json` | `registries/nbt/minecraft/worldgen/biome.nbt` |
+| `minecraft:worldgen/biome` | datapack | 68 | 0–67 | `registries/dump/minecraft/worldgen/biome.json` | `registries/nbt/minecraft/worldgen/biome.nbt` |
 | `minecraft:worldgen/biome_source` | builtin | 4 | 0–3 | `registries/dump/minecraft/worldgen/biome_source.json` | `registries/nbt/minecraft/worldgen/biome_source.nbt` |
 | `minecraft:worldgen/block_state_provider` | datapack | 8 | 0–7 | `registries/dump/minecraft/worldgen/block_state_provider.json` | `registries/nbt/minecraft/worldgen/block_state_provider.nbt` |
 | `minecraft:worldgen/block_state_provider_type` | builtin | 10 | 0–9 | `registries/dump/minecraft/worldgen/block_state_provider_type.json` | `registries/nbt/minecraft/worldgen/block_state_provider_type.nbt` |
@@ -571,20 +573,20 @@
 | `minecraft:worldgen/carver_type` | builtin | 2 | 0–1 | `registries/dump/minecraft/worldgen/carver_type.json` | `registries/nbt/minecraft/worldgen/carver_type.nbt` |
 | `minecraft:worldgen/chunk_generator` | builtin | 3 | 0–2 | `registries/dump/minecraft/worldgen/chunk_generator.json` | `registries/nbt/minecraft/worldgen/chunk_generator.nbt` |
 | `minecraft:worldgen/density_function` | datapack | 55 | 0–54 | `registries/dump/minecraft/worldgen/density_function.json` | `registries/nbt/minecraft/worldgen/density_function.nbt` |
-| `minecraft:worldgen/density_function_type` | builtin | 44 | 0–43 | `registries/dump/minecraft/worldgen/density_function_type.json` | `registries/nbt/minecraft/worldgen/density_function_type.nbt` |
-| `minecraft:worldgen/feature` | datapack | 240 | 0–239 | `registries/dump/minecraft/worldgen/feature.json` | `registries/nbt/minecraft/worldgen/feature.nbt` |
+| `minecraft:worldgen/density_function_type` | builtin | 45 | 0–44 | `registries/dump/minecraft/worldgen/density_function_type.json` | `registries/nbt/minecraft/worldgen/density_function_type.nbt` |
+| `minecraft:worldgen/feature` | datapack | 261 | 0–260 | `registries/dump/minecraft/worldgen/feature.json` | `registries/nbt/minecraft/worldgen/feature.nbt` |
 | `minecraft:worldgen/feature_size_type` | builtin | 2 | 0–1 | `registries/dump/minecraft/worldgen/feature_size_type.json` | `registries/nbt/minecraft/worldgen/feature_size_type.nbt` |
-| `minecraft:worldgen/feature_type` | builtin | 58 | 0–57 | `registries/dump/minecraft/worldgen/feature_type.json` | `registries/nbt/minecraft/worldgen/feature_type.nbt` |
+| `minecraft:worldgen/feature_type` | builtin | 59 | 0–58 | `registries/dump/minecraft/worldgen/feature_type.json` | `registries/nbt/minecraft/worldgen/feature_type.nbt` |
 | `minecraft:worldgen/flat_level_generator_preset` | datapack | 9 | 0–8 | `registries/dump/minecraft/worldgen/flat_level_generator_preset.json` | `registries/nbt/minecraft/worldgen/flat_level_generator_preset.nbt` |
 | `minecraft:worldgen/foliage_placer_type` | builtin | 12 | 0–11 | `registries/dump/minecraft/worldgen/foliage_placer_type.json` | `registries/nbt/minecraft/worldgen/foliage_placer_type.nbt` |
 | `minecraft:worldgen/material_condition` | datapack | 8 | 0–7 | `registries/dump/minecraft/worldgen/material_condition.json` | `registries/nbt/minecraft/worldgen/material_condition.nbt` |
 | `minecraft:worldgen/material_condition_type` | builtin | 11 | 0–10 | `registries/dump/minecraft/worldgen/material_condition_type.json` | `registries/nbt/minecraft/worldgen/material_condition_type.nbt` |
-| `minecraft:worldgen/material_rule` | datapack | 42 | 0–41 | `registries/dump/minecraft/worldgen/material_rule.json` | `registries/nbt/minecraft/worldgen/material_rule.nbt` |
+| `minecraft:worldgen/material_rule` | datapack | 44 | 0–43 | `registries/dump/minecraft/worldgen/material_rule.json` | `registries/nbt/minecraft/worldgen/material_rule.nbt` |
 | `minecraft:worldgen/material_rule_type` | builtin | 5 | 0–4 | `registries/dump/minecraft/worldgen/material_rule_type.json` | `registries/nbt/minecraft/worldgen/material_rule_type.nbt` |
 | `minecraft:worldgen/multi_noise_biome_source_parameter_list` | datapack | 2 | 0–1 | `registries/dump/minecraft/worldgen/multi_noise_biome_source_parameter_list.json` | `registries/nbt/minecraft/worldgen/multi_noise_biome_source_parameter_list.nbt` |
-| `minecraft:worldgen/noise` | datapack | 64 | 0–63 | `registries/dump/minecraft/worldgen/noise.json` | `registries/nbt/minecraft/worldgen/noise.nbt` |
+| `minecraft:worldgen/noise` | datapack | 65 | 0–64 | `registries/dump/minecraft/worldgen/noise.json` | `registries/nbt/minecraft/worldgen/noise.nbt` |
 | `minecraft:worldgen/noise_settings` | datapack | 7 | 0–6 | `registries/dump/minecraft/worldgen/noise_settings.json` | `registries/nbt/minecraft/worldgen/noise_settings.nbt` |
-| `minecraft:worldgen/placed_feature` | datapack | 273 | 0–272 | `registries/dump/minecraft/worldgen/placed_feature.json` | `registries/nbt/minecraft/worldgen/placed_feature.nbt` |
+| `minecraft:worldgen/placed_feature` | datapack | 299 | 0–298 | `registries/dump/minecraft/worldgen/placed_feature.json` | `registries/nbt/minecraft/worldgen/placed_feature.nbt` |
 | `minecraft:worldgen/placement_modifier_type` | builtin | 18 | 0–17 | `registries/dump/minecraft/worldgen/placement_modifier_type.json` | `registries/nbt/minecraft/worldgen/placement_modifier_type.nbt` |
 | `minecraft:worldgen/pool_alias_binding` | builtin | 3 | 0–2 | `registries/dump/minecraft/worldgen/pool_alias_binding.json` | `registries/nbt/minecraft/worldgen/pool_alias_binding.nbt` |
 | `minecraft:worldgen/processor_list` | datapack | 40 | 0–39 | `registries/dump/minecraft/worldgen/processor_list.json` | `registries/nbt/minecraft/worldgen/processor_list.nbt` |
@@ -697,7 +699,7 @@ Output location: `build/extractor_output`. The catalog is assembled from `_meta.
 ## Appendix: full file list
 
 <details>
-<summary><strong>Show all 10,713 files</strong></summary>
+<summary><strong>Show all 10,877 files</strong></summary>
 
 ```text
 _errors.json
@@ -854,6 +856,7 @@ assets/blockstates/brick_slab.json
 assets/blockstates/brick_stairs.json
 assets/blockstates/brick_wall.json
 assets/blockstates/bricks.json
+assets/blockstates/brittle_ice.json
 assets/blockstates/brown_banner.json
 assets/blockstates/brown_bed.json
 assets/blockstates/brown_candle.json
@@ -885,6 +888,10 @@ assets/blockstates/cactus.json
 assets/blockstates/cactus_flower.json
 assets/blockstates/cake.json
 assets/blockstates/calcite.json
+assets/blockstates/calcite_pillar.json
+assets/blockstates/calcite_slab.json
+assets/blockstates/calcite_stairs.json
+assets/blockstates/calcite_wall.json
 assets/blockstates/calibrated_sculk_sensor.json
 assets/blockstates/campfire.json
 assets/blockstates/candle.json
@@ -922,11 +929,13 @@ assets/blockstates/chiseled_cinnabar.json
 assets/blockstates/chiseled_copper.json
 assets/blockstates/chiseled_deepslate.json
 assets/blockstates/chiseled_nether_bricks.json
+assets/blockstates/chiseled_packed_ice.json
 assets/blockstates/chiseled_polished_blackstone.json
 assets/blockstates/chiseled_quartz_block.json
 assets/blockstates/chiseled_red_sandstone.json
 assets/blockstates/chiseled_resin_bricks.json
 assets/blockstates/chiseled_sandstone.json
+assets/blockstates/chiseled_soulshale.json
 assets/blockstates/chiseled_stone_bricks.json
 assets/blockstates/chiseled_sulfur.json
 assets/blockstates/chiseled_tuff.json
@@ -1216,6 +1225,8 @@ assets/blockstates/horn_coral_block.json
 assets/blockstates/horn_coral_fan.json
 assets/blockstates/horn_coral_wall_fan.json
 assets/blockstates/ice.json
+assets/blockstates/ice_crystal.json
+assets/blockstates/icicle.json
 assets/blockstates/infested_chiseled_stone_bricks.json
 assets/blockstates/infested_cobblestone.json
 assets/blockstates/infested_cracked_stone_bricks.json
@@ -1459,6 +1470,10 @@ assets/blockstates/oxidized_cut_copper_slab.json
 assets/blockstates/oxidized_cut_copper_stairs.json
 assets/blockstates/oxidized_lightning_rod.json
 assets/blockstates/packed_ice.json
+assets/blockstates/packed_ice_brick_slab.json
+assets/blockstates/packed_ice_brick_stairs.json
+assets/blockstates/packed_ice_brick_wall.json
+assets/blockstates/packed_ice_bricks.json
 assets/blockstates/packed_mud.json
 assets/blockstates/pale_hanging_moss.json
 assets/blockstates/pale_moss_block.json
@@ -1528,6 +1543,14 @@ assets/blockstates/polished_blackstone_pressure_plate.json
 assets/blockstates/polished_blackstone_slab.json
 assets/blockstates/polished_blackstone_stairs.json
 assets/blockstates/polished_blackstone_wall.json
+assets/blockstates/polished_calcite.json
+assets/blockstates/polished_calcite_brick_slab.json
+assets/blockstates/polished_calcite_brick_stairs.json
+assets/blockstates/polished_calcite_brick_wall.json
+assets/blockstates/polished_calcite_bricks.json
+assets/blockstates/polished_calcite_slab.json
+assets/blockstates/polished_calcite_stairs.json
+assets/blockstates/polished_calcite_wall.json
 assets/blockstates/polished_cinnabar.json
 assets/blockstates/polished_cinnabar_slab.json
 assets/blockstates/polished_cinnabar_stairs.json
@@ -1743,6 +1766,10 @@ assets/blockstates/smooth_stone_slab.json
 assets/blockstates/sniffer_egg.json
 assets/blockstates/snow.json
 assets/blockstates/snow_block.json
+assets/blockstates/snow_brick_slab.json
+assets/blockstates/snow_brick_stairs.json
+assets/blockstates/snow_brick_wall.json
+assets/blockstates/snow_bricks.json
 assets/blockstates/soul_campfire.json
 assets/blockstates/soul_fire.json
 assets/blockstates/soul_lantern.json
@@ -2232,6 +2259,7 @@ assets/items/brick_slab.json
 assets/items/brick_stairs.json
 assets/items/brick_wall.json
 assets/items/bricks.json
+assets/items/brittle_ice.json
 assets/items/brown_banner.json
 assets/items/brown_bed.json
 assets/items/brown_bundle.json
@@ -2272,6 +2300,10 @@ assets/items/cactus.json
 assets/items/cactus_flower.json
 assets/items/cake.json
 assets/items/calcite.json
+assets/items/calcite_pillar.json
+assets/items/calcite_slab.json
+assets/items/calcite_stairs.json
+assets/items/calcite_wall.json
 assets/items/calibrated_sculk_sensor.json
 assets/items/camel_husk_spawn_egg.json
 assets/items/camel_spawn_egg.json
@@ -2318,11 +2350,13 @@ assets/items/chiseled_cinnabar.json
 assets/items/chiseled_copper.json
 assets/items/chiseled_deepslate.json
 assets/items/chiseled_nether_bricks.json
+assets/items/chiseled_packed_ice.json
 assets/items/chiseled_polished_blackstone.json
 assets/items/chiseled_quartz_block.json
 assets/items/chiseled_red_sandstone.json
 assets/items/chiseled_resin_bricks.json
 assets/items/chiseled_sandstone.json
+assets/items/chiseled_soulshale.json
 assets/items/chiseled_stone_bricks.json
 assets/items/chiseled_sulfur.json
 assets/items/chiseled_tuff.json
@@ -2630,6 +2664,7 @@ assets/items/fox_spawn_egg.json
 assets/items/friend_pottery_sherd.json
 assets/items/frog_spawn_egg.json
 assets/items/frogspawn.json
+assets/items/frostbite_spawn_egg.json
 assets/items/furnace.json
 assets/items/furnace_minecart.json
 assets/items/ghast_spawn_egg.json
@@ -2742,6 +2777,9 @@ assets/items/host_armor_trim_smithing_template.json
 assets/items/howl_pottery_sherd.json
 assets/items/husk_spawn_egg.json
 assets/items/ice.json
+assets/items/ice_ball.json
+assets/items/ice_crystal.json
+assets/items/icicle.json
 assets/items/infested_chiseled_stone_bricks.json
 assets/items/infested_cobblestone.json
 assets/items/infested_cracked_stone_bricks.json
@@ -2967,6 +3005,7 @@ assets/items/music_disc_chirp.json
 assets/items/music_disc_creator.json
 assets/items/music_disc_creator_music_box.json
 assets/items/music_disc_far.json
+assets/items/music_disc_flurry.json
 assets/items/music_disc_lava_chicken.json
 assets/items/music_disc_mall.json
 assets/items/music_disc_mellohi.json
@@ -3079,6 +3118,10 @@ assets/items/oxidized_cut_copper_slab.json
 assets/items/oxidized_cut_copper_stairs.json
 assets/items/oxidized_lightning_rod.json
 assets/items/packed_ice.json
+assets/items/packed_ice_brick_slab.json
+assets/items/packed_ice_brick_stairs.json
+assets/items/packed_ice_brick_wall.json
+assets/items/packed_ice_bricks.json
 assets/items/packed_mud.json
 assets/items/painting.json
 assets/items/pale_hanging_moss.json
@@ -3163,6 +3206,14 @@ assets/items/polished_blackstone_pressure_plate.json
 assets/items/polished_blackstone_slab.json
 assets/items/polished_blackstone_stairs.json
 assets/items/polished_blackstone_wall.json
+assets/items/polished_calcite.json
+assets/items/polished_calcite_brick_slab.json
+assets/items/polished_calcite_brick_stairs.json
+assets/items/polished_calcite_brick_wall.json
+assets/items/polished_calcite_bricks.json
+assets/items/polished_calcite_slab.json
+assets/items/polished_calcite_stairs.json
+assets/items/polished_calcite_wall.json
 assets/items/polished_cinnabar.json
 assets/items/polished_cinnabar_slab.json
 assets/items/polished_cinnabar_stairs.json
@@ -3391,6 +3442,10 @@ assets/items/snort_pottery_sherd.json
 assets/items/snout_armor_trim_smithing_template.json
 assets/items/snow.json
 assets/items/snow_block.json
+assets/items/snow_brick_slab.json
+assets/items/snow_brick_stairs.json
+assets/items/snow_brick_wall.json
+assets/items/snow_bricks.json
 assets/items/snow_golem_spawn_egg.json
 assets/items/snowball.json
 assets/items/snowy_village_map.json
@@ -4063,6 +4118,10 @@ assets/models/block/brick_wall_post.json
 assets/models/block/brick_wall_side.json
 assets/models/block/brick_wall_side_tall.json
 assets/models/block/bricks.json
+assets/models/block/brittle_ice_0.json
+assets/models/block/brittle_ice_1.json
+assets/models/block/brittle_ice_2.json
+assets/models/block/brittle_ice_3.json
 assets/models/block/brown_bed_foot.json
 assets/models/block/brown_bed_head.json
 assets/models/block/brown_candle_cake.json
@@ -4120,6 +4179,17 @@ assets/models/block/cake_slice4.json
 assets/models/block/cake_slice5.json
 assets/models/block/cake_slice6.json
 assets/models/block/calcite.json
+assets/models/block/calcite_pillar.json
+assets/models/block/calcite_pillar_horizontal.json
+assets/models/block/calcite_slab.json
+assets/models/block/calcite_slab_top.json
+assets/models/block/calcite_stairs.json
+assets/models/block/calcite_stairs_inner.json
+assets/models/block/calcite_stairs_outer.json
+assets/models/block/calcite_wall_inventory.json
+assets/models/block/calcite_wall_post.json
+assets/models/block/calcite_wall_side.json
+assets/models/block/calcite_wall_side_tall.json
 assets/models/block/calibrated_sculk_sensor.json
 assets/models/block/calibrated_sculk_sensor_active.json
 assets/models/block/calibrated_sculk_sensor_inactive.json
@@ -4226,11 +4296,13 @@ assets/models/block/chiseled_cinnabar.json
 assets/models/block/chiseled_copper.json
 assets/models/block/chiseled_deepslate.json
 assets/models/block/chiseled_nether_bricks.json
+assets/models/block/chiseled_packed_ice.json
 assets/models/block/chiseled_polished_blackstone.json
 assets/models/block/chiseled_quartz_block.json
 assets/models/block/chiseled_red_sandstone.json
 assets/models/block/chiseled_resin_bricks.json
 assets/models/block/chiseled_sandstone.json
+assets/models/block/chiseled_soulshale.json
 assets/models/block/chiseled_stone_bricks.json
 assets/models/block/chiseled_sulfur.json
 assets/models/block/chiseled_tuff.json
@@ -4433,7 +4505,6 @@ assets/models/block/cube_mirrored.json
 assets/models/block/cube_mirrored_all.json
 assets/models/block/cube_north_west_mirrored.json
 assets/models/block/cube_north_west_mirrored_all.json
-assets/models/block/cube_top.json
 assets/models/block/custom_fence_inventory.json
 assets/models/block/custom_fence_post.json
 assets/models/block/custom_fence_side_east.json
@@ -4857,6 +4928,17 @@ assets/models/block/horn_coral_block.json
 assets/models/block/horn_coral_fan.json
 assets/models/block/horn_coral_wall_fan.json
 assets/models/block/ice.json
+assets/models/block/ice_crystal.json
+assets/models/block/icicle_base.json
+assets/models/block/icicle_base_base.json
+assets/models/block/icicle_base_frustum.json
+assets/models/block/icicle_base_middle.json
+assets/models/block/icicle_base_tip.json
+assets/models/block/icicle_base_tip_merge.json
+assets/models/block/icicle_frustum.json
+assets/models/block/icicle_middle.json
+assets/models/block/icicle_tip.json
+assets/models/block/icicle_tip_merge.json
 assets/models/block/inner_stairs.json
 assets/models/block/iron_bars_cap.json
 assets/models/block/iron_bars_cap_alt.json
@@ -5402,6 +5484,16 @@ assets/models/block/oxidized_cut_copper_stairs_inner.json
 assets/models/block/oxidized_cut_copper_stairs_outer.json
 assets/models/block/oxidized_lightning_rod.json
 assets/models/block/packed_ice.json
+assets/models/block/packed_ice_brick_slab.json
+assets/models/block/packed_ice_brick_slab_top.json
+assets/models/block/packed_ice_brick_stairs.json
+assets/models/block/packed_ice_brick_stairs_inner.json
+assets/models/block/packed_ice_brick_stairs_outer.json
+assets/models/block/packed_ice_brick_wall_inventory.json
+assets/models/block/packed_ice_brick_wall_post.json
+assets/models/block/packed_ice_brick_wall_side.json
+assets/models/block/packed_ice_brick_wall_side_tall.json
+assets/models/block/packed_ice_bricks.json
 assets/models/block/packed_mud.json
 assets/models/block/pale_hanging_moss.json
 assets/models/block/pale_hanging_moss_tip.json
@@ -5574,6 +5666,27 @@ assets/models/block/polished_blackstone_wall_inventory.json
 assets/models/block/polished_blackstone_wall_post.json
 assets/models/block/polished_blackstone_wall_side.json
 assets/models/block/polished_blackstone_wall_side_tall.json
+assets/models/block/polished_calcite.json
+assets/models/block/polished_calcite_brick_slab.json
+assets/models/block/polished_calcite_brick_slab_top.json
+assets/models/block/polished_calcite_brick_stairs.json
+assets/models/block/polished_calcite_brick_stairs_inner.json
+assets/models/block/polished_calcite_brick_stairs_outer.json
+assets/models/block/polished_calcite_brick_wall_inventory.json
+assets/models/block/polished_calcite_brick_wall_post.json
+assets/models/block/polished_calcite_brick_wall_side.json
+assets/models/block/polished_calcite_brick_wall_side_tall.json
+assets/models/block/polished_calcite_bricks.json
+assets/models/block/polished_calcite_slab.json
+assets/models/block/polished_calcite_slab_double.json
+assets/models/block/polished_calcite_slab_top.json
+assets/models/block/polished_calcite_stairs.json
+assets/models/block/polished_calcite_stairs_inner.json
+assets/models/block/polished_calcite_stairs_outer.json
+assets/models/block/polished_calcite_wall_inventory.json
+assets/models/block/polished_calcite_wall_post.json
+assets/models/block/polished_calcite_wall_side.json
+assets/models/block/polished_calcite_wall_side_tall.json
 assets/models/block/polished_cinnabar.json
 assets/models/block/polished_cinnabar_slab.json
 assets/models/block/polished_cinnabar_slab_top.json
@@ -6011,6 +6124,16 @@ assets/models/block/sniffer_egg_not_cracked.json
 assets/models/block/sniffer_egg_slightly_cracked.json
 assets/models/block/sniffer_egg_very_cracked.json
 assets/models/block/snow_block.json
+assets/models/block/snow_brick_slab.json
+assets/models/block/snow_brick_slab_top.json
+assets/models/block/snow_brick_stairs.json
+assets/models/block/snow_brick_stairs_inner.json
+assets/models/block/snow_brick_stairs_outer.json
+assets/models/block/snow_brick_wall_inventory.json
+assets/models/block/snow_brick_wall_post.json
+assets/models/block/snow_brick_wall_side.json
+assets/models/block/snow_brick_wall_side_tall.json
+assets/models/block/snow_bricks.json
 assets/models/block/snow_height10.json
 assets/models/block/snow_height12.json
 assets/models/block/snow_height14.json
@@ -6281,6 +6404,8 @@ assets/models/block/template_hanging_sign_rot_0.json
 assets/models/block/template_hanging_sign_rot_1.json
 assets/models/block/template_hanging_sign_rot_2.json
 assets/models/block/template_hanging_sign_rot_3.json
+assets/models/block/template_icicle.json
+assets/models/block/template_icicle_base.json
 assets/models/block/template_item_frame.json
 assets/models/block/template_item_frame_map.json
 assets/models/block/template_lantern.json
@@ -7136,6 +7261,7 @@ assets/models/item/fox_spawn_egg.json
 assets/models/item/friend_pottery_sherd.json
 assets/models/item/frog_spawn_egg.json
 assets/models/item/frogspawn.json
+assets/models/item/frostbite_spawn_egg.json
 assets/models/item/furnace_minecart.json
 assets/models/item/generated.json
 assets/models/item/ghast_spawn_egg.json
@@ -7255,6 +7381,9 @@ assets/models/item/horse_spawn_egg.json
 assets/models/item/host_armor_trim_smithing_template.json
 assets/models/item/howl_pottery_sherd.json
 assets/models/item/husk_spawn_egg.json
+assets/models/item/ice_ball.json
+assets/models/item/ice_crystal.json
+assets/models/item/icicle.json
 assets/models/item/ink_sac.json
 assets/models/item/iron_axe.json
 assets/models/item/iron_bars.json
@@ -7476,6 +7605,7 @@ assets/models/item/music_disc_chirp.json
 assets/models/item/music_disc_creator.json
 assets/models/item/music_disc_creator_music_box.json
 assets/models/item/music_disc_far.json
+assets/models/item/music_disc_flurry.json
 assets/models/item/music_disc_lava_chicken.json
 assets/models/item/music_disc_mall.json
 assets/models/item/music_disc_mellohi.json
@@ -7961,6 +8091,7 @@ assets/particles/firework.json
 assets/particles/fishing.json
 assets/particles/flame.json
 assets/particles/flash.json
+assets/particles/freezing.json
 assets/particles/geyser_base.json
 assets/particles/geyser_plume.json
 assets/particles/geyser_poof.json
@@ -8174,6 +8305,7 @@ blocks/blockstates/minecraft_brick_slab.json
 blocks/blockstates/minecraft_brick_stairs.json
 blocks/blockstates/minecraft_brick_wall.json
 blocks/blockstates/minecraft_bricks.json
+blocks/blockstates/minecraft_brittle_ice.json
 blocks/blockstates/minecraft_brown_banner.json
 blocks/blockstates/minecraft_brown_bed.json
 blocks/blockstates/minecraft_brown_candle.json
@@ -8205,6 +8337,10 @@ blocks/blockstates/minecraft_cactus.json
 blocks/blockstates/minecraft_cactus_flower.json
 blocks/blockstates/minecraft_cake.json
 blocks/blockstates/minecraft_calcite.json
+blocks/blockstates/minecraft_calcite_pillar.json
+blocks/blockstates/minecraft_calcite_slab.json
+blocks/blockstates/minecraft_calcite_stairs.json
+blocks/blockstates/minecraft_calcite_wall.json
 blocks/blockstates/minecraft_calibrated_sculk_sensor.json
 blocks/blockstates/minecraft_campfire.json
 blocks/blockstates/minecraft_candle.json
@@ -8242,11 +8378,13 @@ blocks/blockstates/minecraft_chiseled_cinnabar.json
 blocks/blockstates/minecraft_chiseled_copper.json
 blocks/blockstates/minecraft_chiseled_deepslate.json
 blocks/blockstates/minecraft_chiseled_nether_bricks.json
+blocks/blockstates/minecraft_chiseled_packed_ice.json
 blocks/blockstates/minecraft_chiseled_polished_blackstone.json
 blocks/blockstates/minecraft_chiseled_quartz_block.json
 blocks/blockstates/minecraft_chiseled_red_sandstone.json
 blocks/blockstates/minecraft_chiseled_resin_bricks.json
 blocks/blockstates/minecraft_chiseled_sandstone.json
+blocks/blockstates/minecraft_chiseled_soulshale.json
 blocks/blockstates/minecraft_chiseled_stone_bricks.json
 blocks/blockstates/minecraft_chiseled_sulfur.json
 blocks/blockstates/minecraft_chiseled_tuff.json
@@ -8535,6 +8673,8 @@ blocks/blockstates/minecraft_horn_coral_block.json
 blocks/blockstates/minecraft_horn_coral_fan.json
 blocks/blockstates/minecraft_horn_coral_wall_fan.json
 blocks/blockstates/minecraft_ice.json
+blocks/blockstates/minecraft_ice_crystal.json
+blocks/blockstates/minecraft_icicle.json
 blocks/blockstates/minecraft_infested_chiseled_stone_bricks.json
 blocks/blockstates/minecraft_infested_cobblestone.json
 blocks/blockstates/minecraft_infested_cracked_stone_bricks.json
@@ -8777,6 +8917,10 @@ blocks/blockstates/minecraft_oxidized_cut_copper_slab.json
 blocks/blockstates/minecraft_oxidized_cut_copper_stairs.json
 blocks/blockstates/minecraft_oxidized_lightning_rod.json
 blocks/blockstates/minecraft_packed_ice.json
+blocks/blockstates/minecraft_packed_ice_brick_slab.json
+blocks/blockstates/minecraft_packed_ice_brick_stairs.json
+blocks/blockstates/minecraft_packed_ice_brick_wall.json
+blocks/blockstates/minecraft_packed_ice_bricks.json
 blocks/blockstates/minecraft_packed_mud.json
 blocks/blockstates/minecraft_pale_hanging_moss.json
 blocks/blockstates/minecraft_pale_moss_block.json
@@ -8846,6 +8990,14 @@ blocks/blockstates/minecraft_polished_blackstone_pressure_plate.json
 blocks/blockstates/minecraft_polished_blackstone_slab.json
 blocks/blockstates/minecraft_polished_blackstone_stairs.json
 blocks/blockstates/minecraft_polished_blackstone_wall.json
+blocks/blockstates/minecraft_polished_calcite.json
+blocks/blockstates/minecraft_polished_calcite_brick_slab.json
+blocks/blockstates/minecraft_polished_calcite_brick_stairs.json
+blocks/blockstates/minecraft_polished_calcite_brick_wall.json
+blocks/blockstates/minecraft_polished_calcite_bricks.json
+blocks/blockstates/minecraft_polished_calcite_slab.json
+blocks/blockstates/minecraft_polished_calcite_stairs.json
+blocks/blockstates/minecraft_polished_calcite_wall.json
 blocks/blockstates/minecraft_polished_cinnabar.json
 blocks/blockstates/minecraft_polished_cinnabar_slab.json
 blocks/blockstates/minecraft_polished_cinnabar_stairs.json
@@ -9061,6 +9213,10 @@ blocks/blockstates/minecraft_smooth_stone_slab.json
 blocks/blockstates/minecraft_sniffer_egg.json
 blocks/blockstates/minecraft_snow.json
 blocks/blockstates/minecraft_snow_block.json
+blocks/blockstates/minecraft_snow_brick_slab.json
+blocks/blockstates/minecraft_snow_brick_stairs.json
+blocks/blockstates/minecraft_snow_brick_wall.json
+blocks/blockstates/minecraft_snow_bricks.json
 blocks/blockstates/minecraft_soul_campfire.json
 blocks/blockstates/minecraft_soul_fire.json
 blocks/blockstates/minecraft_soul_lantern.json
@@ -9424,6 +9580,7 @@ registries/dump/minecraft/banner_pattern.json
 registries/dump/minecraft/block.json
 registries/dump/minecraft/block_entity_type.json
 registries/dump/minecraft/block_predicate_type.json
+registries/dump/minecraft/block_sound_set.json
 registries/dump/minecraft/block_transformer.json
 registries/dump/minecraft/cat_sound_variant.json
 registries/dump/minecraft/cat_variant.json
@@ -9432,6 +9589,7 @@ registries/dump/minecraft/chicken_sound_variant.json
 registries/dump/minecraft/chicken_variant.json
 registries/dump/minecraft/chunk_status.json
 registries/dump/minecraft/command_argument_type.json
+registries/dump/minecraft/command_suggestion_type.json
 registries/dump/minecraft/consume_effect_type.json
 registries/dump/minecraft/context_float_provider.json
 registries/dump/minecraft/context_float_provider_type.json
@@ -9453,6 +9611,8 @@ registries/dump/minecraft/dialog_body_type.json
 registries/dump/minecraft/dialog_type.json
 registries/dump/minecraft/dimension.json
 registries/dump/minecraft/dimension_type.json
+registries/dump/minecraft/dispense_behavior.json
+registries/dump/minecraft/dispense_behavior_type.json
 registries/dump/minecraft/enchantment.json
 registries/dump/minecraft/enchantment_effect_component_type.json
 registries/dump/minecraft/enchantment_entity_effect_type.json
@@ -9506,7 +9666,7 @@ registries/dump/minecraft/recipe_display.json
 registries/dump/minecraft/recipe_serializer.json
 registries/dump/minecraft/recipe_type.json
 registries/dump/minecraft/rule_block_entity_modifier.json
-registries/dump/minecraft/rule_test.json
+registries/dump/minecraft/rule_test_type.json
 registries/dump/minecraft/sensor_type.json
 registries/dump/minecraft/slot_display.json
 registries/dump/minecraft/slot_source.json
@@ -9580,6 +9740,7 @@ registries/nbt/minecraft/banner_pattern.nbt
 registries/nbt/minecraft/block.nbt
 registries/nbt/minecraft/block_entity_type.nbt
 registries/nbt/minecraft/block_predicate_type.nbt
+registries/nbt/minecraft/block_sound_set.nbt
 registries/nbt/minecraft/block_transformer.nbt
 registries/nbt/minecraft/cat_sound_variant.nbt
 registries/nbt/minecraft/cat_variant.nbt
@@ -9588,6 +9749,7 @@ registries/nbt/minecraft/chicken_sound_variant.nbt
 registries/nbt/minecraft/chicken_variant.nbt
 registries/nbt/minecraft/chunk_status.nbt
 registries/nbt/minecraft/command_argument_type.nbt
+registries/nbt/minecraft/command_suggestion_type.nbt
 registries/nbt/minecraft/consume_effect_type.nbt
 registries/nbt/minecraft/context_float_provider.nbt
 registries/nbt/minecraft/context_float_provider_type.nbt
@@ -9609,6 +9771,8 @@ registries/nbt/minecraft/dialog_body_type.nbt
 registries/nbt/minecraft/dialog_type.nbt
 registries/nbt/minecraft/dimension.nbt
 registries/nbt/minecraft/dimension_type.nbt
+registries/nbt/minecraft/dispense_behavior.nbt
+registries/nbt/minecraft/dispense_behavior_type.nbt
 registries/nbt/minecraft/enchantment.nbt
 registries/nbt/minecraft/enchantment_effect_component_type.nbt
 registries/nbt/minecraft/enchantment_entity_effect_type.nbt
@@ -9662,7 +9826,7 @@ registries/nbt/minecraft/recipe_display.nbt
 registries/nbt/minecraft/recipe_serializer.nbt
 registries/nbt/minecraft/recipe_type.nbt
 registries/nbt/minecraft/rule_block_entity_modifier.nbt
-registries/nbt/minecraft/rule_test.nbt
+registries/nbt/minecraft/rule_test_type.nbt
 registries/nbt/minecraft/sensor_type.nbt
 registries/nbt/minecraft/slot_display.nbt
 registries/nbt/minecraft/slot_source.nbt
@@ -11268,6 +11432,7 @@ translations/locales/br_fr.json
 translations/locales/brb.json
 translations/locales/bs_ba.json
 translations/locales/ca_es.json
+translations/locales/cbk_zam.json
 translations/locales/cs_cz.json
 translations/locales/cv_cu.json
 translations/locales/cy_gb.json
@@ -11327,6 +11492,7 @@ translations/locales/isv.json
 translations/locales/it_it.json
 translations/locales/ja_jp.json
 translations/locales/jbo_en.json
+translations/locales/jv_id.json
 translations/locales/ka_ge.json
 translations/locales/kk_kz.json
 translations/locales/kn_in.json

@@ -1,13 +1,13 @@
 # Terila Data Extractor
 
-![Static Badge](https://img.shields.io/badge/version-26.3-green)
+![Static Badge](https://img.shields.io/badge/version-26.4.1-green)
 ![AI-assisted](https://img.shields.io/badge/AI--assisted-heavy-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 Extracts the nearly **complete** Minecraft data set — every registry, every data pack file, every structure
 template, every protocol table and the whole resource pack — into JSON consumed by the Terila server.
 
-Current target: **Minecraft 26.3** (protocol 777, data pack 121.0, world version 5023).
+Current target: **Minecraft 26.4.1** (protocol 779, data pack 129.0, world version 5141).
 
 ## Quick start
 
@@ -260,7 +260,7 @@ payload keeps empty tags too, because vanilla's own serialiser does: a registry 
 empty still belongs in the packet.
 
 `tags/client_tags.bin` is the payload a client-bound `update_tags` packet can carry. Vanilla sends
-only the registries a client takes tags for — 15 in 26.3 — and a client rejects the whole packet
+only the registries a client takes tags for — 16 in 26.4.1 — and a client rejects the whole packet
 when that set does not line up with its own. The set is versioned data in
 `config/versions/<version>/tag_registries.json` (`protocol` plus the ordered
 `client_tag_registries` list), so a future version needs a new file, not a code change. `all.nbt`
@@ -305,13 +305,13 @@ Mojang's terms; this repository only contains the extractor and its generated ou
 
 ## Requirements
 
-* JDK 25+ (the build targets Java 25, the same runtime 26.3 uses)
+* JDK 25+ (the build targets Java 25, the same runtime 26.4.1 uses)
 * Network access for the first build only
 * ~550 MB of disk: a wire extraction is ~230 MB (structure templates ~65 MB, the mirrored
   resource pack ~17 MB), plus ~100 MB of downloaded Minecraft artifacts and the data generator's
   own output. Raw mode adds one small file per entry (about 14,000 `.nbt` files in vanilla).
 
-## Notes on 26.3
+## Notes on 26.4.1
 
 The port needed four API changes, each verified against the game:
 
@@ -332,7 +332,7 @@ The port needed four API changes, each verified against the game:
   registry lookup was attached. `ItemExtractorTest` now compares all 1658 component maps against the
   game's own report, so that class of loss cannot return unnoticed.
 
-The 26.3 client jar ships only `en_us.json`; the other 142 locale files are launcher assets.
+The 26.4.1 client jar ships only `en_us.json`; the other 142 locale files are launcher assets.
 `./gradlew downloadLanguages` fetches them from Mojang's asset index (SHA-1 verified, same cache as
 the jars) and `translations/` then contains a document per locale. `translations/locales.json`
 records, per locale, how many keys it carries and how many of the registry keys it translates, so

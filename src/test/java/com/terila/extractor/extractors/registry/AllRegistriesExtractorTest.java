@@ -98,7 +98,7 @@ class AllRegistriesExtractorTest {
         assertEquals(EMPTY_IN_VANILLA, empty,
                 "the set of registries vanilla ships empty changed; confirm it is intentional");
         assertTrue(withPayload >= 50, "expected the full data pack surface, got " + withPayload);
-        assertEquals(60, index.get("datapack_registry_count").getAsInt());
+        assertEquals(62, index.get("datapack_registry_count").getAsInt());
         assertTrue(index.get("builtin_registry_count").getAsInt() >= 90,
                 "expected every built-in registry, got " + index.get("builtin_registry_count"));
     }
