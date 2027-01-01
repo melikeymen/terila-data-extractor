@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -157,11 +158,33 @@ public final class MobTraitsExtractor extends AbstractExtractor {
                 entry.addProperty("priority", activity.priority());
                 entry.addProperty("behavior_begin", behaviors.size());
                 entry.addProperty("behavior_count", activity.behaviors().size());
+                JsonArray conditions = new JsonArray();
+                for (MobClassScanner.BrainCondition condition : activity.conditions()) {
+                    JsonObject conditionEntry = new JsonObject();
+                    conditionEntry.addProperty("memory",
+                            memoryId(condition.memory(), memoryIds));
+                    conditionEntry.addProperty("status",
+                            condition.status().toLowerCase(Locale.ROOT));
+                    conditions.add(conditionEntry);
+                }
+                entry.add("conditions", conditions);
+                JsonArray erase = new JsonArray();
+                for (String memory : activity.erase()) {
+                    erase.add(memoryId(memory, memoryIds));
+                }
+                entry.add("erase", erase);
                 activities.add(entry);
                 for (MobClassScanner.BrainBehavior behavior : activity.behaviors()) {
                     JsonObject behaviorEntry = new JsonObject();
                     behaviorEntry.addProperty("kind", behavior.kind());
                     behaviorEntry.addProperty("priority", behavior.priority());
+                    JsonObject params = behaviorParams(behavior.params(), memoryIds);
+                    if (!params.isEmpty()) {
+                        behaviorEntry.add("params", params);
+                    }
+                    if (behavior.group() != null) {
+                        behaviorEntry.addProperty("group", behavior.group());
+                    }
                     behaviors.add(behaviorEntry);
                 }
             }
@@ -236,6 +259,29 @@ public final class MobTraitsExtractor extends AbstractExtractor {
         return registryId(cache, field,
                 net.minecraft.world.entity.ai.memory.MemoryModuleType.class,
                 BuiltInRegistries.MEMORY_MODULE_TYPE);
+    }
+
+    /**
+     * Resolves the best-effort behavior parameters: {@code target} and {@code memory} hold
+     * registry field names until now, {@code speed} is already a number. Unresolvable
+     * references are dropped rather than guessed at.
+     */
+    private static JsonObject behaviorParams(Map<String, Object> params,
+            Map<String, String> memoryIds) {
+        JsonObject out = new JsonObject();
+        params.forEach((key, value) -> {
+            switch (key) {
+                case "target" -> {
+                    String id = entityTypeId((String) value);
+                    if (id != null) {
+                        out.addProperty(key, id);
+                    }
+                }
+                case "memory" -> out.addProperty(key, memoryId((String) value, memoryIds));
+                default -> out.addProperty(key, ((Number) value).doubleValue());
+            }
+        });
+        return out;
     }
 
     /** {@code SensorType.NEAREST_LIVING_ENTITIES} -> its registry id. */

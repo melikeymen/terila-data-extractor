@@ -537,12 +537,25 @@ final class MobClassScanner {
     // Brain AI extraction
     // ---------------------------------------------------------------------------------------------
 
-    /** One behavior inside a brain activity, reduced to its kind and pair weight. */
-    record BrainBehavior(String kind, int priority) {
+    /**
+     * One behavior inside a brain activity: its kind, its pair weight and, best-effort, the
+     * parameters its constructor or factory carried (a target entity type, a memory module and
+     * the first speed constant) plus the wrapper group it was flattened out of.
+     */
+    record BrainBehavior(String kind, int priority, Map<String, Object> params, String group) {
+        BrainBehavior(String kind, int priority) {
+            this(kind, priority, Map.of(), null);
+        }
     }
 
-    /** One {@code ActivityData}: a schedule activity, its priority and its behaviors. */
-    record BrainActivity(String name, int priority, List<BrainBehavior> behaviors) {
+    /** One {@code ActivityData.create} condition: a memory that must hold a status. */
+    record BrainCondition(String memory, String status) {
+    }
+
+    /** One {@code ActivityData}: a schedule activity, its priority, its behaviors, its
+     * entry conditions and the memories erased when it stops. */
+    record BrainActivity(String name, int priority, List<BrainBehavior> behaviors,
+            List<BrainCondition> conditions, List<String> erase) {
     }
 
     /** Everything one entity type's {@code Brain.provider} registration contributes. */
@@ -559,6 +572,27 @@ final class MobClassScanner {
     }
 
     private record IntVal(int value) {
+    }
+
+    /** A float or double constant: the speed-shaped arguments behavior constructors carry. */
+    private record NumVal(double value) {
+    }
+
+    private record MemRef(String field) {
+    }
+
+    private record StatRef(String field) {
+    }
+
+    private record EntRef(String field) {
+    }
+
+    /** A {@code Pair.of(MemoryModuleType, MemoryStatus)} condition pair. */
+    private record CondRef(String memory, String status) {
+    }
+
+    /** A set factory result carrying condition pairs and bare erase memories. */
+    private record SetVals(List<CondRef> conds, List<String> erase) {
     }
 
     private record PendingNew(String desc) {
@@ -583,6 +617,9 @@ final class MobClassScanner {
     private static final String PAIR = "com/mojang/datafixers/util/Pair";
     private static final String IMMUTABLE_LIST = "com/google/common/collect/ImmutableList";
     private static final String JAVA_UTIL_LIST = "java/util/List";
+    private static final String MEMORY_MODULE_TYPE = "net/minecraft/world/entity/ai/memory/MemoryModuleType";
+    private static final String MEMORY_STATUS = "net/minecraft/world/entity/ai/memory/MemoryStatus";
+    private static final String ENTITY_TYPES = "net/minecraft/world/entity/EntityTypes";
 
     /**
      * The brain of one entity type: its {@code Brain.provider} call in the class initializer
@@ -839,7 +876,7 @@ final class MobClassScanner {
                 continue;
             }
             if (insn instanceof LdcInsnNode ldc) {
-                stack.add(ldc.cst instanceof Integer i ? new IntVal(i) : OTHER);
+                stack.add(constant(ldc.cst));
                 continue;
             }
             if (insn instanceof IntInsnNode intInsn) {
@@ -867,7 +904,7 @@ final class MobClassScanner {
             }
             if (insn instanceof FieldInsnNode field) {
                 if (field.getOpcode() == GETSTATIC) {
-                    stack.add(field.owner.equals(ACTIVITY) ? new ActRef(field.name) : OTHER);
+                    stack.add(staticMarker(field));
                 }
                 else if (field.getOpcode() == Opcodes.PUTFIELD) {
                     pop(stack, 2);
@@ -894,8 +931,16 @@ final class MobClassScanner {
                 pop(stack, 1);
                 continue;
             }
-            // ACONST_NULL and the ICONST/LCONST/FCONST/DCONST family push constants.
-            if (op == Opcodes.ACONST_NULL || (op >= Opcodes.LCONST_0 && op <= Opcodes.DCONST_1)) {
+            if (op == Opcodes.ACONST_NULL) {
+                stack.add(OTHER);
+                continue;
+            }
+            Double constant = constantNumber(op);
+            if (constant != null) {
+                stack.add(new NumVal(constant));
+                continue;
+            }
+            if (op >= Opcodes.LCONST_0 && op <= Opcodes.DCONST_1) {
                 stack.add(OTHER);
                 continue;
             }
@@ -1089,6 +1134,9 @@ final class MobClassScanner {
 
         // ActivityData.create and the record constructor.
         if (owner.equals(ACTIVITY_DATA)) {
+            if (name.equals("createPriorityPairs")) {
+                return priorityPairs(callArgs);
+            }
             return activityCall(callArgs);
         }
 
@@ -1102,10 +1150,20 @@ final class MobClassScanner {
         // Collection factories flatten their item arguments into one list.
         if (isCollectionFactory(owner, name)) {
             List<Object> items = new ArrayList<>();
+            List<CondRef> conds = new ArrayList<>();
+            List<String> erase = new ArrayList<>();
             for (Object arg : callArgs) {
                 items.addAll(itemsOf(arg));
+                if (arg instanceof CondRef cond) {
+                    conds.add(cond);
+                }
+                else if (arg instanceof MemRef mem) {
+                    erase.add(mem.field());
+                }
             }
-            return new CallOut(new Vals(items), true);
+            return conds.isEmpty() && erase.isEmpty()
+                    ? new CallOut(new Vals(items), true)
+                    : new CallOut(new SetVals(conds, erase), true);
         }
 
         // Builder.add/addAll/build and List.add on tracked accumulators.
@@ -1160,9 +1218,10 @@ final class MobClassScanner {
         List<Object> carried = carriedItems(args);
         if (isBehaviorType(owner)) {
             if (!carried.isEmpty()) {
-                return new CallOut(new Vals(carried), true);
+                return new CallOut(new Vals(tagGroup(carried, wrapperGroup(owner, "<init>"))), true);
             }
-            return new CallOut(new Vals(List.of(new BrainBehavior(simpleName(owner), -1))), true);
+            return new CallOut(new Vals(List.of(
+                    new BrainBehavior(simpleName(owner), -1, behaviorParams(args), null))), true);
         }
         if (ACTIVITY_DATA.equals(owner)) {
             return activityCall(args);
@@ -1180,6 +1239,13 @@ final class MobClassScanner {
         // is the behavior.
         Object first = args.get(0);
         Object second = args.get(1);
+        // Pair.of(MemoryModuleType, MemoryStatus) builds an activity condition, not a behavior.
+        if ((first instanceof MemRef && second instanceof StatRef)
+                || (first instanceof StatRef && second instanceof MemRef)) {
+            MemRef mem = first instanceof MemRef m ? m : (MemRef) second;
+            StatRef stat = second instanceof StatRef s ? s : (StatRef) first;
+            return new CallOut(new CondRef(mem.field(), stat.field()), true);
+        }
         Object behaviorArg;
         Object weightArg;
         if (first instanceof IntVal && !(second instanceof IntVal)) {
@@ -1202,7 +1268,8 @@ final class MobClassScanner {
         List<Object> items = new ArrayList<>();
         for (Object item : itemsOf(behaviorArg)) {
             if (item instanceof BrainBehavior behavior) {
-                items.add(new BrainBehavior(behavior.kind(), priority));
+                items.add(new BrainBehavior(behavior.kind(), priority, behavior.params(),
+                        behavior.group()));
             }
         }
         return new CallOut(new Vals(items), true);
@@ -1212,9 +1279,21 @@ final class MobClassScanner {
         String name = "?";
         int priority = -1;
         List<BrainBehavior> behaviors = new ArrayList<>();
+        List<BrainCondition> conditions = new ArrayList<>();
+        List<String> erase = new ArrayList<>();
         for (Object arg : args) {
             if (arg instanceof ActRef act) {
                 name = act.name();
+            }
+            else if (arg instanceof SetVals set) {
+                for (CondRef cond : set.conds()) {
+                    conditions.add(new BrainCondition(cond.memory(), cond.status()));
+                }
+                erase.addAll(set.erase());
+            }
+            else if (arg instanceof MemRef mem) {
+                // create(Activity, int, List, MemoryModuleType): the bare memory is erased on stop.
+                erase.add(mem.field());
             }
             else if (arg instanceof IntVal i && priority < 0) {
                 priority = i.value();
@@ -1227,16 +1306,20 @@ final class MobClassScanner {
                 }
             }
         }
-        BrainActivity activity = new BrainActivity(name, priority, List.copyOf(behaviors));
+        BrainActivity activity = new BrainActivity(name, priority, List.copyOf(behaviors),
+                List.copyOf(conditions), List.copyOf(erase));
         // ActivityData.create(Activity, int, List<BehaviorControl>) applies the int as
         // the uniform pair weight of every behaviour in the list.
         if (priority >= 0) {
             List<BrainBehavior> weighted = new ArrayList<>(behaviors.size());
             for (BrainBehavior behavior : behaviors) {
                 weighted.add(behavior.priority() < 0
-                        ? new BrainBehavior(behavior.kind(), priority) : behavior);
+                        ? new BrainBehavior(behavior.kind(), priority, behavior.params(),
+                                behavior.group())
+                        : behavior);
             }
-            activity = new BrainActivity(name, priority, List.copyOf(weighted));
+            activity = new BrainActivity(name, priority, List.copyOf(weighted),
+                    List.copyOf(conditions), List.copyOf(erase));
         }
         if ("?".equals(name) && System.getenv("MOB_DEBUG") != null) {
             System.err.println("activityCall args=" + args.stream()
@@ -1266,7 +1349,7 @@ final class MobClassScanner {
         // RunOne's list argument, decorator constructors).
         List<Object> carried = carriedItems(args);
         if (!carried.isEmpty()) {
-            return new CallOut(new Vals(carried), true);
+            return new CallOut(new Vals(tagGroup(carried, wrapperGroup(owner, name))), true);
         }
         if (ctx.roots.contains(owner) || simpleName(owner).endsWith("Ai")) {
             List<Object> items = callMethod(owner, name, desc, ctx);
@@ -1277,7 +1360,8 @@ final class MobClassScanner {
         String kind = owner.startsWith(DECLARATIVE)
                 ? "BehaviorBuilder." + name
                 : simpleName(owner);
-        return new CallOut(new Vals(List.of(new BrainBehavior(kind, -1))), true);
+        return new CallOut(new Vals(List.of(
+                new BrainBehavior(kind, -1, behaviorParams(args), null))), true);
     }
 
     private static List<Object> carriedItems(List<Object> args) {
@@ -1286,6 +1370,106 @@ final class MobClassScanner {
             carried.addAll(itemsOf(arg));
         }
         return carried;
+    }
+
+    /** Best-effort behavior parameters: the first target type, memory module and speed constant. */
+    private static Map<String, Object> behaviorParams(List<Object> args) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        for (Object arg : args) {
+            if (arg instanceof EntRef ent && !params.containsKey("target")) {
+                params.put("target", ent.field());
+            }
+            else if (arg instanceof MemRef mem && !params.containsKey("memory")) {
+                params.put("memory", mem.field());
+            }
+            else if (arg instanceof NumVal num && !params.containsKey("speed")) {
+                params.put("speed", num.value());
+            }
+        }
+        return params;
+    }
+
+    /** The wrapper group carried behaviors are tagged with when they are flattened out. */
+    private static String wrapperGroup(String owner, String name) {
+        if (owner.endsWith("/RunOne") || name.equals("runOne")) {
+            return "run_one";
+        }
+        if (owner.endsWith("/GateBehavior")) {
+            return "gate";
+        }
+        if (name.equals("sequence")) {
+            return "sequence";
+        }
+        if (name.startsWith("triggerIf")) {
+            return "trigger_if";
+        }
+        return "wrapped";
+    }
+
+    private static List<Object> tagGroup(List<Object> items, String group) {
+        List<Object> tagged = new ArrayList<>(items.size());
+        for (Object item : items) {
+            tagged.add(item instanceof BrainBehavior behavior
+                    ? new BrainBehavior(behavior.kind(), behavior.priority(), behavior.params(), group)
+                    : item);
+        }
+        return tagged;
+    }
+
+    /** {@code ActivityData.createPriorityPairs(int, list)}: the int weights every behavior. */
+    private static CallOut priorityPairs(List<Object> args) {
+        int weight = args.isEmpty() || !(args.get(0) instanceof IntVal i) ? -1 : i.value();
+        List<Object> items = new ArrayList<>();
+        for (int a = 1; a < args.size(); a++) {
+            for (Object item : itemsOf(args.get(a))) {
+                if (item instanceof BrainBehavior behavior) {
+                    items.add(new BrainBehavior(behavior.kind(),
+                            weight < 0 ? behavior.priority() : weight, behavior.params(),
+                            behavior.group()));
+                }
+            }
+        }
+        return new CallOut(new Vals(items), true);
+    }
+
+    /** The stack marker a registry or schedule getstatic contributes to the simulation. */
+    private static Object staticMarker(FieldInsnNode field) {
+        return switch (field.owner) {
+            case ACTIVITY -> new ActRef(field.name);
+            case MEMORY_MODULE_TYPE -> new MemRef(field.name);
+            case MEMORY_STATUS -> new StatRef(field.name);
+            case ENTITY_TYPES -> new EntRef(field.name);
+            default -> OTHER;
+        };
+    }
+
+    /** Integer constants stay {@link IntVal} (pair weights); float/double become {@link NumVal}. */
+    private static Object constant(Object cst) {
+        if (cst instanceof Integer i) {
+            return new IntVal(i);
+        }
+        if (cst instanceof Float f) {
+            return new NumVal(f);
+        }
+        if (cst instanceof Double d) {
+            return new NumVal(d);
+        }
+        return OTHER;
+    }
+
+    /**
+     * The value a zero-operand constant push carries: the float family (fconst_0 through
+     * fconst_2) counts up from zero, the double family restarts; long constants and every
+     * other opcode answer null.
+     */
+    private static Double constantNumber(int op) {
+        if (op > Opcodes.LCONST_1 && op < Opcodes.DCONST_0) {
+            return (double) (op - Opcodes.FCONST_0);
+        }
+        if (op >= Opcodes.DCONST_0 && op <= Opcodes.DCONST_1) {
+            return (double) (op - Opcodes.DCONST_0);
+        }
+        return null;
     }
 
     /** The item list a stack marker carries: lists unwrap, scalars become singletons. */
@@ -1334,6 +1518,7 @@ final class MobClassScanner {
         // behavior began so its weight can be applied retroactively.
         List<BrainBehavior> pending = new ArrayList<>();
         int segmentStart = 0;
+        int lastCreate = -1;
         Integer pendingWeight = null;
         for (int i = 0; i < insns.size(); i++) {
             AbstractInsnNode insn = insns.get(i);
@@ -1342,7 +1527,8 @@ final class MobClassScanner {
             if (insn instanceof MethodInsnNode call) {
                 if (call.getOpcode() == Opcodes.INVOKESPECIAL && call.name.equals("<init>")) {
                     if (isBehaviorType(call.owner)) {
-                        pending.add(new BrainBehavior(simpleName(call.owner), -1));
+                        pending.add(new BrainBehavior(simpleName(call.owner), -1,
+                                naiveParams(insns, i), null));
                     }
                     continue;
                 }
@@ -1368,9 +1554,12 @@ final class MobClassScanner {
                     int[] header = naiveActivityHeader(insns, i);
                     items.add(new BrainActivity(header[0] >= 0
                                     ? ((FieldInsnNode) insns.get(header[0])).name : "?",
-                            header[1], List.copyOf(pending)));
+                            header[1], List.copyOf(pending),
+                            naiveConditions(insns, lastCreate + 1, i),
+                            naiveErase(insns, call, lastCreate + 1, i)));
                     pending.clear();
                     segmentStart = 0;
+                    lastCreate = i;
                 }
                 else if (returnInternal != null && isBehaviorType(returnInternal)) {
                     for (Object item : naiveBehaviorCall(call, ctx)) {
@@ -1457,6 +1646,98 @@ final class MobClassScanner {
             }
         }
         return new int[] {activityGetstatic, priority};
+    }
+
+    /**
+     * The condition pairs a naive scan sees between two {@code ActivityData.create} sites: a
+     * {@code MemoryModuleType} getstatic followed by a {@code MemoryStatus} getstatic and the
+     * {@code Pair.of} that joins them.
+     */
+    private static List<BrainCondition> naiveConditions(List<AbstractInsnNode> insns, int from,
+            int to) {
+        List<BrainCondition> conditions = new ArrayList<>();
+        for (int i = Math.max(0, from); i < to; i++) {
+            if (!(insns.get(i) instanceof FieldInsnNode field) || field.getOpcode() != GETSTATIC
+                    || !field.owner.equals(MEMORY_STATUS)) {
+                continue;
+            }
+            for (int j = i + 1; j < Math.min(to, i + 4); j++) {
+                if (insns.get(j) instanceof MethodInsnNode pair && pair.owner.equals(PAIR)
+                        && pair.name.equals("of")) {
+                    for (int k = i - 1; k >= Math.max(0, i - 6); k--) {
+                        if (insns.get(k) instanceof FieldInsnNode mem
+                                && mem.getOpcode() == GETSTATIC
+                                && mem.owner.equals(MEMORY_MODULE_TYPE)) {
+                            conditions.add(new BrainCondition(mem.name, field.name));
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        return conditions;
+    }
+
+    /**
+     * The erase memory of {@code create(Activity, int, List, MemoryModuleType)}: the getstatic
+     * pushed immediately before the call.
+     */
+    private static List<String> naiveErase(List<AbstractInsnNode> insns, MethodInsnNode call,
+            int from, int to) {
+        if (!call.desc.contains("L" + MEMORY_MODULE_TYPE + ";)")) {
+            return List.of();
+        }
+        for (int i = to - 1; i >= Math.max(0, to - 6); i--) {
+            if (insns.get(i) instanceof FieldInsnNode field && field.getOpcode() == GETSTATIC
+                    && field.owner.equals(MEMORY_MODULE_TYPE)) {
+                return List.of(field.name);
+            }
+        }
+        return List.of();
+    }
+
+    /**
+     * The parameters a branching method's behavior construction left behind: the registry
+     * getstatics and speed constants between the {@code new} and the {@code <init>}.
+     */
+    private static Map<String, Object> naiveParams(List<AbstractInsnNode> insns, int initIndex) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        for (int i = initIndex - 1; i >= 0 && i > initIndex - 24; i--) {
+            AbstractInsnNode insn = insns.get(i);
+            if (insn instanceof TypeInsnNode type && type.getOpcode() == Opcodes.NEW) {
+                break;
+            }
+            if (insn instanceof MethodInsnNode prev && prev.name.equals("<init>")) {
+                break;
+            }
+            if (insn instanceof FieldInsnNode field && field.getOpcode() == GETSTATIC) {
+                if (field.owner.equals(ENTITY_TYPES) && !params.containsKey("target")) {
+                    params.put("target", field.name);
+                }
+                else if (field.owner.equals(MEMORY_MODULE_TYPE) && !params.containsKey("memory")) {
+                    params.put("memory", field.name);
+                }
+            }
+            else if (!params.containsKey("speed")) {
+                Double value = null;
+                if (insn instanceof LdcInsnNode ldc) {
+                    if (ldc.cst instanceof Float f) {
+                        value = f.doubleValue();
+                    }
+                    else if (ldc.cst instanceof Double d) {
+                        value = d;
+                    }
+                }
+                else {
+                    value = constantNumber(insn.getOpcode());
+                }
+                if (value != null) {
+                    params.put("speed", value);
+                }
+            }
+        }
+        return params;
     }
 
 

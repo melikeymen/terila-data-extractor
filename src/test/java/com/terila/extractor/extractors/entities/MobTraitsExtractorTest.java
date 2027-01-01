@@ -43,6 +43,18 @@ class MobTraitsExtractorTest {
         return row;
     }
 
+    private static JsonObject activityOf(JsonObject row, String name) {
+        JsonArray activities = document.getAsJsonArray("activities");
+        int begin = row.get("activity_begin").getAsInt();
+        for (int i = 0; i < row.get("activity_count").getAsInt(); i++) {
+            JsonObject activity = activities.get(begin + i).getAsJsonObject();
+            if (activity.get("name").getAsString().equals(name)) {
+                return activity;
+            }
+        }
+        throw new AssertionError("no activity named " + name);
+    }
+
     @Test
     void coversTheLivingMobs() {
         assertTrue(rows.size() > 80, "expected the full mob table, got " + rows.size());
@@ -160,6 +172,86 @@ class MobTraitsExtractorTest {
                 "PANIC", "PRE_RAID", "RAID", "HIDE"}) {
             assertTrue(names.contains(expected), "villager is missing activity " + expected);
         }
+    }
+
+    /**
+     * The {@code ActivityData.create} overloads carry entry conditions
+     * ({@code Pair.of(MemoryModuleType, MemoryStatus)}) and erased memories; both resolve
+     * to registry ids on the activity rows.
+     */
+    @Test
+    void activityConditionsAndEraseResolveToRegistryIds() {
+        JsonObject work = activityOf(row("minecraft:villager"), "WORK");
+        JsonObject condition = work.getAsJsonArray("conditions").get(0).getAsJsonObject();
+        assertEquals("minecraft:job_site", condition.get("memory").getAsString());
+        assertEquals("value_present", condition.get("status").getAsString());
+
+        JsonObject meet = activityOf(row("minecraft:villager"), "MEET");
+        assertEquals("minecraft:meeting_point",
+                meet.getAsJsonArray("conditions").get(0).getAsJsonObject().get("memory")
+                        .getAsString());
+
+        // The happy ghast only panics while IS_PANICKING is set, and runs nothing at all.
+        JsonObject panic = activityOf(row("minecraft:happy_ghast"), "PANIC");
+        assertEquals(0, panic.get("behavior_count").getAsInt());
+        assertEquals("minecraft:is_panicking",
+                panic.getAsJsonArray("conditions").get(0).getAsJsonObject().get("memory")
+                        .getAsString());
+
+        // A fight activity erases its attack target when it stops.
+        JsonObject fight = activityOf(row("minecraft:piglin"), "FIGHT");
+        assertEquals(10, fight.get("priority").getAsInt());
+        assertTrue(fight.getAsJsonArray("erase").toString().contains("minecraft:attack_target"));
+
+        JsonObject dig = activityOf(row("minecraft:warden"), "DIG");
+        assertEquals(2, dig.getAsJsonArray("conditions").size());
+    }
+
+    /**
+     * Behaviors keep their flat kind/priority contract; parameters and wrapper groups are
+     * optional extras: a target entity type or memory module resolves to a registry id,
+     * speeds stay numeric, and RunOne/GateBehavior/sequence/triggerIf contents are tagged
+     * with the wrapper they were flattened out of.
+     */
+    @Test
+    void behaviorsCarryOptionalParamsAndGroups() {
+        JsonArray behaviors = document.getAsJsonArray("behaviors");
+        int withParams = 0;
+        int withGroup = 0;
+        boolean sawRunOne = false;
+        for (var element : behaviors) {
+            JsonObject behavior = element.getAsJsonObject();
+            // Anonymous behavior classes keep their short simple names ("1" for X$1); the
+            // named-kind guarantee lives in the villager test above.
+            assertTrue(behavior.has("kind") && behavior.has("priority"));
+            assertTrue(behavior.get("priority").getAsInt() >= -1);
+            if (behavior.has("params")) {
+                JsonObject params = behavior.getAsJsonObject("params");
+                withParams++;
+                if (params.has("target")) {
+                    assertTrue(params.get("target").getAsString().startsWith("minecraft:"),
+                            "target should be a registry id: " + params);
+                }
+                if (params.has("memory")) {
+                    assertTrue(params.get("memory").getAsString().startsWith("minecraft:"),
+                            "memory should be a registry id: " + params);
+                }
+                if (params.has("speed")) {
+                    assertTrue(params.get("speed").getAsDouble() >= 0.0);
+                }
+            }
+            if (behavior.has("group")) {
+                withGroup++;
+                String group = behavior.get("group").getAsString();
+                assertTrue(java.util.Set.of("run_one", "gate", "sequence", "trigger_if",
+                                "wrapped").contains(group),
+                        "unknown wrapper group: " + group);
+                sawRunOne |= group.equals("run_one");
+            }
+        }
+        assertTrue(withParams > 50, "expected behaviors with params, got " + withParams);
+        assertTrue(sawRunOne, "RunOne contents should be tagged run_one");
+        assertTrue(withGroup > 50, "expected wrapper groups, got " + withGroup);
     }
 
     @Test
