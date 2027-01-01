@@ -324,6 +324,11 @@ dependencies {
 
     api("com.google.code.gson:gson:2.11.0")
 
+    // Bytecode reading for the mob traits extractor: entity goals and food live in method
+    // bodies no runtime API exposes, so the entity class files are parsed directly.
+    implementation("org.ow2.asm:asm:9.10.1")
+    implementation("org.ow2.asm:asm-tree:9.10.1")
+
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.11.4")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.11.4")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.11.4")

@@ -20,6 +20,7 @@ import com.terila.extractor.extractors.entities.EntityAttributeExtractor;
 import com.terila.extractor.extractors.entities.EntityExtractor;
 import com.terila.extractor.extractors.entities.EntityMetadataExtractor;
 import com.terila.extractor.extractors.entities.EntityPoseExtractor;
+import com.terila.extractor.extractors.entities.MobTraitsExtractor;
 import com.terila.extractor.extractors.functions.FunctionExtractor;
 import com.terila.extractor.extractors.gameplay.GameRuleExtractor;
 import com.terila.extractor.extractors.gameplay.PotionExtractor;
@@ -124,6 +125,7 @@ public final class Extractors {
                 new EntityMetadataExtractor(),
                 new EntityPoseExtractor(),
                 new EntityAttributeExtractor(),
+                new MobTraitsExtractor(),
 
                 // Recipes.
                 new RecipeExtractor(),
