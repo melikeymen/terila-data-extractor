@@ -1,7 +1,7 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2026-12-27 16:36:26 UTC** · run time **11.4 s**
+> Last extraction: **2027-01-01 17:01:11 UTC** · run time **27.5 s**
 >
 > Target: **Minecraft 26.4.1** · protocol **779** · data pack **129.0** · world version **5141**
 
@@ -11,16 +11,16 @@
 
 | Measure | Value |
 | --- | ---: |
-| Successful extractors | 120 / 120 |
-| Reported entries | 59,265 |
-| Output files | 10,878 |
-| JSON documents | 10,713 |
+| Successful extractors | 121 / 121 |
+| Reported entries | 59,356 |
+| Output files | 10,879 |
+| JSON documents | 10,714 |
 | NBT payloads | 164 |
 | NBT registries | 159 |
 | Packet structures | 238 |
 | Packet fields | 596 |
-| Total output size | 247.6 MiB |
-| Schema validation | 3,252 / 3,252 |
+| Total output size | 247.8 MiB |
+| Schema validation | 3,253 / 3,253 |
 | Schema definitions | 50 |
 | Errors / warnings | 0 / 0 |
 
@@ -32,20 +32,20 @@
 
 | Folder | Files | Size | Contents |
 | --- | ---: | ---: | --- |
-| (root) | 3 | 39.8 KiB | Run summary, the error/warning log and the schema validation report. |
+| (root) | 3 | 40.2 KiB | Run summary, the error/warning log and the schema validation report. |
 | `advancements/` | 2 | 2.8 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
 | `assets/` | 7,460 | 6.2 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
 | `blocks/` | 1,318 | 44.0 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
 | `commands/` | 3 | 2.4 MiB | Live command tree JSON, the game's own command report and the framed NBT tree. |
 | `damage_types/` | 1 | 11.3 KiB | Damage type definitions. |
-| `enchantments/` | 2 | 69.7 KiB | Enchantment definitions and their effect components. |
-| `entities/` | 4 | 75.2 KiB | Entity catalog, attribute table, metadata types and pose list. |
-| `functions/` | 1 | 950 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
+| `enchantments/` | 2 | 69.6 KiB | Enchantment definitions and their effect components. |
+| `entities/` | 5 | 268.5 KiB | Entity catalog, attribute table, metadata types and pose list. |
+| `functions/` | 1 | 947 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
 | `gameplay/` | 2 | 36.3 KiB | Game rule and potion/effect catalogs. |
 | `item_modifiers/` | 1 | 2.8 KiB | Item modifier definitions; vanilla ships none, so an annotated empty document. |
 | `items/` | 6 | 5.1 MiB | Item catalog, component maps, food, tools and enchantability documents. |
 | `loot/` | 3 | 2.1 MiB | Loot tables, the per-block loot index and a counted id + NBT wire stream. |
-| `misc/` | 52 | 334.9 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
+| `misc/` | 52 | 334.7 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
 | `packets/` | 2 | 520.3 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
 | `predicates/` | 1 | 4.5 KiB | Predicate definitions. |
 | `protocol/` | 4 | 46.9 KiB | Version/protocol summary, feature flags, known packs and the JSON-RPC surface. |
@@ -56,7 +56,7 @@
 | `translations/` | 148 | 90.7 MiB | Language tables, the key inventory, the locale manifest and one document per locale. |
 | `trims/` | 2 | 7.7 KiB | Trim material and trim pattern definitions. |
 | `worldgen/` | 13 | 7.0 MiB | Biome, feature, structure, density function and other world generation documents. |
-| **Total** | **10,878** | **247.6 MiB** | **All output** |
+| **Total** | **10,879** | **247.8 MiB** | **All output** |
 
 ### Coverage details
 
@@ -319,7 +319,7 @@
 
 ## Extractor inventory
 
-**120** extractors. Each row is one extractor's reported entry count and primary output; a single extractor can also write group or side documents (for example `recipes`, `all_tags` and `client_assets`).
+**121** extractors. Each row is one extractor's reported entry count and primary output; a single extractor can also write group or side documents (for example `recipes`, `all_tags` and `client_assets`).
 
 | # | Extractor | Type | Primary output | Entries | Succeeded |
 | --- | --- | --- | --- | ---: | --- |
@@ -402,47 +402,48 @@
 | 77 | `loot_tables` | LOOT | `loot/minecraft.json` | 1,473 | true |
 | 78 | `menus` | MISC | `misc/menus.json` | 26 | true |
 | 79 | `mob_effects` | MISC | `misc/mob_effects.json` | 41 | true |
-| 80 | `multi_noise` | WORLDGEN | `worldgen/multi_noise.json` | 2 | true |
-| 81 | `noise_settings` | WORLDGEN | `worldgen/noise_settings.json` | 7 | true |
-| 82 | `packet_structures` | PACKETS | `packets/structures.json` | 238 | true |
-| 83 | `packets` | PACKETS | `packets/ids.json` | 264 | true |
-| 84 | `paintings` | MISC | `misc/paintings.json` | 51 | true |
-| 85 | `particles` | MISC | `misc/particles.json` | 128 | true |
-| 86 | `pig_variants` | MISC | `misc/pig_variants.json` | 3 | true |
-| 87 | `placed_features` | WORLDGEN | `worldgen/placed_features.json` | 299 | true |
-| 88 | `placement_modifiers` | MISC | `misc/placement_modifiers.json` | 18 | true |
-| 89 | `pos_rule_tests` | MISC | `misc/pos_rule_tests.json` | 3 | true |
-| 90 | `position_source_types` | MISC | `misc/position_source_types.json` | 2 | true |
-| 91 | `potions` | MISC | `gameplay/potions.json` | 48 | true |
-| 92 | `predicates` | PREDICATES | `predicates/minecraft.json` | 3 | true |
-| 93 | `processor_lists` | WORLDGEN | `worldgen/processor_lists.json` | 40 | true |
-| 94 | `protocol_summary` | PROTOCOL | `protocol/summary.json` | 298 | true |
-| 95 | `recipe_book_categories` | MISC | `misc/recipe_book_categories.json` | 13 | true |
-| 96 | `recipe_serializers` | MISC | `misc/recipe_serializers.json` | 22 | true |
-| 97 | `recipe_types` | MISC | `misc/recipe_types.json` | 8 | true |
-| 98 | `recipes` | RECIPES | `recipes/minecraft.json` | 2,107 | true |
-| 99 | `registry_report` | MISC | `registries/report.json` | 7,205 | true |
-| 100 | `rule_block_entity_modifier_types` | MISC | `misc/rule_block_entity_modifier_types.json` | 4 | true |
-| 101 | `rule_test_types` | MISC | `misc/rule_test_types.json` | 10 | true |
-| 102 | `slot_display_types` | MISC | `misc/slot_display_types.json` | 11 | true |
-| 103 | `sounds` | MISC | `misc/sounds.json` | 2,049 | true |
-| 104 | `stat_types` | MISC | `misc/stat_types.json` | 9 | true |
-| 105 | `structure_sets` | WORLDGEN | `worldgen/structure_sets.json` | 21 | true |
-| 106 | `structure_templates` | STRUCTURES | `structures/index.json` | 1,511 | true |
-| 107 | `structure_types` | MISC | `misc/structure_types.json` | 16 | true |
-| 108 | `structures` | WORLDGEN | `worldgen/structures.json` | 52 | true |
-| 109 | `sulfur_cube_archetypes` | SULFUR_CUBE_ARCHETYPES | `worldgen/sulfur_cube_archetypes.json` | 13 | true |
-| 110 | `template_pools` | WORLDGEN | `worldgen/template_pools.json` | 245 | true |
-| 111 | `test_environments` | MISC | `misc/test_environments.json` | 1 | true |
-| 112 | `test_instances` | MISC | `misc/test_instances.json` | 1 | true |
-| 113 | `timelines` | MISC | `misc/timelines.json` | 4 | true |
-| 114 | `translations` | TRANSLATIONS | `translations/en_us.json` | 8,805 | true |
-| 115 | `trim_materials` | TRIMS | `trims/materials.json` | 11 | true |
-| 116 | `trim_patterns` | TRIMS | `trims/patterns.json` | 18 | true |
-| 117 | `villager_trade_tags` | TAGS | `tags/villager_trades.json` | 73 | true |
-| 118 | `wolf_variants` | MISC | `misc/wolf_variants.json` | 9 | true |
-| 119 | `world_clocks` | MISC | `misc/world_clocks.json` | 2 | true |
-| 120 | `zombie_nautilus_variants` | MISC | `misc/zombie_nautilus_variants.json` | 2 | true |
+| 80 | `mob_traits` | ENTITIES | `entities/mob_traits.json` | 91 | true |
+| 81 | `multi_noise` | WORLDGEN | `worldgen/multi_noise.json` | 2 | true |
+| 82 | `noise_settings` | WORLDGEN | `worldgen/noise_settings.json` | 7 | true |
+| 83 | `packet_structures` | PACKETS | `packets/structures.json` | 238 | true |
+| 84 | `packets` | PACKETS | `packets/ids.json` | 264 | true |
+| 85 | `paintings` | MISC | `misc/paintings.json` | 51 | true |
+| 86 | `particles` | MISC | `misc/particles.json` | 128 | true |
+| 87 | `pig_variants` | MISC | `misc/pig_variants.json` | 3 | true |
+| 88 | `placed_features` | WORLDGEN | `worldgen/placed_features.json` | 299 | true |
+| 89 | `placement_modifiers` | MISC | `misc/placement_modifiers.json` | 18 | true |
+| 90 | `pos_rule_tests` | MISC | `misc/pos_rule_tests.json` | 3 | true |
+| 91 | `position_source_types` | MISC | `misc/position_source_types.json` | 2 | true |
+| 92 | `potions` | MISC | `gameplay/potions.json` | 48 | true |
+| 93 | `predicates` | PREDICATES | `predicates/minecraft.json` | 3 | true |
+| 94 | `processor_lists` | WORLDGEN | `worldgen/processor_lists.json` | 40 | true |
+| 95 | `protocol_summary` | PROTOCOL | `protocol/summary.json` | 298 | true |
+| 96 | `recipe_book_categories` | MISC | `misc/recipe_book_categories.json` | 13 | true |
+| 97 | `recipe_serializers` | MISC | `misc/recipe_serializers.json` | 22 | true |
+| 98 | `recipe_types` | MISC | `misc/recipe_types.json` | 8 | true |
+| 99 | `recipes` | RECIPES | `recipes/minecraft.json` | 2,107 | true |
+| 100 | `registry_report` | MISC | `registries/report.json` | 7,205 | true |
+| 101 | `rule_block_entity_modifier_types` | MISC | `misc/rule_block_entity_modifier_types.json` | 4 | true |
+| 102 | `rule_test_types` | MISC | `misc/rule_test_types.json` | 10 | true |
+| 103 | `slot_display_types` | MISC | `misc/slot_display_types.json` | 11 | true |
+| 104 | `sounds` | MISC | `misc/sounds.json` | 2,049 | true |
+| 105 | `stat_types` | MISC | `misc/stat_types.json` | 9 | true |
+| 106 | `structure_sets` | WORLDGEN | `worldgen/structure_sets.json` | 21 | true |
+| 107 | `structure_templates` | STRUCTURES | `structures/index.json` | 1,511 | true |
+| 108 | `structure_types` | MISC | `misc/structure_types.json` | 16 | true |
+| 109 | `structures` | WORLDGEN | `worldgen/structures.json` | 52 | true |
+| 110 | `sulfur_cube_archetypes` | SULFUR_CUBE_ARCHETYPES | `worldgen/sulfur_cube_archetypes.json` | 13 | true |
+| 111 | `template_pools` | WORLDGEN | `worldgen/template_pools.json` | 245 | true |
+| 112 | `test_environments` | MISC | `misc/test_environments.json` | 1 | true |
+| 113 | `test_instances` | MISC | `misc/test_instances.json` | 1 | true |
+| 114 | `timelines` | MISC | `misc/timelines.json` | 4 | true |
+| 115 | `translations` | TRANSLATIONS | `translations/en_us.json` | 8,805 | true |
+| 116 | `trim_materials` | TRIMS | `trims/materials.json` | 11 | true |
+| 117 | `trim_patterns` | TRIMS | `trims/patterns.json` | 18 | true |
+| 118 | `villager_trade_tags` | TAGS | `tags/villager_trades.json` | 73 | true |
+| 119 | `wolf_variants` | MISC | `misc/wolf_variants.json` | 9 | true |
+| 120 | `world_clocks` | MISC | `misc/world_clocks.json` | 2 | true |
+| 121 | `zombie_nautilus_variants` | MISC | `misc/zombie_nautilus_variants.json` | 2 | true |
 
 ## Registry inventory
 
@@ -705,7 +706,7 @@ Output location: `build/extractor_output`. The catalog is assembled from `_meta.
 ## Appendix: full file list
 
 <details>
-<summary><strong>Show all 10,878 files</strong></summary>
+<summary><strong>Show all 10,879 files</strong></summary>
 
 ```text
 _errors.json
@@ -9500,6 +9501,7 @@ enchantments/minecraft.json
 entities/attributes.json
 entities/metadata_types.json
 entities/minecraft.json
+entities/mob_traits.json
 entities/poses.json
 functions/minecraft.json
 gameplay/game_rules.json
