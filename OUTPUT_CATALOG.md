@@ -1,7 +1,7 @@
 # Terila Data Extractor — Output Catalog
 
 > Generated from the real extraction output under `build/extractor_output` by `./gradlew generateOutputCatalog`.
-> Last extraction: **2027-01-01 17:01:11 UTC** · run time **27.5 s**
+> Last extraction: **2027-01-01 17:03:31 UTC** · run time **9.8 s**
 >
 > Target: **Minecraft 26.4.1** · protocol **779** · data pack **129.0** · world version **5141**
 
@@ -32,20 +32,20 @@
 
 | Folder | Files | Size | Contents |
 | --- | ---: | ---: | --- |
-| (root) | 3 | 40.2 KiB | Run summary, the error/warning log and the schema validation report. |
+| (root) | 3 | 40.1 KiB | Run summary, the error/warning log and the schema validation report. |
 | `advancements/` | 2 | 2.8 MiB | Every advancement definition; JSON catalog plus a counted id + NBT wire stream. |
 | `assets/` | 7,460 | 6.2 MiB | Client jar resource pack mirror; JSON assets, index and the binary manifest. |
 | `blocks/` | 1,318 | 44.0 MiB | Block catalog, properties, materials, sounds, shapes, the state id table, one state document per block and the block entity mapping. |
 | `commands/` | 3 | 2.4 MiB | Live command tree JSON, the game's own command report and the framed NBT tree. |
 | `damage_types/` | 1 | 11.3 KiB | Damage type definitions. |
-| `enchantments/` | 2 | 69.6 KiB | Enchantment definitions and their effect components. |
-| `entities/` | 5 | 268.5 KiB | Entity catalog, attribute table, metadata types and pose list. |
-| `functions/` | 1 | 947 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
+| `enchantments/` | 2 | 69.7 KiB | Enchantment definitions and their effect components. |
+| `entities/` | 5 | 268.6 KiB | Entity catalog, attribute table, metadata types and pose list. |
+| `functions/` | 1 | 950 B | Vanilla function sources; 26.3 ships none, so an annotated empty document. |
 | `gameplay/` | 2 | 36.3 KiB | Game rule and potion/effect catalogs. |
 | `item_modifiers/` | 1 | 2.8 KiB | Item modifier definitions; vanilla ships none, so an annotated empty document. |
 | `items/` | 6 | 5.1 MiB | Item catalog, component maps, food, tools and enchantability documents. |
 | `loot/` | 3 | 2.1 MiB | Loot tables, the per-block loot index and a counted id + NBT wire stream. |
-| `misc/` | 52 | 334.7 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
+| `misc/` | 52 | 334.9 KiB | Remaining registry kinds, variants, dialogs, and the stat/command argument/position source vocabularies. |
 | `packets/` | 2 | 520.3 KiB | Packet id table per connection state and direction, plus the packet payload structures. |
 | `predicates/` | 1 | 4.5 KiB | Predicate definitions. |
 | `protocol/` | 4 | 46.9 KiB | Version/protocol summary, feature flags, known packs and the JSON-RPC surface. |
