@@ -7,12 +7,19 @@ import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.FrameNode;
 import org.objectweb.asm.tree.IntInsnNode;
 import org.objectweb.asm.tree.InvokeDynamicInsnNode;
+import org.objectweb.asm.tree.JumpInsnNode;
+import org.objectweb.asm.tree.LabelNode;
+import org.objectweb.asm.tree.LineNumberNode;
+import org.objectweb.asm.tree.LookupSwitchInsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.TableSwitchInsnNode;
 import org.objectweb.asm.tree.TypeInsnNode;
+import org.objectweb.asm.tree.VarInsnNode;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -524,6 +531,968 @@ final class MobClassScanner {
             }
         }
         return null;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Brain AI extraction
+    // ---------------------------------------------------------------------------------------------
+
+    /** One behavior inside a brain activity, reduced to its kind and pair weight. */
+    record BrainBehavior(String kind, int priority) {
+    }
+
+    /** One {@code ActivityData}: a schedule activity, its priority and its behaviors. */
+    record BrainActivity(String name, int priority, List<BrainBehavior> behaviors) {
+    }
+
+    /** Everything one entity type's {@code Brain.provider} registration contributes. */
+    record BrainInfo(List<BrainActivity> activities, List<String> memories,
+            List<String> sensors) {
+        static final BrainInfo EMPTY = new BrainInfo(List.of(), List.of(), List.of());
+    }
+
+    /** Transient stack markers the simulator uses; only the item lists survive. */
+    private record Vals(List<Object> items) {
+    }
+
+    private record ActRef(String name) {
+    }
+
+    private record IntVal(int value) {
+    }
+
+    private record PendingNew(String desc) {
+    }
+
+    /** An accumulating list/builder marker for the {@code ImmutableList.builder()} pattern. */
+    private static final class Acc {
+        final List<Object> items = new ArrayList<>();
+    }
+
+    /** Per-entity scan state: which classes may have their helpers inlined, plus memoisation. */
+    private static final class BrainCtx {
+        final Set<String> roots = new HashSet<>();
+        final Map<String, List<Object>> memo = new HashMap<>();
+        final Set<String> visiting = new HashSet<>();
+    }
+
+    private static final String BEHAVIOR_CONTROL = "net/minecraft/world/entity/ai/behavior/BehaviorControl";
+    private static final String ACTIVITY_DATA = "net/minecraft/world/entity/ai/ActivityData";
+    private static final String ACTIVITY = "net/minecraft/world/entity/schedule/Activity";
+    private static final String DECLARATIVE = "net/minecraft/world/entity/ai/behavior/declarative/";
+    private static final String PAIR = "com/mojang/datafixers/util/Pair";
+    private static final String IMMUTABLE_LIST = "com/google/common/collect/ImmutableList";
+    private static final String JAVA_UTIL_LIST = "java/util/List";
+
+    /**
+     * The brain of one entity type: its {@code Brain.provider} call in the class initializer
+     * names the memory and sensor types and carries the {@code ActivitySupplier} method
+     * reference whose activities are then scanned like the goal chains.
+     */
+    static BrainInfo brainOf(String entityInternal) {
+        ClassNode node = node(entityInternal);
+        if (node == null) {
+            return BrainInfo.EMPTY;
+        }
+        MethodNode clinit = null;
+        for (MethodNode method : node.methods) {
+            if (method.name.equals("<clinit>")) {
+                clinit = method;
+                break;
+            }
+        }
+        if (clinit == null) {
+            return BrainInfo.EMPTY;
+        }
+
+        int providerIndex = -1;
+        List<AbstractInsnNode> insns = new ArrayList<>();
+        clinit.instructions.forEach(insns::add);
+        for (int i = 0; i < insns.size(); i++) {
+            AbstractInsnNode insn = insns.get(i);
+            if (insn instanceof MethodInsnNode call
+                    && call.getOpcode() == Opcodes.INVOKESTATIC
+                    && call.owner.equals("net/minecraft/world/entity/ai/Brain")
+                    && call.name.equals("provider")) {
+                providerIndex = i;
+            }
+        }
+        if (providerIndex < 0) {
+            if (System.getenv("MOB_DEBUG") != null) {
+                System.err.println("brainOf " + entityInternal + ": no provider call");
+            }
+            return BrainInfo.EMPTY;
+        }
+
+        // The activity supplier is the invokedynamic feeding the provider call; its impl
+        // handle names the method that builds the activity list.
+        Handle supplier = null;
+        for (int i = providerIndex - 1; i >= 0 && i > providerIndex - 12; i--) {
+            AbstractInsnNode insn = insns.get(i);
+            if (insn instanceof InvokeDynamicInsnNode indy
+                    && indy.bsm.getOwner().equals("java/lang/invoke/LambdaMetafactory")) {
+                for (Object arg : indy.bsmArgs) {
+                    if (arg instanceof Handle handle) {
+                        supplier = handle;
+                        break;
+                    }
+                }
+                if (supplier != null) {
+                    break;
+                }
+            }
+        }
+
+        List<String> memories = new ArrayList<>();
+        List<String> sensors = new ArrayList<>();
+        collectBrainCollections(insns, providerIndex, memories, sensors);
+
+        List<BrainActivity> activities = new ArrayList<>();
+        if (supplier != null && !supplier.getName().equals("<init>")) {
+            BrainCtx ctx = new BrainCtx();
+            ctx.roots.add(entityInternal);
+            ctx.roots.add(supplier.getOwner());
+            List<Object> items = callMethod(supplier.getOwner(), supplier.getName(),
+                    supplier.getDesc(), ctx);
+            for (Object item : items) {
+                if (item instanceof BrainActivity activity) {
+                    activities.add(activity);
+                }
+            }
+        }
+        if (System.getenv("MOB_DEBUG") != null) {
+            System.err.println("brainOf " + entityInternal + ": provider@" + providerIndex
+                    + " supplier=" + (supplier == null ? "null" : supplier.getOwner() + "."
+                            + supplier.getName() + supplier.getDesc())
+                    + " mem=" + memories + " sen=" + sensors);
+        }
+        return new BrainInfo(List.copyOf(activities), List.copyOf(memories),
+                List.copyOf(sensors));
+    }
+
+    /**
+     * The two {@code List.of(...)} arguments in front of {@code Brain.provider`` carry the
+     * memory module types and sensor types; their {@code GETSTATIC} fields name them.
+     */
+    private static void collectBrainCollections(List<AbstractInsnNode> insns, int providerIndex,
+            List<String> memories, List<String> sensors) {
+        // Brain.provider(memories, sensors, supplier): the two List.of calls nearest the
+        // provider are the sensor list (closest) and the memory list (before it); the
+        // registry fields sit in the argument windows in front of each call.
+        int sensorOf = -1;
+        int memoryOf = -1;
+        for (int i = providerIndex - 1; i >= 0; i--) {
+            if (isListOf(insns.get(i))) {
+                if (sensorOf < 0) {
+                    sensorOf = i;
+                }
+                else {
+                    memoryOf = i;
+                    break;
+                }
+            }
+        }
+        if (memoryOf < 0) {
+            // Pattern not recognised; sweep the whole window for both registries.
+            for (int i = Math.max(0, providerIndex - 80); i < providerIndex; i++) {
+                collectRegistryField(insns.get(i), memories, sensors);
+            }
+            return;
+        }
+        int memoryFloor = Math.max(0, memoryOf - 80);
+        int memoryStart = memoryFloor;
+        for (int i = memoryOf - 1; i > memoryFloor; i--) {
+            AbstractInsnNode insn = insns.get(i);
+            if (isListOf(insn) || (insn instanceof FieldInsnNode put
+                    && put.getOpcode() == Opcodes.PUTSTATIC)) {
+                memoryStart = i + 1;
+                break;
+            }
+        }
+        for (int i = memoryStart; i < memoryOf; i++) {
+            AbstractInsnNode insn = insns.get(i);
+            if (insn instanceof FieldInsnNode field && field.getOpcode() == GETSTATIC
+                    && field.owner.equals("net/minecraft/world/entity/ai/memory/MemoryModuleType")
+                    && !memories.contains(field.name)) {
+                memories.add(field.name);
+            }
+        }
+        for (int i = memoryOf + 1; i < sensorOf; i++) {
+            AbstractInsnNode insn = insns.get(i);
+            if (insn instanceof FieldInsnNode field && field.getOpcode() == GETSTATIC
+                    && field.owner.equals("net/minecraft/world/entity/ai/sensing/SensorType")) {
+                if (!sensors.contains(field.name)) {
+                    sensors.add(field.name);
+                }
+            }
+        }
+    }
+
+    private static boolean isListOf(AbstractInsnNode insn) {
+        return insn instanceof MethodInsnNode call
+                && call.getOpcode() == Opcodes.INVOKEINTERFACE
+                && call.owner.equals("java/util/List") && call.name.equals("of");
+    }
+
+    private static void collectRegistryField(AbstractInsnNode insn, List<String> memories,
+            List<String> sensors) {
+        if (insn instanceof FieldInsnNode field && field.getOpcode() == GETSTATIC) {
+            if (field.owner.equals("net/minecraft/world/entity/ai/memory/MemoryModuleType")
+                    && !memories.contains(field.name)) {
+                memories.add(field.name);
+            }
+            else if (field.owner.equals("net/minecraft/world/entity/ai/sensing/SensorType")
+                    && !sensors.contains(field.name)) {
+                sensors.add(field.name);
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Brain method scanning
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * The flattened products of one method: {@link BrainActivity} entries for activity
+     * factories, {@link BrainBehavior} entries for behavior producers, in production order.
+     * Memoised per {@code owner.name+desc}; cycles answer empty.
+     */
+    private static List<Object> callMethod(String owner, String name, String desc, BrainCtx ctx) {
+        String key = owner + "." + name + desc;
+        List<Object> cached = ctx.memo.get(key);
+        if (cached != null) {
+            return cached;
+        }
+        if (!ctx.visiting.add(key)) {
+            return List.of();
+        }
+        ctx.roots.add(owner);
+        List<Object> result = List.of();
+        ClassNode ownerNode = node(owner);
+        if (ownerNode != null) {
+            MethodNode method = findMethodByDesc(ownerNode, name, desc);
+            if (method == null) {
+                method = findMethodAnyDesc(ownerNode, name);
+            }
+            if (method != null) {
+                List<Object> items = simulate(method, ctx);
+                result = items == null ? naiveItems(method, ctx) : items;
+            }
+        }
+        ctx.visiting.remove(key);
+        ctx.memo.put(key, result);
+        return result;
+    }
+
+    private static MethodNode findMethodByDesc(ClassNode owner, String name, String desc) {
+        for (MethodNode method : owner.methods) {
+            if (method.name.equals(name) && method.desc.equals(desc)) {
+                return method;
+            }
+        }
+        return null;
+    }
+
+    private static MethodNode findMethodAnyDesc(ClassNode owner, String name) {
+        for (MethodNode method : owner.methods) {
+            if (method.name.equals(name)) {
+                return method;
+            }
+        }
+        return null;
+    }
+
+    // ----- stack simulation -------------------------------------------------
+
+    /**
+     * Interprets a method's straight-line bytecode, tracking which stack slots carry
+     * behavior/activity items so {@code ActivityData.create} and {@code ImmutableList.of}
+     * can be resolved to real entries. Returns null when the method branches or uses an
+     * instruction the simulation does not model; the caller then falls back to
+     * {@link #naiveItems}.
+     */
+    private static List<Object> simulate(MethodNode method, BrainCtx ctx) {
+        List<Object> stack = new ArrayList<>();
+        Map<Integer, Object> locals = new HashMap<>();
+        List<Object> lost = new ArrayList<>();
+        Object returned = null;
+
+        List<AbstractInsnNode> insns = new ArrayList<>();
+        method.instructions.forEach(insns::add);
+        for (AbstractInsnNode insn : insns) {
+            int op = insn.getOpcode();
+            if (op < 0 || insn instanceof LabelNode || insn instanceof LineNumberNode
+                    || insn instanceof FrameNode) {
+                continue;
+            }
+            if (insn instanceof JumpInsnNode || insn instanceof TableSwitchInsnNode
+                    || insn instanceof LookupSwitchInsnNode) {
+                return null;
+            }
+            if (insn instanceof VarInsnNode var) {
+                if (isStore(op)) {
+                    locals.put(var.var, pop(stack));
+                }
+                else {
+                    stack.add(locals.getOrDefault(var.var, OTHER));
+                }
+                continue;
+            }
+            if (insn instanceof LdcInsnNode ldc) {
+                stack.add(ldc.cst instanceof Integer i ? new IntVal(i) : OTHER);
+                continue;
+            }
+            if (insn instanceof IntInsnNode intInsn) {
+                switch (intInsn.getOpcode()) {
+                    case Opcodes.BIPUSH, Opcodes.SIPUSH -> stack.add(new IntVal(intInsn.operand));
+                    case Opcodes.IINC -> { /* no stack effect */ }
+                    default -> {
+                        pop(stack, 1);
+                        stack.add(OTHER);
+                    }
+                }
+                continue;
+            }
+            if (insn instanceof TypeInsnNode type) {
+                if (type.getOpcode() == Opcodes.CHECKCAST) {
+                    continue;
+                }
+                if (type.getOpcode() == Opcodes.NEW) {
+                    stack.add(new PendingNew(type.desc));
+                    continue;
+                }
+                pop(stack, 1);
+                stack.add(OTHER);
+                continue;
+            }
+            if (insn instanceof FieldInsnNode field) {
+                if (field.getOpcode() == GETSTATIC) {
+                    stack.add(field.owner.equals(ACTIVITY) ? new ActRef(field.name) : OTHER);
+                }
+                else if (field.getOpcode() == Opcodes.PUTFIELD) {
+                    pop(stack, 2);
+                }
+                else {
+                    pop(stack, 1);
+                }
+                continue;
+            }
+            if (insn instanceof MethodInsnNode call) {
+                CallOut out = invoke(call.owner, call.name, call.desc, call.getOpcode(),
+                        stack, lost, ctx);
+                if (out.marker() != null) {
+                    stack.add(out.marker());
+                }
+                continue;
+            }
+            if (insn instanceof InvokeDynamicInsnNode indy) {
+                pop(stack, argCount(indy.desc));
+                stack.add(OTHER);
+                continue;
+            }
+            if (op == Opcodes.POP) {
+                pop(stack, 1);
+                continue;
+            }
+            // ACONST_NULL and the ICONST/LCONST/FCONST/DCONST family push constants.
+            if (op == Opcodes.ACONST_NULL || (op >= Opcodes.LCONST_0 && op <= Opcodes.DCONST_1)) {
+                stack.add(OTHER);
+                continue;
+            }
+            if (op >= Opcodes.ICONST_M1 && op <= Opcodes.ICONST_5) {
+                stack.add(new IntVal(op - Opcodes.ICONST_0));
+                continue;
+            }
+            if (op == Opcodes.POP2) {
+                pop(stack, 2);
+                continue;
+            }
+            if (op == Opcodes.DUP) {
+                stack.add(stack.isEmpty() ? OTHER : stack.get(stack.size() - 1));
+                continue;
+            }
+            if (op == Opcodes.DUP_X1) {
+                Object a = pop(stack);
+                Object b = pop(stack);
+                stack.add(a);
+                stack.add(b);
+                stack.add(a);
+                continue;
+            }
+            if (op == Opcodes.DUP_X2) {
+                Object a = pop(stack);
+                Object b = pop(stack);
+                Object c = pop(stack);
+                stack.add(a);
+                stack.add(c);
+                stack.add(b);
+                stack.add(a);
+                continue;
+            }
+            if (op == Opcodes.DUP2) {
+                Object a = pop(stack);
+                Object b = pop(stack);
+                stack.add(b);
+                stack.add(a);
+                stack.add(b);
+                stack.add(a);
+                continue;
+            }
+            if (op == Opcodes.SWAP) {
+                Object a = pop(stack);
+                Object b = pop(stack);
+                stack.add(a);
+                stack.add(b);
+                continue;
+            }
+            if (op == Opcodes.ATHROW) {
+                return null;
+            }
+            if (op == Opcodes.ARETURN || op == Opcodes.RETURN) {
+                returned = op == Opcodes.ARETURN ? pop(stack) : null;
+                break;
+            }
+            // Arithmetic, conversions, comparisons and array operations: value-neutral
+            // approximations are enough — only object identity matters here.
+            if (op >= Opcodes.IADD && op <= Opcodes.DREM) {
+                pop(stack, 2);
+                stack.add(OTHER);
+            }
+            else if (op >= Opcodes.INEG && op <= Opcodes.DNEG) {
+                pop(stack, 1);
+                stack.add(OTHER);
+            }
+            else if (op >= Opcodes.ISHL && op <= Opcodes.LXOR) {
+                pop(stack, 2);
+                stack.add(OTHER);
+            }
+            else if (op >= Opcodes.I2L && op <= Opcodes.I2S) {
+                pop(stack, 1);
+                stack.add(OTHER);
+            }
+            else if (op >= Opcodes.LCMP && op <= Opcodes.DCMPG) {
+                pop(stack, 2);
+                stack.add(OTHER);
+            }
+            else if (op >= Opcodes.IALOAD && op <= Opcodes.SALOAD) {
+                pop(stack, 2);
+                stack.add(OTHER);
+            }
+            else if (op >= Opcodes.IASTORE && op <= Opcodes.SASTORE) {
+                pop(stack, 3);
+            }
+            else if (op == Opcodes.ARRAYLENGTH) {
+                pop(stack, 1);
+                stack.add(OTHER);
+            }
+            else if (op == Opcodes.MONITORENTER || op == Opcodes.MONITOREXIT) {
+                pop(stack, 1);
+            }
+            // Anything else (IINC arrives as IntInsnNode) leaves the stack alone.
+        }
+
+        List<Object> items = itemsOf(returned);
+        if (items.isEmpty()) {
+            items = lost;
+        }
+        return items;
+    }
+
+    private static final Object OTHER = new Object();
+
+    private static boolean isStore(int op) {
+        // ISTORE(54) through ASTORE_3(78); the _n forms share the range.
+        return op >= Opcodes.ISTORE && op <= 78;
+    }
+
+    private static Object pop(List<Object> stack) {
+        return stack.isEmpty() ? OTHER : stack.remove(stack.size() - 1);
+    }
+
+    private static void pop(List<Object> stack, int count) {
+        for (int i = 0; i < count; i++) {
+            pop(stack);
+        }
+    }
+
+    private static int argCount(String desc) {
+        return Type.getArgumentTypes(desc).length;
+    }
+
+    private record CallOut(Object marker, boolean accounted) {
+    }
+
+    /**
+     * Resolves one method call's stack effect and result marker; argument item lists the
+     * call consumed without propagating them are rescued into {@code lost}.
+     */
+    private static CallOut invoke(String owner, String name, String desc, int opcode,
+            List<Object> stack, List<Object> lost, BrainCtx ctx) {
+        int args = argCount(desc);
+        boolean hasReceiver = opcode != Opcodes.INVOKESTATIC;
+        int total = args + (hasReceiver ? 1 : 0);
+        List<Object> popped = new ArrayList<>(total);
+        for (int i = 0; i < total; i++) {
+            popped.add(0, pop(stack));
+        }
+        Object receiver = hasReceiver ? popped.get(0) : null;
+        List<Object> callArgs = hasReceiver
+                ? new ArrayList<>(popped.subList(1, popped.size())) : popped;
+
+        CallOut out;
+        if (opcode == Opcodes.INVOKESPECIAL && name.equals("<init>")) {
+            out = initResult(owner, callArgs, receiver, stack);
+        }
+        else {
+            out = dispatch(owner, name, desc, opcode, callArgs, receiver, ctx);
+        }
+        if (!out.accounted()) {
+            for (Object arg : callArgs) {
+                lost.addAll(itemsOf(arg));
+            }
+        }
+        return out;
+    }
+
+    /**
+     * {@code <init>} consumes the uninitialised reference and its arguments and leaves the
+     * constructed object behind: the {@code dup} javac emits before the call leaves a second
+     * pending reference underneath, which the result replaces.
+     */
+    private static CallOut initResult(String owner, List<Object> args, Object receiver,
+            List<Object> stack) {
+        String ownerDesc = receiver instanceof PendingNew pending ? pending.desc() : owner;
+        if (receiver instanceof PendingNew
+                && !stack.isEmpty()
+                && stack.get(stack.size() - 1) instanceof PendingNew below
+                && below.desc().equals(ownerDesc)) {
+            pop(stack);
+        }
+        return initCall(ownerDesc, args);
+    }
+
+    private static CallOut dispatch(String owner, String name, String desc, int opcode,
+            List<Object> callArgs, Object receiver, BrainCtx ctx) {
+        String returnInternal = returnInternal(desc);
+        boolean returnsVoid = "V".equals(Type.getReturnType(desc).getDescriptor());
+
+        // Boxing keeps the tracked value so Integer.valueOf(7) still reads as an int.
+        if (owner.startsWith("java/lang/") && name.equals("valueOf")) {
+            Object arg = callArgs.isEmpty() ? OTHER : callArgs.get(0);
+            return new CallOut(arg == OTHER ? OTHER : arg, true);
+        }
+
+        // Pair.of(behavior, weight): the weight is the second argument.
+        if (owner.equals("com/mojang/datafixers/util/Pair") && name.equals("of")) {
+            return pairCall(callArgs);
+        }
+
+        // ActivityData.create and the record constructor.
+        if (owner.equals(ACTIVITY_DATA)) {
+            return activityCall(callArgs);
+        }
+
+        // ImmutableList.builder() and Lists.newArrayList* produce accumulators.
+        if ((owner.equals("com/google/common/collect/ImmutableList") && name.equals("builder"))
+                || (owner.equals("com/google/common/collect/Lists")
+                        && name.startsWith("newArrayList"))) {
+            return new CallOut(new Acc(), true);
+        }
+
+        // Collection factories flatten their item arguments into one list.
+        if (isCollectionFactory(owner, name)) {
+            List<Object> items = new ArrayList<>();
+            for (Object arg : callArgs) {
+                items.addAll(itemsOf(arg));
+            }
+            return new CallOut(new Vals(items), true);
+        }
+
+        // Builder.add/addAll/build and List.add on tracked accumulators.
+        if (name.equals("add") || name.equals("addAll") || name.equals("build")) {
+            CallOut acc = accumulatorCall(name, receiver, callArgs);
+            if (acc != null) {
+                return acc;
+            }
+        }
+        if (name.equals("unmodifiableList") || name.equals("unmodifiableSet")) {
+            Object arg = callArgs.isEmpty() ? OTHER : callArgs.get(0);
+            return new CallOut(arg, true);
+        }
+
+        if (returnsVoid) {
+            return new CallOut(null, false);
+        }
+
+        if (returnInternal != null && isBehaviorType(returnInternal)) {
+            return behaviorCall(owner, name, desc, callArgs, ctx);
+        }
+        if (ACTIVITY_DATA.equals(returnInternal)) {
+            List<Object> items = callMethod(owner, name, desc, ctx);
+            return new CallOut(new Vals(items), true);
+        }
+        if ((PAIR.equals(returnInternal) || JAVA_UTIL_LIST.equals(returnInternal)
+                || IMMUTABLE_LIST.equals(returnInternal))
+                && scannableBrainClass(owner, ctx)) {
+            List<Object> items = callMethod(owner, name, desc, ctx);
+            return new CallOut(new Vals(items), true);
+        }
+        return new CallOut(OTHER, false);
+    }
+
+    /**
+     * Whether a helper method's body is worth simulating: classes already on the scan
+     * path, the {@code *Ai} helpers, and the {@code world.entity.ai} package tree where
+     * shared behavior packages such as {@code VillagerGoalPackages} live.
+     */
+    private static boolean scannableBrainClass(String owner, BrainCtx ctx) {
+        return ctx.roots.contains(owner)
+                || simpleName(owner).endsWith("Ai")
+                || owner.startsWith("net/minecraft/world/entity/ai/");
+    }
+
+    /** {@code new X(...)}: a behavior class contributes its simple name unless an argument
+     * already carries items (decorator wrappers propagate the wrapped behavior). */
+    private static CallOut initCall(String owner, List<Object> args) {
+        if (owner.equals("java/util/ArrayList")) {
+            return new CallOut(new Acc(), true);
+        }
+        List<Object> carried = carriedItems(args);
+        if (isBehaviorType(owner)) {
+            if (!carried.isEmpty()) {
+                return new CallOut(new Vals(carried), true);
+            }
+            return new CallOut(new Vals(List.of(new BrainBehavior(simpleName(owner), -1))), true);
+        }
+        if (ACTIVITY_DATA.equals(owner)) {
+            return activityCall(args);
+        }
+        return new CallOut(OTHER, carried.isEmpty());
+    }
+
+    private static CallOut pairCall(List<Object> args) {
+        if (args.size() < 2) {
+            return new CallOut(OTHER, false);
+        }
+        // Vanilla writes the pair both ways: Pair.of(weight, behavior) in the shared
+        // packages and Pair.of(behavior, weight) in the per-mob Ai helpers. The weight
+        // is the IntVal side; when neither side is a constant the side carrying items
+        // is the behavior.
+        Object first = args.get(0);
+        Object second = args.get(1);
+        Object behaviorArg;
+        Object weightArg;
+        if (first instanceof IntVal && !(second instanceof IntVal)) {
+            weightArg = first;
+            behaviorArg = second;
+        }
+        else if (second instanceof IntVal && !(first instanceof IntVal)) {
+            behaviorArg = first;
+            weightArg = second;
+        }
+        else if (!itemsOf(second).isEmpty() && itemsOf(first).isEmpty()) {
+            weightArg = first;
+            behaviorArg = second;
+        }
+        else {
+            behaviorArg = first;
+            weightArg = second;
+        }
+        int priority = weightArg instanceof IntVal i ? i.value() : -1;
+        List<Object> items = new ArrayList<>();
+        for (Object item : itemsOf(behaviorArg)) {
+            if (item instanceof BrainBehavior behavior) {
+                items.add(new BrainBehavior(behavior.kind(), priority));
+            }
+        }
+        return new CallOut(new Vals(items), true);
+    }
+
+    private static CallOut activityCall(List<Object> args) {
+        String name = "?";
+        int priority = -1;
+        List<BrainBehavior> behaviors = new ArrayList<>();
+        for (Object arg : args) {
+            if (arg instanceof ActRef act) {
+                name = act.name();
+            }
+            else if (arg instanceof IntVal i && priority < 0) {
+                priority = i.value();
+            }
+            else {
+                for (Object item : itemsOf(arg)) {
+                    if (item instanceof BrainBehavior behavior) {
+                        behaviors.add(behavior);
+                    }
+                }
+            }
+        }
+        BrainActivity activity = new BrainActivity(name, priority, List.copyOf(behaviors));
+        // ActivityData.create(Activity, int, List<BehaviorControl>) applies the int as
+        // the uniform pair weight of every behaviour in the list.
+        if (priority >= 0) {
+            List<BrainBehavior> weighted = new ArrayList<>(behaviors.size());
+            for (BrainBehavior behavior : behaviors) {
+                weighted.add(behavior.priority() < 0
+                        ? new BrainBehavior(behavior.kind(), priority) : behavior);
+            }
+            activity = new BrainActivity(name, priority, List.copyOf(weighted));
+        }
+        if ("?".equals(name) && System.getenv("MOB_DEBUG") != null) {
+            System.err.println("activityCall args=" + args.stream()
+                    .map(a -> a == null ? "null" : a.getClass().getSimpleName()).toList()
+                    + " behaviors=" + behaviors.size());
+        }
+        return new CallOut(activity, true);
+    }
+
+    private static CallOut accumulatorCall(String name, Object receiver,
+            List<Object> args) {
+        if (!(receiver instanceof Acc acc)) {
+            return null;
+        }
+        if (name.equals("build")) {
+            return new CallOut(new Vals(List.copyOf(acc.items)), true);
+        }
+        for (Object arg : args) {
+            acc.items.addAll(itemsOf(arg));
+        }
+        return new CallOut(acc, true);
+    }
+
+    private static CallOut behaviorCall(String owner, String name, String desc,
+            List<Object> args, BrainCtx ctx) {
+        // Transparent wrappers propagate the behavior they wrap (triggerIf, sequence,
+        // RunOne's list argument, decorator constructors).
+        List<Object> carried = carriedItems(args);
+        if (!carried.isEmpty()) {
+            return new CallOut(new Vals(carried), true);
+        }
+        if (ctx.roots.contains(owner) || simpleName(owner).endsWith("Ai")) {
+            List<Object> items = callMethod(owner, name, desc, ctx);
+            if (!items.isEmpty()) {
+                return new CallOut(new Vals(items), true);
+            }
+        }
+        String kind = owner.startsWith(DECLARATIVE)
+                ? "BehaviorBuilder." + name
+                : simpleName(owner);
+        return new CallOut(new Vals(List.of(new BrainBehavior(kind, -1))), true);
+    }
+
+    private static List<Object> carriedItems(List<Object> args) {
+        List<Object> carried = new ArrayList<>();
+        for (Object arg : args) {
+            carried.addAll(itemsOf(arg));
+        }
+        return carried;
+    }
+
+    /** The item list a stack marker carries: lists unwrap, scalars become singletons. */
+    private static List<Object> itemsOf(Object marker) {
+        if (marker instanceof Vals vals) {
+            return vals.items();
+        }
+        if (marker instanceof Acc acc) {
+            return List.copyOf(acc.items);
+        }
+        if (marker instanceof BrainActivity || marker instanceof BrainBehavior) {
+            return List.of(marker);
+        }
+        return List.of();
+    }
+
+    private static boolean isCollectionFactory(String owner, String name) {
+        return (owner.equals("java/util/List") || owner.equals("java/util/Set")
+                || owner.equals("com/google/common/collect/ImmutableList")
+                || owner.equals("com/google/common/collect/ImmutableSet")
+                || owner.equals("java/util/Arrays") || owner.equals("java/util/Collections"))
+                && (name.equals("of") || name.equals("copyOf") || name.equals("asList")
+                        || name.equals("singleton") || name.equals("singletonList")
+                        || name.equals("emptyList") || name.equals("emptySet"));
+    }
+
+    private static String returnInternal(String desc) {
+        Type type = Type.getReturnType(desc);
+        return type.getSort() == Type.OBJECT ? type.getInternalName() : null;
+    }
+
+    // ----- fallback ---------------------------------------------------------
+
+    /**
+     * Producer-order scan used when the method branches: every behavior-looking
+     * construction contributes its kind, helper calls in AI classes recurse, and
+     * {@code ActivityData.create} sites become activities with the behaviours seen
+     * before them.
+     */
+    private static List<Object> naiveItems(MethodNode method, BrainCtx ctx) {
+        List<Object> items = new ArrayList<>();
+        List<AbstractInsnNode> insns = new ArrayList<>();
+        method.instructions.forEach(insns::add);
+        // Behaviors accumulate into `pending` and are claimed by the next
+        // ActivityData.create; `segmentStart` marks where the current Pair.of's
+        // behavior began so its weight can be applied retroactively.
+        List<BrainBehavior> pending = new ArrayList<>();
+        int segmentStart = 0;
+        Integer pendingWeight = null;
+        for (int i = 0; i < insns.size(); i++) {
+            AbstractInsnNode insn = insns.get(i);
+            // Behaviour classes are counted at their <init>: the NEW and the
+            // constructor always pair up, and <init> also covers factories.
+            if (insn instanceof MethodInsnNode call) {
+                if (call.getOpcode() == Opcodes.INVOKESPECIAL && call.name.equals("<init>")) {
+                    if (isBehaviorType(call.owner)) {
+                        pending.add(new BrainBehavior(simpleName(call.owner), -1));
+                    }
+                    continue;
+                }
+                if (call.owner.startsWith("java/lang/") && call.name.equals("valueOf")) {
+                    pendingWeight = precedingInt(insns, i);
+                    continue;
+                }
+                if (call.owner.equals(PAIR) && call.name.equals("of")) {
+                    if (pendingWeight != null) {
+                        for (int j = segmentStart; j < pending.size(); j++) {
+                            BrainBehavior behavior = pending.get(j);
+                            if (behavior.priority() < 0) {
+                                pending.set(j, new BrainBehavior(behavior.kind(), pendingWeight));
+                            }
+                        }
+                        pendingWeight = null;
+                    }
+                    segmentStart = pending.size();
+                    continue;
+                }
+                String returnInternal = returnInternal(call.desc);
+                if (returnInternal != null && ACTIVITY_DATA.equals(returnInternal)) {
+                    int[] header = naiveActivityHeader(insns, i);
+                    items.add(new BrainActivity(header[0] >= 0
+                                    ? ((FieldInsnNode) insns.get(header[0])).name : "?",
+                            header[1], List.copyOf(pending)));
+                    pending.clear();
+                    segmentStart = 0;
+                }
+                else if (returnInternal != null && isBehaviorType(returnInternal)) {
+                    for (Object item : naiveBehaviorCall(call, ctx)) {
+                        if (item instanceof BrainBehavior behavior) {
+                            pending.add(behavior);
+                        }
+                    }
+                }
+                else if ((PAIR.equals(returnInternal)
+                        || "java/util/List".equals(returnInternal)
+                        || "com/google/common/collect/ImmutableList".equals(returnInternal))
+                        && scannableBrainClass(call.owner, ctx)) {
+                    for (Object item : naiveCallItems(call, ctx)) {
+                        if (item instanceof BrainActivity activity) {
+                            items.add(activity);
+                        }
+                        else if (item instanceof BrainBehavior behavior) {
+                            pending.add(behavior);
+                        }
+                    }
+                }
+            }
+        }
+        items.addAll(pending);
+        return items;
+    }
+
+    /** The int constant feeding a boxing call, found a few instructions back. */
+    private static Integer precedingInt(List<AbstractInsnNode> insns, int callIndex) {
+        for (int i = callIndex - 1; i >= 0 && i > callIndex - 6; i--) {
+            Integer value = intConstant(insns.get(i));
+            if (value != null) {
+                return value;
+            }
+        }
+        return null;
+    }
+
+    private static List<Object> naiveCallItems(MethodInsnNode call, BrainCtx ctx) {
+        // Helpers get the full simulator first; only genuinely branching bodies
+        // fall back to the producer-order scan inside callMethod.
+        return callMethod(call.owner, call.name, call.desc, ctx);
+    }
+
+    private static List<Object> naiveBehaviorCall(MethodInsnNode call, BrainCtx ctx) {
+        if (call.owner.startsWith(DECLARATIVE)) {
+            return List.of(new BrainBehavior("BehaviorBuilder." + call.name, -1));
+        }
+        if (ctx.roots.contains(call.owner)) {
+            List<Object> items = naiveCallItems(call, ctx);
+            if (!items.isEmpty()) {
+                return items;
+            }
+        }
+        return List.of(new BrainBehavior(simpleName(call.owner), -1));
+    }
+
+    /**
+     * Locates the {@code Activity.X} getstatic feeding an {@code ActivityData.create} call
+     * and reads the priority int between them; returns {@code {getstaticIndex, priority}}.
+     */
+    private static int[] naiveActivityHeader(List<AbstractInsnNode> insns, int createIndex) {
+        int activityGetstatic = -1;
+        for (int i = createIndex - 1; i >= 0; i--) {
+            AbstractInsnNode insn = insns.get(i);
+            if (insn instanceof FieldInsnNode field && field.getOpcode() == GETSTATIC
+                    && field.owner.equals(ACTIVITY)) {
+                activityGetstatic = i;
+                break;
+            }
+        }
+        if (activityGetstatic < 0) {
+            return new int[] {-1, -1};
+        }
+        MethodInsnNode create = (MethodInsnNode) insns.get(createIndex);
+        int priority = -1;
+        if (create.desc.startsWith("(L" + ACTIVITY + ";I")) {
+            for (int i = activityGetstatic + 1; i < createIndex; i++) {
+                Integer value = intConstant(insns.get(i));
+                if (value != null) {
+                    priority = value;
+                    break;
+                }
+            }
+        }
+        return new int[] {activityGetstatic, priority};
+    }
+
+
+    // ----- type helpers -----------------------------------------------------
+
+    private static final Map<String, Boolean> BEHAVIOR_TYPES = new HashMap<>();
+
+    /** Whether the named class is (or implements) {@code BehaviorControl}. */
+    private static boolean isBehaviorType(String internalName) {
+        if (internalName == null || internalName.startsWith("[")) {
+            return false;
+        }
+        Boolean cached = BEHAVIOR_TYPES.get(internalName);
+        if (cached != null) {
+            return cached;
+        }
+        boolean result = typeImplements(internalName, BEHAVIOR_CONTROL, new HashSet<>());
+        BEHAVIOR_TYPES.put(internalName, result);
+        return result;
+    }
+
+    private static boolean typeImplements(String internalName, String target,
+            Set<String> seen) {
+        if (internalName.equals(target) || !seen.add(internalName)) {
+            return internalName.equals(target);
+        }
+        ClassNode node = node(internalName);
+        if (node == null) {
+            return false;
+        }
+        for (String iface : node.interfaces) {
+            if (typeImplements(iface, target, seen)) {
+                return true;
+            }
+        }
+        return node.superName != null && typeImplements(node.superName, target, seen);
     }
 
     /** Field name of {@code SpawnPlacementTypes} to the name the server understands. */

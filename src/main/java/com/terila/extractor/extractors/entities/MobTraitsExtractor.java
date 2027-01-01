@@ -85,7 +85,13 @@ public final class MobTraitsExtractor extends AbstractExtractor {
         JsonArray data = new JsonArray();
         JsonArray goals = new JsonArray();
         JsonArray food = new JsonArray();
+        JsonArray activities = new JsonArray();
+        JsonArray behaviors = new JsonArray();
+        JsonArray memories = new JsonArray();
+        JsonArray sensors = new JsonArray();
         Map<String, List<String>> foodCache = new HashMap<>();
+        Map<String, String> memoryIds = new HashMap<>();
+        Map<String, String> sensorIds = new HashMap<>();
 
         for (EntityData entity : EntityExtractor.catalog(context)) {
             // Misc types are objects, not mobs; the villager is the one exception that still
@@ -104,6 +110,7 @@ public final class MobTraitsExtractor extends AbstractExtractor {
             Map<String, Double> attributes = attributesOf(type);
             MobClassScanner.EntityScan scan = scanOf(entity.id(), classByEntity);
             List<String> items = foodOf(scan.foods(), foodCache);
+            MobClassScanner.BrainInfo brain = brainOf(entity.id(), classByEntity);
 
             MobClassScanner.SpawnRule rule = spawnRules.get(entity.id());
             String placement = rule == null ? "NoRestrictions"
@@ -122,6 +129,12 @@ public final class MobTraitsExtractor extends AbstractExtractor {
             row.addProperty("goal_count", scan.goals().size());
             row.addProperty("food_begin", food.size());
             row.addProperty("food_count", items.size());
+            row.addProperty("activity_begin", activities.size());
+            row.addProperty("activity_count", brain.activities().size());
+            row.addProperty("memory_begin", memories.size());
+            row.addProperty("memory_count", brain.memories().size());
+            row.addProperty("sensor_begin", sensors.size());
+            row.addProperty("sensor_count", brain.sensors().size());
             data.add(row);
 
             for (MobClassScanner.RawGoal goal : scan.goals()) {
@@ -135,6 +148,26 @@ public final class MobTraitsExtractor extends AbstractExtractor {
             for (String item : items) {
                 food.add(item);
             }
+            for (MobClassScanner.BrainActivity activity : brain.activities()) {
+                JsonObject entry = new JsonObject();
+                entry.addProperty("name", activity.name());
+                entry.addProperty("priority", activity.priority());
+                entry.addProperty("behavior_begin", behaviors.size());
+                entry.addProperty("behavior_count", activity.behaviors().size());
+                activities.add(entry);
+                for (MobClassScanner.BrainBehavior behavior : activity.behaviors()) {
+                    JsonObject behaviorEntry = new JsonObject();
+                    behaviorEntry.addProperty("kind", behavior.kind());
+                    behaviorEntry.addProperty("priority", behavior.priority());
+                    behaviors.add(behaviorEntry);
+                }
+            }
+            for (String memory : brain.memories()) {
+                memories.add(memoryId(memory, memoryIds));
+            }
+            for (String sensor : brain.sensors()) {
+                sensors.add(sensorId(sensor, sensorIds));
+            }
         }
 
         JsonObject root = new JsonObject();
@@ -142,6 +175,10 @@ public final class MobTraitsExtractor extends AbstractExtractor {
         root.add("data", data);
         root.add("goals", goals);
         root.add("food", food);
+        root.add("activities", activities);
+        root.add("behaviors", behaviors);
+        root.add("memories", memories);
+        root.add("sensors", sensors);
         write(context, root);
         return data.size();
     }
@@ -180,6 +217,44 @@ public final class MobTraitsExtractor extends AbstractExtractor {
             return new MobClassScanner.EntityScan(List.of(), List.of());
         }
         return MobClassScanner.scanType(internal);
+    }
+
+    private static MobClassScanner.BrainInfo brainOf(String entityId,
+            Map<String, String> classByEntity) {
+        String internal = classByEntity.get(entityId);
+        if (internal == null) {
+            return MobClassScanner.BrainInfo.EMPTY;
+        }
+        return MobClassScanner.brainOf(internal);
+    }
+
+    /** {@code MemoryModuleType.UNIVERSAL_ANGER} -> {@code "minecraft:universal_anger"}. */
+    private static String memoryId(String field, Map<String, String> cache) {
+        return registryId(cache, field,
+                net.minecraft.world.entity.ai.memory.MemoryModuleType.class,
+                BuiltInRegistries.MEMORY_MODULE_TYPE);
+    }
+
+    /** {@code SensorType.NEAREST_LIVING_ENTITIES} -> its registry id. */
+    private static String sensorId(String field, Map<String, String> cache) {
+        return registryId(cache, field,
+                net.minecraft.world.entity.ai.sensing.SensorType.class,
+                BuiltInRegistries.SENSOR_TYPE);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static String registryId(Map<String, String> cache, String field,
+            Class<?> registryClass, net.minecraft.core.Registry registry) {
+        return cache.computeIfAbsent(field, key -> {
+            try {
+                Object value = registryClass.getField(key).get(null);
+                Identifier id = registry.getKey(value);
+                return id == null ? key : id.toString();
+            }
+            catch (ReflectiveOperationException | RuntimeException failure) {
+                return key;
+            }
+        });
     }
 
     /** entity id -> the internal name of the class its factory constructs. */

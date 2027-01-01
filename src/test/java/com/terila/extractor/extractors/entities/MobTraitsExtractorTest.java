@@ -121,6 +121,73 @@ class MobTraitsExtractorTest {
                 food.get(begin).getAsString());
     }
 
+    /**
+     * Brain-driven mobs carry their {@code Brain.provider} activity supplier: villager's
+     * packages live in {@code VillagerGoalPackages}, piglin's in {@code PiglinAi}. The scan
+     * has to follow the supplier lambda into those helpers and weight each behaviour pair.
+     */
+    @Test
+    void brainActivitiesResolveBehaviorsAndWeights() {
+        JsonObject villager = row("minecraft:villager");
+        assertTrue(villager.get("activity_count").getAsInt() >= 9,
+                "villager should expose its schedule activities, got "
+                        + villager.get("activity_count").getAsInt());
+
+        JsonArray activities = document.getAsJsonArray("activities");
+        JsonArray behaviors = document.getAsJsonArray("behaviors");
+        assertTrue(behaviors.size() > 300, "expected hundreds of brain behaviors, got "
+                + behaviors.size());
+
+        int total = 0;
+        java.util.Set<String> names = new java.util.HashSet<>();
+        for (int i = 0; i < villager.get("activity_count").getAsInt(); i++) {
+            JsonObject activity = activities
+                    .get(villager.get("activity_begin").getAsInt() + i).getAsJsonObject();
+            names.add(activity.get("name").getAsString());
+            int count = activity.get("behavior_count").getAsInt();
+            assertTrue(count > 0, "villager activity " + activity.get("name")
+                    + " should carry behaviors");
+            total += count;
+            for (int j = activity.get("behavior_begin").getAsInt();
+                    j < activity.get("behavior_begin").getAsInt() + count; j++) {
+                JsonObject behavior = behaviors.get(j).getAsJsonObject();
+                assertTrue(behavior.get("kind").getAsString().length() > 1);
+            }
+        }
+        assertTrue(total > 100, "villager packages should yield over a hundred behaviors, got "
+                + total);
+        for (String expected : new String[]{"CORE", "WORK", "PLAY", "MEET", "REST", "IDLE",
+                "PANIC", "PRE_RAID", "RAID", "HIDE"}) {
+            assertTrue(names.contains(expected), "villager is missing activity " + expected);
+        }
+    }
+
+    @Test
+    void brainSensorsAndMemoriesResolveToRegistryIds() {
+        JsonObject villager = row("minecraft:villager");
+        JsonArray sensors = document.getAsJsonArray("sensors");
+        int begin = villager.get("sensor_begin").getAsInt();
+        int count = villager.get("sensor_count").getAsInt();
+        assertTrue(count >= 5, "villager should register its sensor types");
+        boolean sawPlayers = false;
+        for (int i = begin; i < begin + count; i++) {
+            String id = sensors.get(i).getAsString();
+            assertTrue(id.startsWith("minecraft:"), "sensor id should be a registry id: " + id);
+            sawPlayers |= id.equals("minecraft:nearest_players");
+        }
+        assertTrue(sawPlayers, "villager sensors should include nearest_players");
+
+        JsonObject piglin = row("minecraft:piglin");
+        JsonArray memories = document.getAsJsonArray("memories");
+        int mBegin = piglin.get("memory_begin").getAsInt();
+        int mCount = piglin.get("memory_count").getAsInt();
+        boolean sawAnger = false;
+        for (int i = mBegin; i < mBegin + mCount; i++) {
+            sawAnger |= memories.get(i).getAsString().equals("minecraft:universal_anger");
+        }
+        assertTrue(sawAnger, "piglin should remember universal_anger");
+    }
+
     @Test
     void spawnRulesComeFromSpawnPlacements() {
         JsonObject zombie = row("minecraft:zombie");
