@@ -94,11 +94,6 @@ public final class MobTraitsExtractor extends AbstractExtractor {
         Map<String, String> sensorIds = new HashMap<>();
 
         for (EntityData entity : EntityExtractor.catalog(context)) {
-            // Misc types are objects, not mobs; the villager is the one exception that still
-            // lives its own day through brains and goals.
-            if ("misc".equals(entity.category()) && !"minecraft:villager".equals(entity.id())) {
-                continue;
-            }
             EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(
                     Identifier.parse(entity.id()));
             if (type == null) {
@@ -111,6 +106,14 @@ public final class MobTraitsExtractor extends AbstractExtractor {
             MobClassScanner.EntityScan scan = scanOf(entity.id(), classByEntity);
             List<String> items = foodOf(scan.foods(), foodCache);
             MobClassScanner.BrainInfo brain = brainOf(entity.id(), classByEntity);
+
+            // Misc types are objects, not mobs; the exceptions are the ones that still
+            // run a goal chain or a brain — the villager, the golems and friends.
+            if ("misc".equals(entity.category())
+                    && scan.goals().isEmpty() && brain.activities().isEmpty()
+                    && items.isEmpty()) {
+                continue;
+            }
 
             MobClassScanner.SpawnRule rule = spawnRules.get(entity.id());
             String placement = rule == null ? "NoRestrictions"
